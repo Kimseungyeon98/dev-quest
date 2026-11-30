@@ -58,7 +58,7 @@ cd backend && ./gradlew bootRun                 # http://localhost:8080/
 
 - Google: [Google Cloud 콘솔](https://console.cloud.google.com/apis/credentials) → OAuth 클라이언트 ID(웹 애플리케이션). 동의 화면은 이름·이메일만 써요(`openid profile email`).
 - GitHub: Settings → Developer settings → OAuth Apps → New OAuth App (Homepage 는 사이트 주소).
-- 카카오: [카카오 developers](https://developers.kakao.com) → 앱 → 카카오 로그인 켜기 → Redirect URI 등록, 동의 항목에서 닉네임.
+- 카카오: [카카오 developers](https://developers.kakao.com) → 앱 → 카카오 로그인 **활성화 ON**(꺼져 있으면 KOE004) → Redirect URI 등록 → **동의항목에서 닉네임을 필수/선택 동의로**. 서버는 동의항목을 따로 요청하지 않고 콘솔에 켜 둔 항목만 받아요(켜지 않은 항목을 요청하면 KOE205). 보안의 Client Secret 을 "사용함"으로 했으면 `KAKAO_CLIENT_SECRET` 도 넣어요.
 - 처음 SSO 로 로그인하면 계정이 새로 생겨요. 아이디는 자동(`g_xxxxxxxx` 꼴)이고 비밀번호가 없어요. 계정 메뉴에서 **비밀번호 만들기**를 하면 아이디로도 로그인할 수 있어요.
 - 이미 계정이 있으면 **내 계정 → 로그인 연결 → 연결하기**로 붙여요. 이메일이 같다고 자동으로 합치지는 않아요(이메일을 확인하지 않는 서비스도 있어서 계정 탈취 위험).
 - 비밀번호가 없는 계정의 마지막 로그인 연결은 끊을 수 없어요 (로그인할 방법이 없어지니까). 탈퇴는 확인 문구만으로 해요.

@@ -34,7 +34,9 @@ class SsoEnvironmentPostProcessorTest {
         Map<String, Object> p = props(Map.of("KAKAO_CLIENT_ID", "k-id"));
         assertThat(p).containsEntry("spring.security.oauth2.client.registration.kakao.client-authentication-method", "none")
                 .containsEntry("spring.security.oauth2.client.provider.kakao.user-name-attribute", "id")
-                .doesNotContainKey("spring.security.oauth2.client.registration.kakao.client-secret");
+                .doesNotContainKey("spring.security.oauth2.client.registration.kakao.client-secret")
+                .as("동의항목은 카카오 콘솔 설정을 따라요 (KOE205 방지)")
+                .doesNotContainKey("spring.security.oauth2.client.registration.kakao.scope");
         assertThat(props(Map.of("KAKAO_CLIENT_ID", "k-id", "KAKAO_CLIENT_SECRET", "k-sec")))
                 .containsEntry("spring.security.oauth2.client.registration.kakao.client-authentication-method", "client_secret_post");
     }

@@ -57,7 +57,7 @@ public class SsoEnvironmentPostProcessor implements EnvironmentPostProcessor {
             p.put(REG + "kakao.client-authentication-method", kakaoSecret != null ? "client_secret_post" : "none");
             p.put(REG + "kakao.authorization-grant-type", "authorization_code");
             p.put(REG + "kakao.redirect-uri", "{baseUrl}/login/oauth2/code/{registrationId}");
-            p.put(REG + "kakao.scope", "profile_nickname");
+            // scope 를 보내지 않아요: 카카오가 콘솔의 "동의항목"에 켜 둔 것만 물어봐요 (켜지 않은 항목을 요청하면 KOE205)
             p.put(REG + "kakao.client-name", "Kakao");
             p.put(PROV + "kakao.authorization-uri", "https://kauth.kakao.com/oauth/authorize");
             p.put(PROV + "kakao.token-uri", "https://kauth.kakao.com/oauth/token");
