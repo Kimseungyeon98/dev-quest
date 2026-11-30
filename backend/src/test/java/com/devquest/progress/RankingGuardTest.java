@@ -149,11 +149,13 @@ class RankingGuardTest {
     @Test
     void 새_계정이_짧은_시간에_전체_XP_의_큰_비율을_모으면_확인() throws Exception {
         User u = user();
-        // 다른 과목에서 이미 많이 모은 것처럼 (전체의 5% = 1,710 XP 이상)
-        jdbc.update("insert into course_scores (user_id, course_id, xp, done_count, reached_at) values (?, 'linux', 1700, 10, now())", u.id());
+        // 다른 과목에서 이미 많이 모은 것처럼 (전체 XP 의 5% 에서 100 XP 모자라게 → 쉬운 SQL 하나(100 XP)로 넘어요)
+        int threshold = (int) Math.ceil(catalog.maxXpAll() * 0.05);
+        jdbc.update("insert into course_scores (user_id, course_id, xp, done_count, reached_at) values (?, 'linux', ?, 10, now())", u.id(), threshold - 100);
         saveSql(u, easySql(1));
         assertThat(status(u)).isEqualTo("review");
-        assertThat(jdbc.queryForObject("select ranking_note from users where id = ?", String.class, u.id())).contains("가입 24시간 안에 1,800 XP");
+        assertThat(jdbc.queryForObject("select ranking_note from users where id = ?", String.class, u.id()))
+                .contains("가입 24시간 안에 " + String.format("%,d", threshold) + " XP");
     }
 
     @Test

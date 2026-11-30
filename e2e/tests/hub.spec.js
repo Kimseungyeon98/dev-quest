@@ -4,17 +4,17 @@ const { uniqueName, isolate, signup, api, questIds, catalog } = require('./helpe
 
 test.beforeEach(async ({ context, baseURL }) => { await isolate(context, baseURL); });
 
-test('처음 온 사람에게는 첫 퀘스트를 추천해요', async ({ page }) => {
+test('처음 온 사람에게는 첫 과목(알고리즘)의 첫 퀘스트를 추천해요', async ({ page }) => {
   const loaded = [];
   page.on('request', (r) => loaded.push(new URL(r.url()).pathname));
   await signup(page, uniqueName('hb'));
   await expect(page.locator('#hero .eyebrow')).toHaveText('첫 퀘스트 추천');
-  await expect(page.locator('#hero .hero-title')).toHaveText(catalog.courses.linux.titles[questIds('linux')[0]]); // 제목도 카탈로그에서
-  await expect(page.locator('.tile').first()).toContainText('0 / ' + questIds('linux').length);
+  await expect(page.locator('#hero .hero-title')).toHaveText(catalog.courses.algo.titles[questIds('algo')[0]]); // 제목도 카탈로그에서
+  await expect(page.locator('.tile').first()).toContainText('0 / ' + questIds('algo').length);
   // 허브는 퀘스트 카탈로그만 받고, 과목 데이터 파일(수백 KB)은 받지 않아요
   expect(loaded).toContain('/shared/quests.json');
   expect(loaded.filter((p) => /\/(linux|sql|git|algo)\/js\//.test(p))).toEqual([]);
-  await expect(page.locator('#hero .btn-primary')).toHaveAttribute('href', 'linux/index.html#' + questIds('linux')[0]);
+  await expect(page.locator('#hero .btn-primary')).toHaveAttribute('href', 'algo/index.html#' + questIds('algo')[0]);
 });
 
 test('가장 최근 과목의 마지막 퀘스트를 이어하고, 과목 화면이 그 퀘스트를 열어요', async ({ page }) => {
@@ -54,7 +54,7 @@ test('랭킹 미니 목록과 전체 랭킹 펼치기', async ({ page }) => {
 
   await page.click('#openRanking');
   await expect(page.locator('#ranking')).toBeVisible();
-  await expect(page.locator('#rankingTabs button')).toHaveText(['전체', 'Linux', 'SQL', 'Git', 'Algorithm']);
+  await expect(page.locator('#rankingTabs button')).toHaveText(['전체', 'Algorithm', 'SQL', 'Git', 'Linux']);
   await page.click('#rankingTabs button[data-tab="sql"]');
   await expect(page.locator('#rankingBody .rk-foot')).toContainText('내 순위');
   await page.click('#openRanking');

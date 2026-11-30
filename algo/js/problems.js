@@ -17,9 +17,16 @@
     { id: 'greedy', icon: '🎯', label: '정렬·그리디', desc: '정렬 기준을 세우고 매 순간 최선을 고르기' },
     { id: 'search', icon: '🔍', label: '이분 탐색', desc: '정렬된 데이터와 "답을 정해 놓고" 찾기' },
     { id: 'window', icon: '👉', label: '투 포인터·누적합', desc: '구간을 O(n) 으로 훑기' },
+    { id: 'sweep', icon: '📏', label: '구간·차분 배열', desc: '구간 합치기, 구간에 더하기, 2차원 누적합' },
+    { id: 'math', icon: '➗', label: '수학·정수론', desc: '최대공약수, 소수의 체, 빠른 거듭제곱' },
+    { id: 'string', icon: '🔤', label: '문자열 알고리즘', desc: '압축, 팰린드롬, KMP 패턴 찾기' },
+    { id: 'bit', icon: '💡', label: '비트 연산·비트마스크', desc: '비트로 집합을 다루고, 부분집합 DP 까지' },
     { id: 'graph', icon: '🕸️', label: '그래프 탐색 (BFS·DFS)', desc: '연결 요소, 최단 칸 수' },
+    { id: 'tree', icon: '🌳', label: '트리', desc: '부모 배열, 트리 높이, 최소 공통 조상(LCA)' },
+    { id: 'dsu', icon: '🔗', label: '유니온 파인드', desc: '그룹 합치기와 같은 그룹인지 확인' },
     { id: 'dp', icon: '🧠', label: '동적 계획법 (DP)', desc: '작은 문제의 답을 저장해 큰 문제 풀기' },
     { id: 'adv', icon: '🚀', label: '힙·최단 경로·MST', desc: 'PriorityQueue, 다익스트라, 위상 정렬, 크루스칼' },
+    { id: 'rangeq', icon: '🌲', label: '펜윅·세그먼트 트리', desc: '값을 바꾸면서 구간 합·최솟값 묻기' },
     { id: 'brute', icon: '🔁', label: '완전 탐색·백트래킹', desc: '모든 경우를 빠짐없이, 가지치기로 빠르게' },
   ];
 
@@ -50,6 +57,85 @@
   }
   const range = (n) => Array.from({ length: n }, (_, i) => i);
   const LOWER = 'abcdefghijklmnopqrstuvwxyz';
+
+  /* ---------- 테스트 입력 만들기 도우미 (R = 시드 난수) ---------- */
+  // 무작위 트리의 부모 배열 (번호는 섞여요). chain 이면 한 줄로 이어진 트리
+  function randTree(R, n, chain) {
+    const label = R.shuffle(range(n));
+    const p = new Array(n);
+    p[label[0]] = -1;
+    for (let k = 1; k < n; k++) p[label[k]] = label[chain ? k - 1 : R.int(Math.max(0, k - 50), k - 1)];
+    return p;
+  }
+  function treeQueries(R, n, q, chain) {
+    const p = randTree(R, n, chain);
+    return [p, range(q).map(() => [R.int(0, n - 1), R.int(0, n - 1)])];
+  }
+  // 정렬 후 회전한 서로 다른 수 + 찾을 값 (절반은 있는 값)
+  function rotatedCase(R, n, q) {
+    const set = new Set();
+    while (set.size < n) set.add(R.int(-1000000000, 1000000000));
+    const sorted = [...set].sort((a, b) => a - b);
+    const k = R.int(0, n - 1);
+    const nums = sorted.slice(k).concat(sorted.slice(0, k));
+    return [nums, range(q).map(() => (R.next() < 0.5 ? R.pick(nums) : R.int(-1000000000, 1000000000)))];
+  }
+  function intervalList(R, n, maxT) {
+    return range(n).map(() => { const s = R.int(0, maxT); return [s, Math.min(maxT, s + R.int(0, Math.max(1, Math.floor(maxT / n) * 3)))]; });
+  }
+  function rangeUpdates(R, n, q, wide) {
+    return [n, range(q).map(() => { const l = wide ? R.int(0, n >> 2) : R.int(0, n - 1); const r = wide ? R.int(n - 1 - (n >> 2), n - 1) : R.int(l, n - 1); return [l, Math.max(l, r), R.int(-1000, 1000)]; })];
+  }
+  function gridQueries(R, n, m, q) {
+    const g = range(n).map(() => R.arr(m, 0, 1000));
+    return [g, range(q).map(() => { const r1 = R.int(0, n - 1), r2 = R.int(r1, n - 1), c1 = R.int(0, m - 1), c2 = R.int(c1, m - 1); return [r1, c1, r2, c2]; })];
+  }
+  // 모든 값이 두 번씩, 하나만 한 번
+  function pairsWithSingle(R, pairs) {
+    const set = new Set();
+    while (set.size < pairs + 1) set.add(R.int(1, 1000000000));
+    const vals = [...set];
+    const out = [];
+    for (let i = 0; i < pairs; i++) out.push(vals[i], vals[i]);
+    out.push(vals[pairs]);
+    return R.shuffle(out);
+  }
+  function costMatrix(R, n, max) {
+    return range(n).map((i) => range(n).map((j) => (i === j ? 0 : R.int(1, max))));
+  }
+  function randPairs(R, n, q) {
+    return [n, range(q).map(() => { const a = R.int(0, n - 1); let b = R.int(0, n - 2); if (b >= a) b++; return [a, b]; })];
+  }
+  // 트리 간선을 섞어서 주고, cycle 이면 마지막에 순환을 만드는 케이블 하나 추가
+  function treeCables(R, n, cycle) {
+    const p = randTree(R, n);
+    const edges = R.shuffle(range(n).filter((i) => p[i] >= 0).map((i) => (R.next() < 0.5 ? [i, p[i]] : [p[i], i])));
+    if (cycle) { const a = R.int(0, n - 1); let b = R.int(0, n - 2); if (b >= a) b++; edges.push([a, b]); }
+    return [n, edges];
+  }
+  function connQueries(R, n, q) {
+    return [n, range(q).map(() => [R.next() < 0.5 ? 0 : 1, R.int(0, n - 1), R.int(0, n - 1)])];
+  }
+  // type 1 = 값 바꾸기, type 2 = 구간 질문. wide 면 질문 구간을 넓게
+  function rangeQueries(R, n, q, maxV, wide, minV) {
+    const lo = minV || 0;
+    return [R.arr(n, lo, maxV), range(q).map(() => {
+      if (R.next() < 0.5) return [1, R.int(0, n - 1), R.int(lo, maxV)];
+      const a = wide ? R.int(0, n >> 3) : R.int(0, n - 1);
+      const b = wide ? R.int(n - 1 - (n >> 3), n - 1) : R.int(a, n - 1);
+      return [2, a, Math.max(a, b)];
+    })];
+  }
+  // 완성된 스도쿠 판을 섞어 만들고 blanks 칸을 비워요
+  function sudokuPuzzle(R, blanks) {
+    const digits = R.shuffle(range(9).map((i) => i + 1));
+    const bands = R.shuffle([0, 1, 2]), stacks = R.shuffle([0, 1, 2]);
+    const rows = [].concat(...bands.map((b) => R.shuffle([0, 1, 2]).map((r) => b * 3 + r)));
+    const cols = [].concat(...stacks.map((s) => R.shuffle([0, 1, 2]).map((c) => s * 3 + c)));
+    const board = rows.map((r) => cols.map((c) => digits[(r * 3 + Math.floor(r / 3) + c) % 9]));
+    R.shuffle(range(81)).slice(0, blanks).forEach((k) => { board[Math.floor(k / 9)][k % 9] = 0; });
+    return board;
+  }
 
   const PROBLEMS = [
     /* ================= 구현·문자열 ================= */
@@ -1598,7 +1684,1263 @@ class Solution {
 `,
       explain: '행마다 가능한 열을 고르고, 열·대각선 사용 표시로 가지치기해요.',
     },
+    /* ================= 해시 (추가) ================= */
+    {
+      id: 'hash-first-unique', category: 'hash', difficulty: 'easy', title: '처음으로 한 번만 나온 에러 코드',
+      desc: '에러 코드가 한 글자씩 기록된 문자열 `s` 가 있어요. **딱 한 번만 나온 글자** 중 가장 앞에 있는 글자의 인덱스(0부터)를 return 하세요. 그런 글자가 없으면 -1 을 return 해요.',
+      constraints: ['1 ≤ `s` 의 길이 ≤ 300,000', '`s` 는 영어 소문자로만 이루어져 있어요.'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 's' }] },
+      examples: [
+        { args: ['aabbcdc'], expected: 5 },
+        { args: ['aabb'], expected: -1 },
+      ],
+      tests: [['z'], ['abcabc'], ['abcab'], (R) => [R.str(40, 'abc')], (R) => [R.str(1000, LOWER)]],
+      big: [{ label: '길이 300,000 (답이 맨 끝)', gen: (R) => [R.str(299999, LOWER.slice(0, 25)) + 'z'] }],
+      ref: (s) => { const cnt = new Array(26).fill(0); for (const ch of s) cnt[ch.charCodeAt(0) - 97]++; for (let i = 0; i < s.length; i++) if (cnt[s.charCodeAt(i) - 97] === 1) return i; return -1; },
+      hints: [
+        '글자마다 "뒤쪽에 같은 글자가 또 있나"를 매번 세면 O(n²) 이에요.',
+        '먼저 한 번 훑어서 글자별 개수를 `int[26]` 에 세고, 두 번째로 훑으면서 개수가 1인 첫 글자를 찾아요.',
+      ],
+      concept: '"개수 세기 → 다시 훑기" 두 번의 O(n) 순회는 해시 문제의 기본 틀이에요. 글자 종류가 적으면 HashMap 대신 크기 26 배열이 더 빨라요.',
+      solution: String.raw`class Solution {
+    public int solution(String s) {
+        int[] count = new int[26];
+        for (int i = 0; i < s.length(); i++) count[s.charAt(i) - 'a']++;
+        for (int i = 0; i < s.length(); i++) {
+            if (count[s.charAt(i) - 'a'] == 1) return i;
+        }
+        return -1;
+    }
+}
+`,
+      explain: '글자별 개수를 센 뒤, 앞에서부터 개수가 1인 글자를 찾아요. O(n).',
+    },
+
+    /* ================= 이분 탐색 (추가) ================= */
+    {
+      id: 'search-rotated', category: 'search', difficulty: 'medium', title: '회전된 버전 목록에서 찾기',
+      desc: '서로 다른 버전 번호를 오름차순으로 정렬해 둔 배열이 어느 지점에서 **회전**됐어요. 예를 들어 `[0,1,2,4,5,6,7]` 이 `[4,5,6,7,0,1,2]` 가 될 수 있어요.\n\n'
+        + '회전된 배열 `nums` 와 찾을 값 `targets` 가 주어질 때, 각 값이 있는 **인덱스**를 순서대로 담은 배열을 return 하세요. 없으면 -1 이에요.',
+      constraints: ['1 ≤ `nums` 의 길이 ≤ 200,000 (값은 모두 달라요)', '1 ≤ `targets` 의 길이 ≤ 200,000', '-1,000,000,000 ≤ 값 ≤ 1,000,000,000'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'nums' }, { type: 'int[]', name: 'targets' }] },
+      examples: [
+        { args: [[4, 5, 6, 7, 0, 1, 2], [0, 3, 4, 2]], expected: [4, -1, 0, 6] },
+        { args: [[1], [1, 0]], expected: [0, -1] },
+      ],
+      tests: [[[1, 2, 3], [3, 1, 4]], [[3, 1, 2], [1, 2, 3, 0]], (R) => rotatedCase(R, 30, 30), (R) => rotatedCase(R, 500, 300)],
+      big: [{ label: 'n = 200,000 · 찾기 200,000번', gen: (R) => rotatedCase(R, 200000, 200000) }],
+      ref: (nums, targets) => { const pos = new Map(); nums.forEach((v, i) => pos.set(v, i)); return targets.map((t) => (pos.has(t) ? pos.get(t) : -1)); },
+      hints: [
+        '찾을 때마다 처음부터 훑으면 O(n × q) 라서 너무 느려요.',
+        '먼저 이분 탐색으로 "가장 작은 값의 위치(회전 지점)"를 찾으면, 배열이 정렬된 두 구간으로 나뉘어요.',
+        '값이 어느 구간에 속하는지 보고 그 구간에서 다시 이분 탐색해요.',
+      ],
+      concept: '이분 탐색은 "정렬"이 아니라 "한쪽을 버릴 수 있는 기준"만 있으면 돼요. 회전 지점은 `nums[mid] > nums[끝]` 인지로 판단해요.',
+      solution: String.raw`class Solution {
+    int[] nums;
+
+    public int[] solution(int[] nums, int[] targets) {
+        this.nums = nums;
+        int n = nums.length;
+        int lo = 0, hi = n - 1;
+        while (lo < hi) { // 가장 작은 값의 위치 = 회전 지점
+            int mid = (lo + hi) >>> 1;
+            if (nums[mid] > nums[hi]) lo = mid + 1;
+            else hi = mid;
+        }
+        int pivot = lo;
+        int[] answer = new int[targets.length];
+        for (int i = 0; i < targets.length; i++) {
+            int t = targets[i];
+            int found = find(pivot, n - 1, t);
+            if (found < 0 && pivot > 0) found = find(0, pivot - 1, t);
+            answer[i] = found;
+        }
+        return answer;
+    }
+
+    int find(int lo, int hi, int t) {
+        while (lo <= hi) {
+            int mid = (lo + hi) >>> 1;
+            if (nums[mid] == t) return mid;
+            if (nums[mid] < t) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        return -1;
+    }
+}
+`,
+      explain: '회전 지점을 O(log n) 으로 찾고, 정렬된 두 구간에서 각각 이분 탐색해요. 전체 O((n의 log) × q).',
+    },
+
+    /* ================= 투 포인터·누적합 (추가) ================= */
+    {
+      id: 'window-max-sum-k', category: 'window', difficulty: 'easy', title: '연속 k일 최대 방문자 수',
+      desc: '날짜별 방문자 수 `visitors` 와 기간 `k` 가 주어져요. **연속된 k일** 방문자 수 합 중 가장 큰 값을 return 하세요.',
+      constraints: ['1 ≤ `k` ≤ `visitors` 의 길이 ≤ 300,000', '0 ≤ `visitors[i]` ≤ 100,000'],
+      method: { name: 'solution', ret: 'long', params: [{ type: 'int[]', name: 'visitors' }, { type: 'int', name: 'k' }] },
+      examples: [
+        { args: [[1, 3, 2, 6, 4], 2], expected: 10 },
+        { args: [[5], 1], expected: 5 },
+      ],
+      tests: [[[1, 2, 3], 3], [[9, 0, 0, 9], 1], (R) => [R.arr(50, 0, 100), 7], (R) => [R.arr(1000, 0, 100000), 300]],
+      big: [{ label: 'n = 300,000 · k = 150,000', gen: (R) => [R.arr(300000, 0, 100000), 150000] }],
+      ref: (v, k) => { let sum = 0; for (let i = 0; i < k; i++) sum += v[i]; let best = sum; for (let i = k; i < v.length; i++) { sum += v[i] - v[i - k]; if (sum > best) best = sum; } return best; },
+      hints: [
+        '시작점마다 k개를 새로 더하면 O(n × k) 예요.',
+        '창(window)을 한 칸 옮길 때 새로 들어온 값을 더하고 빠진 값을 빼면 O(1) 이에요.',
+        '합이 int 범위를 넘을 수 있어요 (300,000 × 100,000). `long` 을 쓰세요.',
+      ],
+      concept: '고정 길이 슬라이딩 윈도우: 합을 처음부터 다시 구하지 않고 "들어온 것 + , 나간 것 −" 로 갱신해요.',
+      solution: String.raw`class Solution {
+    public long solution(int[] visitors, int k) {
+        long sum = 0;
+        for (int i = 0; i < k; i++) sum += visitors[i];
+        long best = sum;
+        for (int i = k; i < visitors.length; i++) {
+            sum += visitors[i] - visitors[i - k];
+            best = Math.max(best, sum);
+        }
+        return best;
+    }
+}
+`,
+      explain: '첫 k개 합을 구한 뒤 한 칸씩 밀면서 합을 갱신해요. O(n).',
+    },
+
+    /* ================= 구간·차분 배열 ================= */
+    {
+      id: 'sweep-merge', category: 'sweep', difficulty: 'medium', title: '겹치는 점검 시간 합치기',
+      desc: '서버 점검 시간 `intervals[i] = [start, end]` 가 주어져요 (start 와 end 를 모두 포함하는 구간). **겹치거나 맞닿는**(앞 구간의 end 와 뒤 구간의 start 가 같은) 구간을 하나로 합쳐서, 시작 시각 순서로 return 하세요.',
+      constraints: ['1 ≤ `intervals` 의 길이 ≤ 100,000', '0 ≤ start ≤ end ≤ 1,000,000,000'],
+      method: { name: 'solution', ret: 'int[][]', params: [{ type: 'int[][]', name: 'intervals' }] },
+      examples: [
+        { args: [[[1, 3], [2, 6], [8, 10], [15, 18]]], expected: [[1, 6], [8, 10], [15, 18]] },
+        { args: [[[4, 5], [1, 4]]], expected: [[1, 5]] },
+      ],
+      tests: [[[[5, 5]]], [[[1, 10], [2, 3], [4, 5]]], [[[1, 2], [3, 4]]], (R) => [intervalList(R, 20, 100)], (R) => [intervalList(R, 1000, 100000)]],
+      big: [{ label: 'n = 100,000', gen: (R) => [intervalList(R, 100000, 1000000000)] }],
+      ref: (iv) => {
+        const a = iv.map((x) => x.slice()).sort((x, y) => x[0] - y[0]);
+        const out = [];
+        for (const [s, e] of a) {
+          if (out.length && s <= out[out.length - 1][1]) out[out.length - 1][1] = Math.max(out[out.length - 1][1], e);
+          else out.push([s, e]);
+        }
+        return out;
+      },
+      hints: [
+        '시작 시각으로 정렬하면, 합쳐질 구간들은 반드시 붙어서 나와요.',
+        '결과의 마지막 구간과 지금 구간만 비교하면 돼요: `start <= 마지막 end` 면 합치고, 아니면 새 구간을 추가해요.',
+      ],
+      concept: '구간 문제는 "정렬 후 한 번 훑기(스위핑)"가 기본이에요. 정렬 O(n log n) + 훑기 O(n).',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    public int[][] solution(int[][] intervals) {
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+        List<int[]> merged = new ArrayList<>();
+        for (int[] cur : intervals) {
+            if (!merged.isEmpty() && cur[0] <= merged.get(merged.size() - 1)[1]) {
+                int[] last = merged.get(merged.size() - 1);
+                last[1] = Math.max(last[1], cur[1]);
+            } else {
+                merged.add(new int[] {cur[0], cur[1]});
+            }
+        }
+        return merged.toArray(new int[0][]);
+    }
+}
+`,
+      explain: '시작 시각으로 정렬하고, 마지막으로 합친 구간과 겹치면 끝을 늘리고 아니면 새로 추가해요.',
+    },
+    {
+      id: 'sweep-diff', category: 'sweep', difficulty: 'medium', title: '구간 할인 이벤트 한 번에 적용하기',
+      desc: '상품 `n` 개의 가격 변동이 모두 0 에서 시작해요. 이벤트 `updates[i] = [l, r, v]` 는 **l 번부터 r 번까지**(0부터, 포함) 상품에 `v` 를 더해요. 모든 이벤트를 적용한 뒤의 배열을 return 하세요.',
+      constraints: ['1 ≤ `n` ≤ 200,000', '1 ≤ `updates` 의 길이 ≤ 200,000', '0 ≤ l ≤ r < n, -1,000 ≤ v ≤ 1,000'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'updates' }] },
+      examples: [
+        { args: [5, [[1, 3, 2], [0, 1, -1], [3, 4, 5]]], expected: [-1, 1, 2, 7, 5] },
+        { args: [3, [[0, 2, 1]]], expected: [1, 1, 1] },
+      ],
+      tests: [[1, [[0, 0, 7]]], [4, [[0, 3, 1], [1, 2, -2]]], (R) => rangeUpdates(R, 20, 30), (R) => rangeUpdates(R, 1000, 2000)],
+      big: [{ label: 'n = 200,000 · 넓은 구간 200,000번', gen: (R) => rangeUpdates(R, 200000, 200000, true) }],
+      ref: (n, ups) => { const d = new Array(n + 1).fill(0); for (const [l, r, v] of ups) { d[l] += v; d[r + 1] -= v; } const out = new Array(n); let acc = 0; for (let i = 0; i < n; i++) { acc += d[i]; out[i] = acc; } return out; },
+      hints: [
+        '이벤트마다 l..r 을 다 더하면 최악 O(n × q) = 4 × 10¹⁰ 번이에요.',
+        '차분 배열: `diff[l] += v`, `diff[r + 1] -= v` 만 해 두고, 마지막에 앞에서부터 누적합을 구하면 실제 값이 돼요.',
+      ],
+      concept: '차분 배열(difference array)은 "구간에 더하기"를 O(1) 로 바꿔요. 누적합의 반대 연산이라고 생각하면 돼요.',
+      solution: String.raw`class Solution {
+    public int[] solution(int n, int[][] updates) {
+        int[] diff = new int[n + 1];
+        for (int[] u : updates) {
+            diff[u[0]] += u[2];
+            diff[u[1] + 1] -= u[2];
+        }
+        int[] answer = new int[n];
+        int acc = 0;
+        for (int i = 0; i < n; i++) {
+            acc += diff[i];
+            answer[i] = acc;
+        }
+        return answer;
+    }
+}
+`,
+      explain: '구간의 시작에 +v, 끝 다음 칸에 −v 를 적고 누적합을 구해요. O(n + q).',
+    },
+    {
+      id: 'sweep-2d-sum', category: 'sweep', difficulty: 'medium', title: '지도 구역 인구 합 (2차원 누적합)',
+      desc: '도시 지도 `grid` 의 각 칸에 인구가 적혀 있어요. 질문 `queries[i] = [r1, c1, r2, c2]` 마다 왼쪽 위 `(r1, c1)` 부터 오른쪽 아래 `(r2, c2)` 까지 직사각형(경계 포함)의 인구 합을 구해, 순서대로 담은 배열을 return 하세요.',
+      constraints: ['1 ≤ 행·열 개수 ≤ 500', '0 ≤ `grid[i][j]` ≤ 1,000', '1 ≤ `queries` 의 길이 ≤ 100,000', '0 ≤ r1 ≤ r2 < 행 개수, 0 ≤ c1 ≤ c2 < 열 개수'],
+      method: { name: 'solution', ret: 'long[]', params: [{ type: 'int[][]', name: 'grid' }, { type: 'int[][]', name: 'queries' }] },
+      examples: [
+        { args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[0, 0, 1, 1], [1, 1, 2, 2], [0, 0, 2, 2]]], expected: [12, 28, 45] },
+        { args: [[[5]], [[0, 0, 0, 0]]], expected: [5] },
+      ],
+      tests: [[[[1, 2, 3, 4]], [[0, 1, 0, 2], [0, 0, 0, 3]]], (R) => gridQueries(R, 6, 7, 30), (R) => gridQueries(R, 50, 40, 500)],
+      big: [{ label: '500 × 500 · 질문 100,000개', gen: (R) => gridQueries(R, 500, 500, 100000) }],
+      ref: (g, qs) => {
+        const n = g.length, m = g[0].length; const P = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+        for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) P[i + 1][j + 1] = g[i][j] + P[i][j + 1] + P[i + 1][j] - P[i][j];
+        return qs.map(([a, b, c, d]) => P[c + 1][d + 1] - P[a][d + 1] - P[c + 1][b] + P[a][b]);
+      },
+      hints: [
+        '질문마다 직사각형을 직접 더하면 최악 500 × 500 × 100,000 번이에요.',
+        '`P[i][j]` = (0,0) 부터 (i-1, j-1) 까지의 합을 미리 구해 두세요. 크기를 한 칸씩 크게 잡으면 경계 처리가 쉬워요.',
+        '직사각형 합 = `P[r2+1][c2+1] - P[r1][c2+1] - P[r2+1][c1] + P[r1][c1]` (두 번 뺀 부분을 한 번 더해요).',
+      ],
+      concept: '2차원 누적합은 포함-배제 원리로 어떤 직사각형의 합이든 O(1) 에 구해요. 미리 계산 O(nm), 질문당 O(1).',
+      solution: String.raw`class Solution {
+    public long[] solution(int[][] grid, int[][] queries) {
+        int n = grid.length, m = grid[0].length;
+        long[][] p = new long[n + 1][m + 1];
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+                p[i + 1][j + 1] = grid[i][j] + p[i][j + 1] + p[i + 1][j] - p[i][j];
+        long[] answer = new long[queries.length];
+        for (int k = 0; k < queries.length; k++) {
+            int r1 = queries[k][0], c1 = queries[k][1], r2 = queries[k][2], c2 = queries[k][3];
+            answer[k] = p[r2 + 1][c2 + 1] - p[r1][c2 + 1] - p[r2 + 1][c1] + p[r1][c1];
+        }
+        return answer;
+    }
+}
+`,
+      explain: '2차원 누적합을 만들고 포함-배제로 각 직사각형의 합을 O(1) 에 구해요.',
+    },
+
+    /* ================= 수학·정수론 ================= */
+    {
+      id: 'math-gcd-lcm', category: 'math', difficulty: 'easy', title: '배치 작업이 다시 겹치는 시각',
+      desc: '두 배치 작업이 각각 `a` 분, `b` 분마다 실행돼요. 두 주기를 똑같이 나눌 수 있는 **가장 긴 시간**(최대공약수)과, 0분에 함께 시작한 두 작업이 **처음으로 다시 동시에 실행되는 시각**(최소공배수)을 `[최대공약수, 최소공배수]` 로 return 하세요.',
+      constraints: ['1 ≤ `a`, `b` ≤ 1,000,000'],
+      method: { name: 'solution', ret: 'long[]', params: [{ type: 'int', name: 'a' }, { type: 'int', name: 'b' }] },
+      examples: [
+        { args: [12, 18], expected: [6, 36] },
+        { args: [7, 5], expected: [1, 35] },
+      ],
+      tests: [[1, 1], [6, 6], [1000000, 999999], [999983, 999979], [1, 1000000], (R) => [R.int(1, 1000), R.int(1, 1000)], (R) => [R.int(1, 1000000), R.int(1, 1000000)]],
+      ref: (a, b) => { let x = a, y = b; while (y) { [x, y] = [y, x % y]; } return [x, (a / x) * b]; },
+      hints: [
+        '유클리드 호제법: `gcd(a, b) = gcd(b, a % b)`, `gcd(a, 0) = a`.',
+        '최소공배수 = a × b / 최대공약수. 그런데 a × b 는 int 범위(약 21억)를 넘을 수 있어요. `long` 으로 계산하세요.',
+      ],
+      concept: '유클리드 호제법은 O(log min(a, b)) 로 최대공약수를 구해요. 곱셈 전에 `(long)` 으로 바꾸지 않으면 넘침(overflow)이 먼저 일어나요.',
+      solution: String.raw`class Solution {
+    public long[] solution(int a, int b) {
+        long g = gcd(a, b);
+        return new long[] {g, (long) a / g * b};
+    }
+
+    long gcd(long x, long y) {
+        while (y != 0) {
+            long t = x % y;
+            x = y;
+            y = t;
+        }
+        return x;
+    }
+}
+`,
+      explain: '유클리드 호제법으로 최대공약수를 구하고, 넘치지 않게 `a / g * b` 를 long 으로 계산해요.',
+    },
+    {
+      id: 'math-primes', category: 'math', difficulty: 'medium', title: '소수 번호 서버 세기',
+      desc: '서버 번호가 1 부터 `n` 까지 있어요. 번호가 **소수**인 서버는 특별 점검을 받아요. 점검받는 서버가 몇 대인지 return 하세요.',
+      constraints: ['1 ≤ `n` ≤ 5,000,000'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }] },
+      examples: [
+        { args: [10], expected: 4 },
+        { args: [1], expected: 0 },
+      ],
+      tests: [[2], [3], [97], [100], [1000], (R) => [R.int(1, 100000)]],
+      big: [{ label: 'n = 5,000,000', gen: () => [5000000] }],
+      ref: (n) => { if (n < 2) return 0; const c = new Uint8Array(n + 1); let cnt = 0; for (let i = 2; i <= n; i++) { if (c[i]) continue; cnt++; for (let j = i * i; j <= n; j += i) c[j] = 1; } return cnt; },
+      hints: [
+        '수마다 2부터 √x 까지 나눠 보는 방법은 n = 5,000,000 에서 느려요.',
+        '에라토스테네스의 체: 2부터 보면서 지워지지 않은 수(소수)를 만나면, 그 수의 배수를 모두 지워요.',
+        '`i * i` 부터 지워도 돼요 (그보다 작은 배수는 더 작은 소수가 이미 지웠어요). `i * i` 가 int 를 넘지 않게 조심하세요.',
+      ],
+      concept: '에라토스테네스의 체는 O(n log log n) 으로 n 이하의 소수를 모두 찾아요. 소수 판별이 여러 번 필요하면 체를 한 번 만들어 두는 게 정석이에요.',
+      solution: String.raw`class Solution {
+    public int solution(int n) {
+        if (n < 2) return 0;
+        boolean[] composite = new boolean[n + 1];
+        int count = 0;
+        for (int i = 2; i <= n; i++) {
+            if (composite[i]) continue;
+            count++;
+            if ((long) i * i > n) continue;
+            for (int j = i * i; j <= n; j += i) composite[j] = true;
+        }
+        return count;
+    }
+}
+`,
+      explain: '체로 합성수를 지우면서 남은 수를 세요. O(n log log n).',
+    },
+    {
+      id: 'math-modpow', category: 'math', difficulty: 'medium', title: '트래픽 증가 예측 (빠른 거듭제곱)',
+      desc: '트래픽이 매일 `a` 배씩 늘어나요. `b` 일 뒤의 배율 aᵇ 은 너무 커서, **1,000,000,007 로 나눈 나머지**를 return 하세요. (b = 0 이면 1 이에요.)',
+      constraints: ['1 ≤ `a` ≤ 1,000,000,000', '0 ≤ `b` ≤ 1,000,000,000,000,000 (10¹⁵)'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'a' }, { type: 'long', name: 'b' }] },
+      examples: [
+        { args: [2, 10], expected: 1024 },
+        { args: [3, 0], expected: 1 },
+      ],
+      tests: [[1, 1000000000000000], [1000000000, 1], [1000000000, 2], [1000000007, 5], [2, 999999999999999], (R) => [R.int(1, 1000000000), R.int(0, 1000000000)]],
+      big: [{ label: 'b = 999,999,999,999,999 (b 번 곱하면 끝나지 않아요)', gen: () => [123456789, 999999999999999] }],
+      ref: (a, b) => { const M = 1000000007n; let r = 1n, base = BigInt(a) % M, e = BigInt(b); while (e > 0n) { if (e & 1n) r = (r * base) % M; base = (base * base) % M; e >>= 1n; } return Number(r); },
+      hints: [
+        'b 번 곱하면 10¹⁵ 번이라 끝나지 않아요.',
+        'aᵇ = (a²)^(b/2) 이고, b 가 홀수면 a 를 한 번 더 곱해요. 이렇게 하면 곱셈이 O(log b) 번이에요.',
+        '곱할 때마다 `% 1_000_000_007` 을 해 주고, 곱셈은 `long` 으로 해요 (10⁹ × 10⁹ 은 int 를 넘어요).',
+      ],
+      concept: '분할 정복 거듭제곱(빠른 거듭제곱)은 지수를 이진수로 보고 필요한 제곱만 곱해요. 모듈러 연산은 곱셈마다 해도 결과가 같아요.',
+      solution: String.raw`class Solution {
+    static final long MOD = 1_000_000_007L;
+
+    public int solution(int a, long b) {
+        long result = 1, base = a % MOD;
+        while (b > 0) {
+            if ((b & 1) == 1) result = result * base % MOD;
+            base = base * base % MOD;
+            b >>= 1;
+        }
+        return (int) result;
+    }
+}
+`,
+      explain: '지수의 비트를 보면서, 켜진 비트에 해당하는 제곱만 곱해요. O(log b).',
+    },
+
+    /* ================= 문자열 알고리즘 ================= */
+    {
+      id: 'str-compress', category: 'string', difficulty: 'easy', title: '로그 압축 (같은 글자 묶기)',
+      desc: '로그를 줄이려고, 같은 글자가 **연속**되면 `글자 + 개수` 로 바꿔요. 개수가 1 이면 숫자는 쓰지 않아요. 예: `aaabccdddd` → `a3bc2d4`. 압축한 문자열을 return 하세요.',
+      constraints: ['1 ≤ `s` 의 길이 ≤ 300,000', '`s` 는 영어 소문자로만 이루어져 있어요.'],
+      method: { name: 'solution', ret: 'String', params: [{ type: 'String', name: 's' }] },
+      examples: [
+        { args: ['aaabccdddd'], expected: 'a3bc2d4' },
+        { args: ['abc'], expected: 'abc' },
+      ],
+      tests: [['a'], ['zzzzzzzzzzzz'], ['aabbaa'], (R) => [R.str(50, 'ab')], (R) => [R.str(1000, 'abc')]],
+      big: [{ label: '길이 약 300,000', gen: (R) => { let s = ''; while (s.length < 299980) s += R.pick(['a', 'b', 'c']).repeat(R.int(1, 20)); return [s]; } }],
+      ref: (s) => { let out = ''; const parts = []; let i = 0; while (i < s.length) { let j = i; while (j < s.length && s[j] === s[i]) j++; parts.push(s[i] + (j - i > 1 ? String(j - i) : '')); i = j; } out = parts.join(''); return out; },
+      hints: [
+        '같은 글자가 끝나는 곳까지 j 를 옮기면 개수는 `j - i` 예요.',
+        '결과는 `StringBuilder` 로 만드세요. `+=` 로 이어 붙이면 O(n²) 이 될 수 있어요.',
+      ],
+      concept: '런 길이 부호화(Run-Length Encoding)는 연속된 같은 값을 (값, 개수)로 줄이는 압축이에요. 구간을 두 포인터로 훑는 연습이 돼요.',
+      solution: String.raw`class Solution {
+    public String solution(String s) {
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < s.length()) {
+            int j = i;
+            while (j < s.length() && s.charAt(j) == s.charAt(i)) j++;
+            sb.append(s.charAt(i));
+            if (j - i > 1) sb.append(j - i);
+            i = j;
+        }
+        return sb.toString();
+    }
+}
+`,
+      explain: '같은 글자 덩어리의 끝까지 j 를 옮기고, 글자와 (2개 이상이면) 개수를 붙여요. O(n).',
+    },
+    {
+      id: 'str-palindrome', category: 'string', difficulty: 'medium', title: '가장 긴 대칭 구간 (팰린드롬)',
+      desc: '문자열 `s` 의 **연속된 부분 문자열** 중 앞에서 읽으나 뒤에서 읽으나 같은 것(팰린드롬)의 최대 길이를 return 하세요.',
+      constraints: ['1 ≤ `s` 의 길이 ≤ 5,000', '`s` 는 영어 소문자로만 이루어져 있어요.'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 's' }] },
+      examples: [
+        { args: ['babad'], expected: 3 },
+        { args: ['cbbd'], expected: 2 },
+      ],
+      tests: [['a'], ['aaaa'], ['abcd'], ['abacdfgdcaba'], (R) => [R.str(30, 'ab')], (R) => [R.str(300, 'abc')]],
+      big: [
+        { label: '길이 5,000 (같은 글자가 많음)', gen: (R) => [R.str(5000, 'ab')] },
+        { label: '길이 5,000 (모두 같은 글자)', gen: () => ['a'.repeat(5000)] },
+      ],
+      ref: (s) => { let best = 0; const n = s.length; for (let c = 0; c < 2 * n - 1; c++) { let l = c >> 1, r = l + (c & 1); while (l >= 0 && r < n && s[l] === s[r]) { l--; r++; } best = Math.max(best, r - l - 1); } return best; },
+      hints: [
+        '모든 부분 문자열을 만들어 뒤집어 보면 O(n³) 이에요.',
+        '팰린드롬은 가운데에서 양쪽으로 똑같이 퍼져 나가요. 가운데(글자 하나, 또는 글자 사이)를 정하고 양쪽이 같을 때까지 넓혀 보세요.',
+        '가운데 후보는 2n − 1 개, 넓히는 데 O(n) → 전체 O(n²) 이에요.',
+      ],
+      concept: '"중심 확장" 기법이에요. 길이가 홀수인 팰린드롬은 글자가, 짝수인 팰린드롬은 글자 사이가 중심이에요.',
+      solution: String.raw`class Solution {
+    public int solution(String s) {
+        int n = s.length(), best = 0;
+        for (int c = 0; c < 2 * n - 1; c++) {
+            int l = c / 2, r = l + c % 2;
+            while (l >= 0 && r < n && s.charAt(l) == s.charAt(r)) {
+                l--;
+                r++;
+            }
+            best = Math.max(best, r - l - 1);
+        }
+        return best;
+    }
+}
+`,
+      explain: '2n − 1 개의 중심에서 양쪽으로 넓혀 보며 가장 긴 길이를 기록해요. O(n²).',
+    },
+    {
+      id: 'str-kmp', category: 'string', difficulty: 'hard', title: '로그에서 패턴 찾기 (KMP)',
+      desc: '로그 문자열 `text` 에 `pattern` 이 **몇 번** 나오는지 return 하세요. 겹쳐서 나와도 각각 세요. 예: `text = "aaaa"`, `pattern = "aa"` 이면 3번이에요.',
+      constraints: ['1 ≤ `text` 의 길이 ≤ 500,000', '1 ≤ `pattern` 의 길이 ≤ 50,000', '둘 다 영어 소문자로만 이루어져 있어요.'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 'text' }, { type: 'String', name: 'pattern' }] },
+      examples: [
+        { args: ['abababa', 'aba'], expected: 3 },
+        { args: ['hello', 'xyz'], expected: 0 },
+      ],
+      tests: [['a', 'a'], ['a', 'aa'], ['aaaa', 'aa'], (R) => [R.str(200, 'ab'), R.str(3, 'ab')], (R) => [R.str(3000, 'ab'), R.str(6, 'ab')]],
+      big: [
+        { label: "text 'a'×500,000 · pattern 'a'×20,000+'b'", gen: () => ['a'.repeat(500000), 'a'.repeat(20000) + 'b'] },
+        { label: "text 'a'×500,000 · pattern 'a'×1,000", gen: () => ['a'.repeat(500000), 'a'.repeat(1000)] },
+      ],
+      ref: (t, p) => {
+        const m = p.length; const fail = new Int32Array(m);
+        for (let i = 1, k = 0; i < m; i++) { while (k > 0 && p[i] !== p[k]) k = fail[k - 1]; if (p[i] === p[k]) k++; fail[i] = k; }
+        let cnt = 0;
+        for (let i = 0, k = 0; i < t.length; i++) { while (k > 0 && t[i] !== p[k]) k = fail[k - 1]; if (t[i] === p[k]) k++; if (k === m) { cnt++; k = fail[k - 1]; } }
+        return cnt;
+      },
+      hints: [
+        '모든 시작 위치에서 패턴을 비교하면 최악 O(n × m) 이에요. `indexOf` 를 반복해도 마찬가지예요 (효율성 1번).',
+        'KMP: 패턴의 각 위치까지 "앞부분 = 뒷부분"인 가장 긴 길이(실패 함수)를 먼저 구해요.',
+        '글자가 안 맞으면 처음으로 돌아가지 않고 실패 함수가 가리키는 곳부터 이어서 비교해요. 찾은 뒤에도 실패 함수로 이어가면 겹친 경우까지 세요.',
+      ],
+      concept: 'KMP 는 text 를 한 번만 훑어서(뒤로 돌아가지 않고) O(n + m) 에 패턴을 찾아요. 실패 함수(pi 배열)는 문자열 문제에서 자주 다시 나와요.',
+      solution: String.raw`class Solution {
+    public int solution(String text, String pattern) {
+        int m = pattern.length();
+        int[] fail = new int[m];
+        for (int i = 1, k = 0; i < m; i++) {
+            while (k > 0 && pattern.charAt(i) != pattern.charAt(k)) k = fail[k - 1];
+            if (pattern.charAt(i) == pattern.charAt(k)) k++;
+            fail[i] = k;
+        }
+        int count = 0;
+        for (int i = 0, k = 0; i < text.length(); i++) {
+            while (k > 0 && text.charAt(i) != pattern.charAt(k)) k = fail[k - 1];
+            if (text.charAt(i) == pattern.charAt(k)) k++;
+            if (k == m) {
+                count++;
+                k = fail[k - 1];
+            }
+        }
+        return count;
+    }
+}
+`,
+      explain: '실패 함수로 이미 맞춘 부분을 재활용해서 text 를 한 번만 훑어요. O(n + m).',
+    },
+    /* ================= 비트 연산·비트마스크 ================= */
+    {
+      id: 'bit-count', category: 'bit', difficulty: 'easy', title: '켜진 기능 플래그 세기',
+      desc: '서비스마다 기능 플래그를 정수 하나에 비트로 저장해요 (켜진 기능 = 1인 비트). 정수 배열 `flags` 의 각 값마다 **켜진 비트(1)의 개수**를 담은 배열을 return 하세요.',
+      constraints: ['1 ≤ `flags` 의 길이 ≤ 200,000', '0 ≤ `flags[i]` ≤ 1,000,000,000'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'flags' }] },
+      examples: [
+        { args: [[0, 1, 5, 7, 1023]], expected: [0, 1, 2, 3, 10] },
+        { args: [[8]], expected: [1] },
+      ],
+      tests: [[[1000000000]], [[536870911, 536870912]], (R) => [R.arr(100, 0, 1000000000)]],
+      big: [{ label: 'n = 200,000', gen: (R) => [R.arr(200000, 0, 1000000000)] }],
+      ref: (a) => a.map((x) => { let c = 0; while (x) { x &= x - 1; c++; } return c; }),
+      hints: [
+        '`x & 1` 로 맨 오른쪽 비트를 보고 `x >>= 1` 로 한 칸씩 밀어 볼 수 있어요.',
+        '`x &= x - 1` 은 맨 오른쪽의 1 하나를 지워요. 1 의 개수만큼만 반복해요. (자바에는 `Integer.bitCount(x)` 도 있어요.)',
+      ],
+      concept: '비트 연산 `&`, `|`, `^`, `<<`, `>>` 는 집합·플래그를 정수 하나로 다루게 해 줘요. `x & (x - 1)` 은 가장 낮은 1 비트를 끄는 유명한 기법이에요.',
+      solution: String.raw`class Solution {
+    public int[] solution(int[] flags) {
+        int[] answer = new int[flags.length];
+        for (int i = 0; i < flags.length; i++) {
+            int x = flags[i], c = 0;
+            while (x != 0) {
+                x &= x - 1; // 가장 낮은 1 비트 지우기
+                c++;
+            }
+            answer[i] = c;
+        }
+        return answer;
+    }
+}
+`,
+      explain: '`x &= x - 1` 로 1 비트를 하나씩 지우면서 세요.',
+    },
+    {
+      id: 'bit-single', category: 'bit', difficulty: 'easy', title: '짝이 없는 요청 ID 찾기',
+      desc: '요청 ID 목록 `ids` 에서 모든 ID 가 **정확히 두 번** 나오는데, 딱 하나만 한 번 나와요. 그 ID 를 return 하세요. 배열이나 맵을 따로 만들지 않고도 풀 수 있어요.',
+      constraints: ['1 ≤ `ids` 의 길이 ≤ 200,001 (홀수)', '1 ≤ `ids[i]` ≤ 1,000,000,000'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'ids' }] },
+      examples: [
+        { args: [[4, 1, 2, 1, 2]], expected: 4 },
+        { args: [[7]], expected: 7 },
+      ],
+      tests: [[[1000000000, 1, 1]], (R) => [pairsWithSingle(R, 10)], (R) => [pairsWithSingle(R, 500)]],
+      big: [{ label: 'n = 200,001', gen: (R) => [pairsWithSingle(R, 100000)] }],
+      ref: (ids) => ids.reduce((x, v) => x ^ v, 0),
+      hints: [
+        'XOR(^) 의 성질: `x ^ x = 0`, `x ^ 0 = x`, 순서를 바꿔도 결과가 같아요.',
+        '모든 값을 XOR 하면 두 번 나온 값은 서로 지워지고 한 번 나온 값만 남아요.',
+      ],
+      concept: 'XOR 은 "같으면 0, 다르면 1" 이라 짝을 지워 주는 연산이에요. 추가 메모리 O(1) 로 풀 수 있어요.',
+      solution: String.raw`class Solution {
+    public int solution(int[] ids) {
+        int x = 0;
+        for (int id : ids) x ^= id;
+        return x;
+    }
+}
+`,
+      explain: '전부 XOR 하면 짝이 있는 값은 사라지고 하나만 남아요. O(n), 메모리 O(1).',
+    },
+    {
+      id: 'bit-subset', category: 'bit', difficulty: 'medium', title: '예산에 딱 맞는 기능 조합 수',
+      desc: '이번 분기에 넣을 수 있는 기능 `n` 개의 개발 비용 `costs` 가 있어요. 기능을 **하나 이상** 골라 비용 합이 정확히 `budget` 이 되는 조합의 수를 return 하세요. 비용이 같아도 다른 기능이면 다른 조합이에요.',
+      constraints: ['1 ≤ `n` ≤ 20', '1 ≤ `costs[i]` ≤ 1,000,000', '1 ≤ `budget` ≤ 20,000,000'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'costs' }, { type: 'int', name: 'budget' }] },
+      examples: [
+        { args: [[1, 2, 3, 4], 5], expected: 2 },
+        { args: [[5, 5, 5], 5], expected: 3 },
+      ],
+      tests: [[[1], 1], [[1], 2], [[2, 2, 2, 2], 4], (R) => [R.arr(10, 1, 10), R.int(5, 30)], (R) => [R.arr(16, 1, 50), R.int(50, 200)]],
+      big: [
+        { label: 'n = 20 (모두 같은 비용)', gen: () => [new Array(20).fill(1), 10] },
+        { label: 'n = 20', gen: (R) => [R.arr(20, 1, 100), 500] },
+      ],
+      ref: (costs, budget) => {
+        const n = costs.length; const sums = new Float64Array(1 << n); let cnt = 0;
+        for (let mask = 1; mask < (1 << n); mask++) { const low = mask & -mask; const i = 31 - Math.clz32(low); sums[mask] = sums[mask ^ low] + costs[i]; if (sums[mask] === budget) cnt++; }
+        return cnt;
+      },
+      hints: [
+        '기능마다 "고른다/안 고른다" 두 가지라 경우의 수는 2ⁿ 개 (n = 20 이면 약 100만 개) 예요. 모두 봐도 충분히 빨라요.',
+        '0 부터 2ⁿ − 1 까지의 정수 `mask` 하나가 조합 하나예요. i 번째 비트가 켜져 있으면(`(mask >> i) & 1`) i 번 기능을 고른 거예요.',
+      ],
+      concept: '비트마스크 완전 탐색: n 이 20 정도로 작으면 부분집합을 정수로 나타내 모두 훑을 수 있어요. 재귀 없이 반복문 하나로 끝나요.',
+      solution: String.raw`class Solution {
+    public int solution(int[] costs, int budget) {
+        int n = costs.length, count = 0;
+        for (int mask = 1; mask < (1 << n); mask++) {
+            int sum = 0;
+            for (int i = 0; i < n; i++) {
+                if ((mask >> i & 1) == 1) sum += costs[i];
+            }
+            if (sum == budget) count++;
+        }
+        return count;
+    }
+}
+`,
+      explain: '모든 부분집합을 mask 로 훑으며 합을 계산해요. O(2ⁿ × n).',
+    },
+    {
+      id: 'bit-tsp', category: 'bit', difficulty: 'hard', title: '모든 데이터센터 순회 (외판원 문제)',
+      desc: '데이터센터 `n` 곳을 점검해요. `cost[i][j]` 는 i 에서 j 로 가는 비용이에요 (갈 때와 올 때 비용이 다를 수 있어요). **0번에서 출발해 모든 곳을 정확히 한 번씩** 들른 뒤 0번으로 돌아오는 최소 비용을 return 하세요.',
+      constraints: ['2 ≤ `n` ≤ 16', 'i ≠ j 이면 1 ≤ `cost[i][j]` ≤ 1,000,000, `cost[i][i]` = 0'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int[][]', name: 'cost' }] },
+      examples: [
+        { args: [[[0, 10, 15, 20], [5, 0, 9, 10], [6, 13, 0, 12], [8, 8, 9, 0]]], expected: 35 },
+        { args: [[[0, 1], [1, 0]]], expected: 2 },
+      ],
+      tests: [[[[0, 3, 1], [1, 0, 3], [3, 1, 0]]], (R) => [costMatrix(R, 5, 100)], (R) => [costMatrix(R, 8, 1000)]],
+      big: [{ label: 'n = 16 (순서를 모두 보면 15! 가지)', gen: (R) => [costMatrix(R, 16, 1000000)] }],
+      ref: (c) => {
+        const n = c.length, FULL = 1 << n, INF = Infinity; const dp = new Float64Array(FULL * n).fill(INF);
+        dp[1 * n + 0] = 0;
+        for (let mask = 1; mask < FULL; mask++) {
+          if (!(mask & 1)) continue;
+          for (let i = 0; i < n; i++) {
+            const cur = dp[mask * n + i]; if (cur === INF) continue;
+            for (let j = 0; j < n; j++) { if (mask & (1 << j)) continue; const nm = mask | (1 << j), v = cur + c[i][j]; if (v < dp[nm * n + j]) dp[nm * n + j] = v; }
+          }
+        }
+        let best = INF; for (let i = 1; i < n; i++) best = Math.min(best, dp[(FULL - 1) * n + i] + c[i][0]);
+        return best;
+      },
+      hints: [
+        '방문 순서를 모두 보면 (n − 1)! 가지라 n = 16 에서는 끝나지 않아요.',
+        '"지금까지 방문한 곳의 집합(비트마스크)"과 "지금 위치"가 같으면 앞으로의 최선도 같아요. 이걸 상태로 DP 를 해요.',
+        '`dp[mask][i]` = mask 의 곳들을 들르고 지금 i 에 있을 때까지의 최소 비용. 다음 곳 j 로 넘어가며 갱신하고, 마지막에 0 으로 돌아오는 비용을 더해요.',
+      ],
+      concept: '비트마스크 DP: 집합을 정수로 표현해서 배열 인덱스로 써요. 상태 수 2ⁿ × n, 전이 n → O(2ⁿ n²) ≈ 1,600만 번이에요.',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    public int solution(int[][] cost) {
+        int n = cost.length, full = 1 << n;
+        final int INF = Integer.MAX_VALUE / 2;
+        int[][] dp = new int[full][n];
+        for (int[] row : dp) Arrays.fill(row, INF);
+        dp[1][0] = 0;
+        for (int mask = 1; mask < full; mask++) {
+            if ((mask & 1) == 0) continue;
+            for (int i = 0; i < n; i++) {
+                int cur = dp[mask][i];
+                if (cur == INF) continue;
+                for (int j = 0; j < n; j++) {
+                    if ((mask >> j & 1) == 1) continue;
+                    int next = mask | (1 << j);
+                    dp[next][j] = Math.min(dp[next][j], cur + cost[i][j]);
+                }
+            }
+        }
+        int best = INF;
+        for (int i = 1; i < n; i++) best = Math.min(best, dp[full - 1][i] + cost[i][0]);
+        return best;
+    }
+}
+`,
+      explain: '`dp[방문 집합][현재 위치]` 로 최소 비용을 채우고, 마지막에 0번으로 돌아오는 비용을 더해요. O(2ⁿ n²).',
+    },
+
+    /* ================= 트리 ================= */
+    {
+      id: 'tree-leaves', category: 'tree', difficulty: 'easy', title: '부하 직원이 없는 직원 수',
+      desc: '직원 `n` 명(0번 ~ n−1번)의 조직도가 `parent` 로 주어져요. `parent[i]` 는 i 번 직원의 상사 번호이고, 대표는 `parent` 가 -1 이에요 (딱 한 명). **부하 직원이 한 명도 없는 직원**(트리의 리프)이 몇 명인지 return 하세요.',
+      constraints: ['1 ≤ `n` ≤ 200,000', '상사 번호가 부하 번호보다 클 수도 있어요.'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'parent' }] },
+      examples: [
+        { args: [[-1, 0, 0, 1, 1, 3]], expected: 3 },
+        { args: [[-1]], expected: 1 },
+      ],
+      tests: [[[1, -1]], [[-1, 0, 0, 0]], (R) => [randTree(R, 10)], (R) => [randTree(R, 1000)]],
+      big: [{ label: 'n = 200,000', gen: (R) => [randTree(R, 200000)] }],
+      ref: (p) => { const has = new Uint8Array(p.length); for (const x of p) if (x >= 0) has[x] = 1; let c = 0; for (let i = 0; i < p.length; i++) if (!has[i]) c++; return c; },
+      hints: [
+        '직원마다 "나를 상사로 둔 사람이 있나"를 매번 찾으면 O(n²) 이에요.',
+        '`parent` 를 한 번 훑으면서 상사로 등장한 번호에 표시(`boolean[]`)하고, 표시되지 않은 직원을 세요.',
+      ],
+      concept: '트리는 "부모 배열" 하나로도 표현할 수 있어요. 리프 = 누구의 부모도 아닌 노드예요.',
+      solution: String.raw`class Solution {
+    public int solution(int[] parent) {
+        boolean[] hasChild = new boolean[parent.length];
+        for (int p : parent) if (p >= 0) hasChild[p] = true;
+        int count = 0;
+        for (boolean h : hasChild) if (!h) count++;
+        return count;
+    }
+}
+`,
+      explain: '부모로 등장한 노드를 표시하고, 표시되지 않은 노드(리프)를 세요. O(n).',
+    },
+    {
+      id: 'tree-height', category: 'tree', difficulty: 'medium', title: '조직도 깊이',
+      desc: '`parent` 로 주어진 조직도(앞 문제와 같은 형식)에서, 대표부터 가장 먼 직원까지 거치는 **단계 수**(간선 수, 트리의 높이)를 return 하세요. 대표 한 명뿐이면 0 이에요.',
+      constraints: ['1 ≤ `n` ≤ 200,000', '조직도가 한 줄(대표 → 1명 → 1명 → …)일 수도 있어요.'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'parent' }] },
+      examples: [
+        { args: [[-1, 0, 0, 1, 1, 3]], expected: 3 },
+        { args: [[-1]], expected: 0 },
+      ],
+      tests: [[[1, -1]], [[2, 0, -1]], (R) => [randTree(R, 10)], (R) => [randTree(R, 1000)], (R) => [randTree(R, 500, true)]],
+      big: [
+        { label: '한 줄로 이어진 200,000명', gen: (R) => [randTree(R, 200000, true)] },
+        { label: '무작위 200,000명', gen: (R) => [randTree(R, 200000)] },
+      ],
+      ref: (p) => {
+        const n = p.length; const head = new Int32Array(n).fill(-1), next = new Int32Array(n); let root = 0;
+        for (let i = 0; i < n; i++) { if (p[i] < 0) root = i; else { next[i] = head[p[i]]; head[p[i]] = i; } }
+        const depth = new Int32Array(n), q = new Int32Array(n); let h = 0, t = 0, best = 0; q[t++] = root;
+        while (h < t) { const u = q[h++]; best = Math.max(best, depth[u]); for (let v = head[u]; v !== -1; v = next[v]) { depth[v] = depth[u] + 1; q[t++] = v; } }
+        return best;
+      },
+      hints: [
+        '직원마다 대표까지 거슬러 올라가 세면, 한 줄짜리 조직도에서 O(n²) 이에요.',
+        '자식 목록을 만든 뒤 대표에서 BFS 로 내려가면서 깊이를 기록하면 O(n) 이에요.',
+        '재귀 DFS 는 한 줄짜리 조직도에서 깊이가 200,000 이라 스택이 넘칠 수 있어요. 큐(BFS)나 직접 만든 스택을 쓰세요.',
+      ],
+      concept: '트리 높이는 BFS 한 번으로 구해요. 깊은 트리에서는 재귀 대신 반복문으로 바꾸는 습관이 중요해요 (StackOverflowError 방지).',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    public int solution(int[] parent) {
+        int n = parent.length, root = 0;
+        List<Integer>[] children = new List[n];
+        for (int i = 0; i < n; i++) children[i] = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (parent[i] < 0) root = i;
+            else children[parent[i]].add(i);
+        }
+        int[] depth = new int[n];
+        ArrayDeque<Integer> queue = new ArrayDeque<>();
+        queue.add(root);
+        int best = 0;
+        while (!queue.isEmpty()) {
+            int u = queue.poll();
+            best = Math.max(best, depth[u]);
+            for (int v : children[u]) {
+                depth[v] = depth[u] + 1;
+                queue.add(v);
+            }
+        }
+        return best;
+    }
+}
+`,
+      explain: '자식 목록을 만들고 대표에서 BFS 로 내려가며 가장 깊은 깊이를 기록해요. O(n).',
+    },
+    {
+      id: 'tree-lca', category: 'tree', difficulty: 'hard', title: '두 직원의 가장 가까운 공통 상사',
+      desc: '`parent` 로 주어진 조직도(앞 문제와 같은 형식)에서, 질문 `queries[i] = [u, v]` 마다 두 직원의 **가장 가까운 공통 상사**를 구해 순서대로 return 하세요. 한 사람이 다른 사람의 상사이면 그 사람이 답이고, u 와 v 가 같으면 u 가 답이에요 (최소 공통 조상, LCA).',
+      constraints: ['1 ≤ `n` ≤ 100,000', '1 ≤ `queries` 의 길이 ≤ 100,000'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'parent' }, { type: 'int[][]', name: 'queries' }] },
+      examples: [
+        { args: [[-1, 0, 0, 1, 1, 3], [[5, 4], [5, 2], [3, 3], [4, 1]]], expected: [1, 0, 3, 1] },
+        { args: [[-1], [[0, 0]]], expected: [0] },
+      ],
+      tests: [(R) => treeQueries(R, 8, 20), (R) => treeQueries(R, 200, 300), (R) => treeQueries(R, 300, 300, true)],
+      big: [
+        { label: '한 줄로 이어진 100,000명 · 질문 100,000개', gen: (R) => treeQueries(R, 100000, 100000, true) },
+        { label: '무작위 100,000명 · 질문 100,000개', gen: (R) => treeQueries(R, 100000, 100000) },
+      ],
+      ref: (p, qs) => {
+        const n = p.length; let LOG = 1; while ((1 << LOG) < n) LOG++;
+        const head = new Int32Array(n).fill(-1), next = new Int32Array(n); let root = 0;
+        for (let i = 0; i < n; i++) { if (p[i] < 0) root = i; else { next[i] = head[p[i]]; head[p[i]] = i; } }
+        const depth = new Int32Array(n), order = new Int32Array(n); let h = 0, t = 0; order[t++] = root;
+        while (h < t) { const u = order[h++]; for (let v = head[u]; v !== -1; v = next[v]) { depth[v] = depth[u] + 1; order[t++] = v; } }
+        const up = []; up.push(Int32Array.from(p, (x, i) => (x < 0 ? i : x)));
+        for (let k = 1; k <= LOG; k++) { const prev = up[k - 1]; up.push(Int32Array.from(prev, (x) => prev[x])); }
+        return qs.map(([a, b]) => {
+          let u = a, v = b; if (depth[u] < depth[v]) [u, v] = [v, u];
+          let diff = depth[u] - depth[v]; for (let k = 0; diff; k++, diff >>= 1) if (diff & 1) u = up[k][u];
+          if (u === v) return u;
+          for (let k = LOG; k >= 0; k--) if (up[k][u] !== up[k][v]) { u = up[k][u]; v = up[k][v]; }
+          return up[0][u];
+        });
+      },
+      hints: [
+        '두 사람이 한 칸씩 올라가며 만날 때까지 걸으면 질문 하나에 O(깊이) 라서, 한 줄짜리 조직도에서는 너무 느려요.',
+        '먼저 BFS 로 깊이를 구하고, `up[k][x]` = x 의 2ᵏ 번째 상사를 표로 만들어 두세요 (`up[k][x] = up[k-1][ up[k-1][x] ]`).',
+        '깊은 쪽을 같은 깊이까지 2의 거듭제곱 단위로 점프시키고, 그다음 둘의 2ᵏ 번째 상사가 다를 때만 함께 점프해요. 마지막 답은 바로 위 상사예요.',
+      ],
+      concept: '이진 리프팅(binary lifting): 2ᵏ 칸 위를 미리 저장해 두면 위로 몇 칸이든 O(log n) 번 점프로 갈 수 있어요. LCA 의 대표적인 풀이예요.',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    public int[] solution(int[] parent, int[][] queries) {
+        int n = parent.length, log = 1;
+        while ((1 << log) < n) log++;
+        int[] head = new int[n], next = new int[n];
+        Arrays.fill(head, -1);
+        int root = 0;
+        for (int i = 0; i < n; i++) {
+            if (parent[i] < 0) root = i;
+            else { next[i] = head[parent[i]]; head[parent[i]] = i; }
+        }
+        int[] depth = new int[n], order = new int[n];
+        int h = 0, t = 0;
+        order[t++] = root;
+        while (h < t) {
+            int u = order[h++];
+            for (int v = head[u]; v != -1; v = next[v]) {
+                depth[v] = depth[u] + 1;
+                order[t++] = v;
+            }
+        }
+        int[][] up = new int[log + 1][n];
+        for (int i = 0; i < n; i++) up[0][i] = parent[i] < 0 ? i : parent[i];
+        for (int k = 1; k <= log; k++)
+            for (int i = 0; i < n; i++) up[k][i] = up[k - 1][up[k - 1][i]];
+
+        int[] answer = new int[queries.length];
+        for (int q = 0; q < queries.length; q++) {
+            int u = queries[q][0], v = queries[q][1];
+            if (depth[u] < depth[v]) { int tmp = u; u = v; v = tmp; }
+            int diff = depth[u] - depth[v];
+            for (int k = 0; diff > 0; k++, diff >>= 1)
+                if ((diff & 1) == 1) u = up[k][u];
+            if (u != v) {
+                for (int k = log; k >= 0; k--) {
+                    if (up[k][u] != up[k][v]) { u = up[k][u]; v = up[k][v]; }
+                }
+                u = up[0][u];
+            }
+            answer[q] = u;
+        }
+        return answer;
+    }
+}
+`,
+      explain: 'BFS 로 깊이를 구하고 2ᵏ 번째 조상 표를 만든 뒤, 깊이를 맞추고 함께 점프해요. 전처리 O(n log n), 질문당 O(log n).',
+    },
+
+    /* ================= 유니온 파인드 ================= */
+    {
+      id: 'dsu-group-size', category: 'dsu', difficulty: 'medium', title: '친구 추천 그룹 크기',
+      desc: '사용자 `n` 명(0번 ~ n−1번)이 `pairs[i] = [a, b]` 순서대로 친구가 돼요. 친구의 친구도 같은 그룹이에요. **친구를 맺을 때마다** 그 직후 a 가 속한 그룹의 인원 수를 구해, 순서대로 담은 배열을 return 하세요.',
+      constraints: ['2 ≤ `n` ≤ 200,000', '1 ≤ `pairs` 의 길이 ≤ 200,000', 'a ≠ b, 이미 같은 그룹일 수도 있어요.'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'pairs' }] },
+      examples: [
+        { args: [5, [[0, 1], [2, 3], [1, 2], [0, 3]]], expected: [2, 2, 4, 4] },
+        { args: [3, [[0, 1]]], expected: [2] },
+      ],
+      tests: [[2, [[0, 1], [1, 0]]], (R) => randPairs(R, 10, 15), (R) => randPairs(R, 300, 500)],
+      big: [{ label: 'n = 200,000 · 200,000번', gen: (R) => randPairs(R, 200000, 200000) }],
+      ref: (n, pairs) => {
+        const par = Int32Array.from({ length: n }, (_, i) => i), size = new Int32Array(n).fill(1);
+        const find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+        return pairs.map(([a, b]) => { let ra = find(a), rb = find(b); if (ra !== rb) { if (size[ra] < size[rb]) [ra, rb] = [rb, ra]; par[rb] = ra; size[ra] += size[rb]; } return size[find(a)]; });
+      },
+      hints: [
+        '매번 BFS 로 그룹을 다시 세면 O(n) × 200,000 번이라 느려요.',
+        '유니온 파인드: 그룹마다 대표(루트)를 두고, `find(x)` 로 대표를 찾고 `union(a, b)` 로 두 대표를 이어요.',
+        '대표에 그룹 크기를 함께 저장해 두면, 합칠 때 더하기만 하면 돼요. 작은 그룹을 큰 그룹 밑에 붙이고(크기 기준 합치기) 경로 압축까지 하면 거의 O(1) 이에요.',
+      ],
+      concept: '유니온 파인드(Disjoint Set Union)는 "같은 그룹인가?"와 "두 그룹 합치기"를 거의 상수 시간에 처리해요. 경로 압축 + 크기 기준 합치기가 기본 세트예요.',
+      solution: String.raw`class Solution {
+    int[] parent, size;
+
+    public int[] solution(int n, int[][] pairs) {
+        parent = new int[n];
+        size = new int[n];
+        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }
+        int[] answer = new int[pairs.length];
+        for (int i = 0; i < pairs.length; i++) {
+            union(pairs[i][0], pairs[i][1]);
+            answer[i] = size[find(pairs[i][0])];
+        }
+        return answer;
+    }
+
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]]; // 경로 압축 (한 칸 건너뛰기)
+            x = parent[x];
+        }
+        return x;
+    }
+
+    void union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return;
+        if (size[ra] < size[rb]) { int t = ra; ra = rb; rb = t; }
+        parent[rb] = ra;
+        size[ra] += size[rb];
+    }
+}
+`,
+      explain: '크기를 저장하는 유니온 파인드로 합치고, 대표의 크기를 바로 읽어요. 거의 O(1) × 질문 수.',
+    },
+    {
+      id: 'dsu-first-cycle', category: 'dsu', difficulty: 'medium', title: '순환을 만드는 첫 번째 케이블',
+      desc: '서버 `n` 대(0번 ~ n−1번)를 케이블 `cables[i] = [a, b]` 순서대로 연결해요. **이미 (다른 케이블들을 거쳐) 연결돼 있는 두 서버를 다시 잇는**, 즉 처음으로 순환을 만드는 케이블의 번호(1부터)를 return 하세요. 끝까지 순환이 생기지 않으면 -1 이에요.',
+      constraints: ['2 ≤ `n` ≤ 200,000', '1 ≤ `cables` 의 길이 ≤ 200,000', 'a ≠ b'],
+      method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'cables' }] },
+      examples: [
+        { args: [4, [[0, 1], [1, 2], [2, 0], [2, 3]]], expected: 3 },
+        { args: [3, [[0, 1], [1, 2]]], expected: -1 },
+      ],
+      tests: [[2, [[0, 1], [1, 0]]], (R) => treeCables(R, 10, true), (R) => treeCables(R, 10, false), (R) => randPairs(R, 50, 40)],
+      big: [
+        { label: 'n = 200,000 · 마지막 케이블에서 순환', gen: (R) => treeCables(R, 200000, true) },
+        { label: 'n = 200,000 · 순환 없음', gen: (R) => treeCables(R, 200000, false) },
+      ],
+      ref: (n, cables) => {
+        const par = Int32Array.from({ length: n }, (_, i) => i);
+        const find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+        for (let i = 0; i < cables.length; i++) { const ra = find(cables[i][0]), rb = find(cables[i][1]); if (ra === rb) return i + 1; par[ra] = rb; }
+        return -1;
+      },
+      hints: [
+        '케이블을 놓을 때마다 BFS 로 "이미 연결됐나"를 확인하면 O(n) × 케이블 수라 느려요.',
+        '유니온 파인드에서 `find(a) == find(b)` 면 이미 같은 그룹 → 이 케이블이 순환을 만들어요.',
+      ],
+      concept: '그래프에 간선을 하나씩 넣으면서 순환을 찾는 건 유니온 파인드의 대표 활용이에요. 크루스칼 MST 도 같은 원리로 순환을 피해요.',
+      solution: String.raw`class Solution {
+    int[] parent;
+
+    public int solution(int n, int[][] cables) {
+        parent = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+        for (int i = 0; i < cables.length; i++) {
+            int ra = find(cables[i][0]), rb = find(cables[i][1]);
+            if (ra == rb) return i + 1;
+            parent[ra] = rb;
+        }
+        return -1;
+    }
+
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    }
+}
+`,
+      explain: '케이블마다 두 서버의 대표를 비교해 같으면 그 케이블이 답이에요. 거의 O(케이블 수).',
+    },
+    {
+      id: 'dsu-queries', category: 'dsu', difficulty: 'hard', title: '실시간 네트워크 연결 확인',
+      desc: '서버 `n` 대가 있어요. 요청 `queries[i] = [type, a, b]` 를 순서대로 처리해요.\n\n'
+        + '- `type = 0`: a 와 b 를 케이블로 연결해요.\n- `type = 1`: 지금 a 와 b 가 (여러 케이블을 거쳐서라도) 연결돼 있으면 1, 아니면 0 을 결과에 추가해요. a 와 b 가 같으면 1 이에요.\n\n'
+        + '`type = 1` 결과만 순서대로 담은 배열을 return 하세요.',
+      constraints: ['1 ≤ `n` ≤ 200,000', '1 ≤ `queries` 의 길이 ≤ 200,000'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'queries' }] },
+      examples: [
+        { args: [4, [[1, 0, 1], [0, 0, 1], [1, 0, 1], [0, 2, 3], [1, 1, 3], [0, 1, 2], [1, 0, 3]]], expected: [0, 1, 0, 1] },
+        { args: [1, [[1, 0, 0]]], expected: [1] },
+      ],
+      tests: [(R) => connQueries(R, 6, 20), (R) => connQueries(R, 100, 400), (R) => connQueries(R, 1000, 2000)],
+      big: [{ label: 'n = 200,000 · 요청 200,000개', gen: (R) => connQueries(R, 200000, 200000) }],
+      ref: (n, qs) => {
+        const par = Int32Array.from({ length: n }, (_, i) => i), size = new Int32Array(n).fill(1);
+        const find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+        const out = [];
+        for (const [t, a, b] of qs) {
+          let ra = find(a), rb = find(b);
+          if (t === 1) out.push(ra === rb ? 1 : 0);
+          else if (ra !== rb) { if (size[ra] < size[rb]) [ra, rb] = [rb, ra]; par[rb] = ra; size[ra] += size[rb]; }
+        }
+        return out;
+      },
+      hints: [
+        '확인할 때마다 BFS/DFS 를 하면 연결이 커질수록 O(n) 씩 걸려요.',
+        '연결(type 0)은 union, 확인(type 1)은 `find(a) == find(b)` 예요.',
+        '경로 압축과 크기 기준 합치기를 둘 다 하세요. 하나만 하면 특정 입력에서 느려질 수 있어요. `find` 를 재귀로 짜면 깊은 트리에서 스택이 넘칠 수 있어 반복문이 안전해요.',
+      ],
+      concept: '"연결만 늘어나는" 동적 연결성 문제는 유니온 파인드의 본업이에요. 요청 m 개를 O(m α(n)) — 사실상 O(m) 에 처리해요.',
+      solution: String.raw`class Solution {
+    int[] parent, size;
+
+    public int[] solution(int n, int[][] queries) {
+        parent = new int[n];
+        size = new int[n];
+        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }
+        int checks = 0;
+        for (int[] q : queries) if (q[0] == 1) checks++;
+        int[] answer = new int[checks];
+        int k = 0;
+        for (int[] q : queries) {
+            int ra = find(q[1]), rb = find(q[2]);
+            if (q[0] == 1) {
+                answer[k++] = ra == rb ? 1 : 0;
+            } else if (ra != rb) {
+                if (size[ra] < size[rb]) { int t = ra; ra = rb; rb = t; }
+                parent[rb] = ra;
+                size[ra] += size[rb];
+            }
+        }
+        return answer;
+    }
+
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    }
+}
+`,
+      explain: '연결은 크기 기준 union, 확인은 대표 비교. 경로 압축으로 거의 O(1) 이에요.',
+    },
+
+    /* ================= 펜윅·세그먼트 트리 ================= */
+    {
+      id: 'rq-fenwick', category: 'rangeq', difficulty: 'hard', title: '실시간 매출 합계 (펜윅 트리)',
+      desc: '지점별 매출 `nums` 가 있어요. 요청 `queries[i] = [type, a, b]` 를 순서대로 처리해요.\n\n'
+        + '- `type = 1`: a 번 지점(0부터)의 매출을 **b 로 바꿔요**.\n- `type = 2`: a 번부터 b 번 지점까지(포함) 매출 합을 결과에 추가해요.\n\n'
+        + '`type = 2` 결과만 순서대로 담은 배열을 return 하세요.',
+      constraints: ['1 ≤ `nums` 의 길이 ≤ 200,000', '1 ≤ `queries` 의 길이 ≤ 200,000', '0 ≤ 매출 ≤ 1,000,000,000', 'type 2 에서 a ≤ b'],
+      method: { name: 'solution', ret: 'long[]', params: [{ type: 'int[]', name: 'nums' }, { type: 'int[][]', name: 'queries' }] },
+      examples: [
+        { args: [[1, 2, 3, 4, 5], [[2, 0, 4], [1, 2, 10], [2, 1, 3], [2, 2, 2]]], expected: [15, 16, 10] },
+        { args: [[7], [[2, 0, 0], [1, 0, 0], [2, 0, 0]]], expected: [7, 0] },
+      ],
+      tests: [(R) => rangeQueries(R, 8, 20, 100), (R) => rangeQueries(R, 300, 500, 1000000000)],
+      big: [{ label: 'n = 200,000 · 요청 200,000개', gen: (R) => rangeQueries(R, 200000, 200000, 1000000000, true) }],
+      ref: (nums, qs) => {
+        const a = nums.slice(); const out = [];
+        const n = a.length; const tree = new Float64Array(n + 1);
+        const add = (i, d) => { for (i++; i <= n; i += i & -i) tree[i] += d; };
+        const sum = (i) => { let s = 0; for (i++; i > 0; i -= i & -i) s += tree[i]; return s; };
+        a.forEach((v, i) => add(i, v));
+        for (const [t, x, y] of qs) { if (t === 1) { add(x, y - a[x]); a[x] = y; } else out.push(sum(y) - (x > 0 ? sum(x - 1) : 0)); }
+        return out;
+      },
+      hints: [
+        '바꾸기는 O(1) 이지만 합을 매번 더하면 O(n) 이라, 요청 20만 개에서 너무 느려요. 누적합 배열은 반대로 바꾸기가 O(n) 이에요.',
+        '펜윅 트리(BIT): `tree[i]` 가 `i & -i` 길이 구간의 합을 맡아요. 더하기는 `i += i & -i`, 앞부분 합은 `i -= i & -i` 로 움직여요 (1부터 시작하는 인덱스).',
+        '"b 로 바꾸기"는 "b − 지금 값 더하기"로 바꿔서 처리해요. 합은 int 를 넘으니 `long` 으로요.',
+      ],
+      concept: '펜윅 트리는 값 바꾸기와 앞부분 합을 둘 다 O(log n) 에 해요. 구간 합 = 앞부분 합(b) − 앞부분 합(a − 1).',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    long[] tree;
+    int n;
+
+    public long[] solution(int[] nums, int[][] queries) {
+        n = nums.length;
+        tree = new long[n + 1];
+        long[] value = new long[n];
+        for (int i = 0; i < n; i++) { value[i] = nums[i]; add(i, nums[i]); }
+        List<Long> out = new ArrayList<>();
+        for (int[] q : queries) {
+            if (q[0] == 1) {
+                add(q[1], q[2] - value[q[1]]);
+                value[q[1]] = q[2];
+            } else {
+                out.add(prefix(q[2]) - prefix(q[1] - 1));
+            }
+        }
+        long[] answer = new long[out.size()];
+        for (int i = 0; i < answer.length; i++) answer[i] = out.get(i);
+        return answer;
+    }
+
+    void add(int i, long d) {
+        for (i++; i <= n; i += i & -i) tree[i] += d;
+    }
+
+    long prefix(int i) { // nums[0..i] 의 합 (i = -1 이면 0)
+        long s = 0;
+        for (i++; i > 0; i -= i & -i) s += tree[i];
+        return s;
+    }
+}
+`,
+      explain: '펜윅 트리로 바꾸기(차이만큼 더하기)와 앞부분 합을 O(log n) 에 해요.',
+    },
+    {
+      id: 'rq-segment-min', category: 'rangeq', difficulty: 'hard', title: '구간 최저 응답 시간 (세그먼트 트리)',
+      desc: '서버별 응답 시간 `nums` 가 있어요. 요청 `queries[i] = [type, a, b]` 를 순서대로 처리해요.\n\n'
+        + '- `type = 1`: a 번 서버(0부터)의 응답 시간을 **b 로 바꿔요**.\n- `type = 2`: a 번부터 b 번 서버까지(포함) 응답 시간의 **최솟값**을 결과에 추가해요.\n\n'
+        + '`type = 2` 결과만 순서대로 담은 배열을 return 하세요.',
+      constraints: ['1 ≤ `nums` 의 길이 ≤ 200,000', '1 ≤ `queries` 의 길이 ≤ 200,000', '1 ≤ 응답 시간 ≤ 1,000,000,000', 'type 2 에서 a ≤ b'],
+      method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'nums' }, { type: 'int[][]', name: 'queries' }] },
+      examples: [
+        { args: [[5, 3, 8, 6, 1], [[2, 0, 2], [2, 1, 4], [1, 4, 9], [2, 3, 4]]], expected: [3, 1, 6] },
+        { args: [[4], [[2, 0, 0]]], expected: [4] },
+      ],
+      tests: [(R) => rangeQueries(R, 8, 20, 100, false, 1), (R) => rangeQueries(R, 300, 500, 1000000000, false, 1)],
+      big: [{ label: 'n = 200,000 · 요청 200,000개', gen: (R) => rangeQueries(R, 200000, 200000, 1000000000, true, 1) }],
+      ref: (nums, qs) => {
+        const n = nums.length; let size = 1; while (size < n) size <<= 1;
+        const t = new Float64Array(2 * size).fill(Infinity);
+        nums.forEach((v, i) => { t[size + i] = v; });
+        for (let i = size - 1; i > 0; i--) t[i] = Math.min(t[2 * i], t[2 * i + 1]);
+        const out = [];
+        for (const [ty, a, b] of qs) {
+          if (ty === 1) { let i = size + a; t[i] = b; for (i >>= 1; i > 0; i >>= 1) t[i] = Math.min(t[2 * i], t[2 * i + 1]); }
+          else { let lo = a + size, hi = b + size + 1, m = Infinity; while (lo < hi) { if (lo & 1) m = Math.min(m, t[lo++]); if (hi & 1) m = Math.min(m, t[--hi]); lo >>= 1; hi >>= 1; } out.push(m); }
+        }
+        return out;
+      },
+      hints: [
+        '최솟값은 "빼기"가 안 돼서 누적합·펜윅처럼 앞부분 값으로 구간을 구할 수 없어요.',
+        '세그먼트 트리: 노드마다 자기 구간의 최솟값을 저장해요. 크기를 2의 거듭제곱(size)으로 잡으면 잎은 `size + i`, 부모는 `i / 2` 예요.',
+        '바꾸기는 잎을 고치고 부모로 올라가며 다시 계산(O(log n)), 질문은 구간을 O(log n) 개 노드로 나눠 최솟값을 모아요.',
+      ],
+      concept: '세그먼트 트리는 합·최솟값·최댓값처럼 "두 구간을 합칠 수 있는" 연산이면 무엇이든 값 바꾸기와 구간 질문을 O(log n) 에 처리해요.',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    int size;
+    int[] tree;
+
+    public int[] solution(int[] nums, int[][] queries) {
+        int n = nums.length;
+        size = 1;
+        while (size < n) size <<= 1;
+        tree = new int[2 * size];
+        Arrays.fill(tree, Integer.MAX_VALUE);
+        for (int i = 0; i < n; i++) tree[size + i] = nums[i];
+        for (int i = size - 1; i > 0; i--) tree[i] = Math.min(tree[2 * i], tree[2 * i + 1]);
+        List<Integer> out = new ArrayList<>();
+        for (int[] q : queries) {
+            if (q[0] == 1) {
+                int i = size + q[1];
+                tree[i] = q[2];
+                for (i >>= 1; i > 0; i >>= 1) tree[i] = Math.min(tree[2 * i], tree[2 * i + 1]);
+            } else {
+                int lo = q[1] + size, hi = q[2] + size + 1, m = Integer.MAX_VALUE;
+                while (lo < hi) {
+                    if ((lo & 1) == 1) m = Math.min(m, tree[lo++]);
+                    if ((hi & 1) == 1) m = Math.min(m, tree[--hi]);
+                    lo >>= 1;
+                    hi >>= 1;
+                }
+                out.add(m);
+            }
+        }
+        int[] answer = new int[out.size()];
+        for (int i = 0; i < answer.length; i++) answer[i] = out.get(i);
+        return answer;
+    }
+}
+`,
+      explain: '바텀업 세그먼트 트리로 값 바꾸기와 구간 최솟값을 각각 O(log n) 에 처리해요.',
+    },
+
+    /* ================= 완전 탐색·백트래킹 (추가) ================= */
+    {
+      id: 'brute-combination-sum', category: 'brute', difficulty: 'medium', title: '쿠폰 조합 모두 나열하기',
+      desc: '서로 다른 금액의 쿠폰 `coupons` 가 있고, 같은 쿠폰을 **여러 번** 쓸 수 있어요. 합이 정확히 `target` 이 되는 쿠폰 조합을 모두 return 하세요.\n\n'
+        + '각 조합은 금액 오름차순으로, 조합들은 **사전 순**(첫 번째 금액이 작은 것부터, 같으면 다음 금액을 비교)으로 정렬해요. 조합이 없으면 빈 배열이에요.',
+      constraints: ['1 ≤ `coupons` 의 길이 ≤ 10 (값은 모두 달라요)', '1 ≤ `coupons[i]` ≤ 30', '1 ≤ `target` ≤ 30'],
+      method: { name: 'solution', ret: 'int[][]', params: [{ type: 'int[]', name: 'coupons' }, { type: 'int', name: 'target' }] },
+      examples: [
+        { args: [[2, 3, 6, 7], 7], expected: [[2, 2, 3], [7]] },
+        { args: [[5, 3, 2], 8], expected: [[2, 2, 2, 2], [2, 3, 3], [3, 5]] },
+      ],
+      tests: [[[2], 1], [[1], 3], [[7, 3], 7], (R) => [R.shuffle(range(12).map((i) => i + 2)).slice(0, 4), R.int(5, 20)], (R) => [R.shuffle(range(30).map((i) => i + 1)).slice(0, 8), 30]],
+      ref: (coupons, target) => {
+        const c = coupons.slice().sort((x, y) => x - y); const out = []; const cur = [];
+        const go = (start, left) => { if (left === 0) { out.push(cur.slice()); return; } for (let i = start; i < c.length && c[i] <= left; i++) { cur.push(c[i]); go(i, left - c[i]); cur.pop(); } };
+        go(0, target);
+        return out;
+      },
+      hints: [
+        '쿠폰을 먼저 오름차순으로 정렬해 두세요. 그러면 앞에서부터 고르는 순서가 그대로 사전 순이 돼요.',
+        '`dfs(시작 인덱스, 남은 금액)`: i 번 쿠폰을 넣고 `dfs(i, 남은 금액 − c[i])` 로 들어갔다가 나오면서 빼요. 같은 쿠폰을 다시 쓸 수 있어서 i + 1 이 아니라 i 부터예요.',
+        '정렬돼 있으니 쿠폰이 남은 금액보다 크면 그 뒤는 볼 필요가 없어요 (가지치기).',
+      ],
+      concept: '백트래킹은 "선택 → 재귀 → 선택 취소"를 반복해 모든 경우를 만들어요. 시작 인덱스를 넘겨서 같은 조합이 순서만 바뀌어 중복으로 나오지 않게 해요.',
+      solution: String.raw`import java.util.*;
+
+class Solution {
+    int[] c;
+    List<int[]> out = new ArrayList<>();
+    ArrayDeque<Integer> cur = new ArrayDeque<>();
+
+    public int[][] solution(int[] coupons, int target) {
+        c = coupons.clone();
+        Arrays.sort(c);
+        dfs(0, target);
+        return out.toArray(new int[0][]);
+    }
+
+    void dfs(int start, int left) {
+        if (left == 0) {
+            int[] combo = new int[cur.size()];
+            int k = 0;
+            for (int v : cur) combo[k++] = v;
+            out.add(combo);
+            return;
+        }
+        for (int i = start; i < c.length && c[i] <= left; i++) {
+            cur.addLast(c[i]);
+            dfs(i, left - c[i]);
+            cur.removeLast();
+        }
+    }
+}
+`,
+      explain: '정렬한 뒤 시작 인덱스를 넘기는 백트래킹으로 조합을 사전 순으로 만들어요.',
+    },
+    {
+      id: 'brute-sudoku', category: 'brute', difficulty: 'hard', title: '스도쿠 배치 완성',
+      desc: '9 × 9 판 `board` 에 1~9 를 채워요. 0 은 빈칸이에요. 각 **행**, 각 **열**, 굵은 선으로 나뉜 3 × 3 **칸** 안에 1~9 가 한 번씩만 들어가야 해요. 완성된 판을 return 하세요.\n\n'
+        + '답이 여러 개일 수 있으면, **빈칸을 위에서 아래·왼쪽에서 오른쪽 순서로, 작은 숫자부터 넣어 볼 때 처음 찾게 되는 답**을 return 해요. 입력에는 항상 답이 있어요.',
+      constraints: ['`board` 는 9 × 9, 값은 0 ~ 9', '처음 채워진 숫자들은 규칙을 어기지 않아요.'],
+      method: { name: 'solution', ret: 'int[][]', params: [{ type: 'int[][]', name: 'board' }] },
+      examples: [
+        {
+          args: [[[5, 3, 0, 0, 7, 0, 0, 0, 0], [6, 0, 0, 1, 9, 5, 0, 0, 0], [0, 9, 8, 0, 0, 0, 0, 6, 0], [8, 0, 0, 0, 6, 0, 0, 0, 3], [4, 0, 0, 8, 0, 3, 0, 0, 1], [7, 0, 0, 0, 2, 0, 0, 0, 6], [0, 6, 0, 0, 0, 0, 2, 8, 0], [0, 0, 0, 4, 1, 9, 0, 0, 5], [0, 0, 0, 0, 8, 0, 0, 7, 9]]],
+          expected: [[5, 3, 4, 6, 7, 8, 9, 1, 2], [6, 7, 2, 1, 9, 5, 3, 4, 8], [1, 9, 8, 3, 4, 2, 5, 6, 7], [8, 5, 9, 7, 6, 1, 4, 2, 3], [4, 2, 6, 8, 5, 3, 7, 9, 1], [7, 1, 3, 9, 2, 4, 8, 5, 6], [9, 6, 1, 5, 3, 7, 2, 8, 4], [2, 8, 7, 4, 1, 9, 6, 3, 5], [3, 4, 5, 2, 8, 6, 1, 7, 9]],
+        },
+      ],
+      tests: [(R) => [sudokuPuzzle(R, 30)], (R) => [sudokuPuzzle(R, 45)], (R) => [sudokuPuzzle(R, 50)], (R) => [sudokuPuzzle(R, 52)]],
+      ref: (board) => {
+        const b = board.map((r) => r.slice()); const row = new Int32Array(9), col = new Int32Array(9), box = new Int32Array(9); const empty = [];
+        for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const v = b[r][c]; if (v) { const bit = 1 << v; row[r] |= bit; col[c] |= bit; box[(r / 3 | 0) * 3 + (c / 3 | 0)] |= bit; } else empty.push(r * 9 + c); }
+        const go = (k) => {
+          if (k === empty.length) return true;
+          const r = (empty[k] / 9) | 0, c = empty[k] % 9, x = (r / 3 | 0) * 3 + (c / 3 | 0);
+          for (let v = 1; v <= 9; v++) {
+            const bit = 1 << v; if ((row[r] | col[c] | box[x]) & bit) continue;
+            row[r] |= bit; col[c] |= bit; box[x] |= bit; b[r][c] = v;
+            if (go(k + 1)) return true;
+            row[r] ^= bit; col[c] ^= bit; box[x] ^= bit; b[r][c] = 0;
+          }
+          return false;
+        };
+        go(0);
+        return b;
+      },
+      hints: [
+        '빈칸 목록을 위→아래, 왼쪽→오른쪽 순서로 만들고, k 번째 빈칸에 1~9 를 차례로 넣어 보는 재귀 함수를 만들어요.',
+        '"이 숫자를 넣어도 되나"를 매번 행·열·칸 27칸을 훑으면 느려요. 행·열·칸마다 이미 쓴 숫자를 `boolean[9][10]` (또는 비트마스크)로 기억해 두세요.',
+        '다음 빈칸에서 막히면 지금 넣은 숫자를 지우고 다음 숫자를 넣어 봐요 (백트래킹). 끝까지 채우면 true 를 돌려서 바로 멈춰요.',
+      ],
+      concept: '스도쿠는 백트래킹의 대표 문제예요. "넣을 수 있는가"를 O(1) 에 확인하는 것만으로도 탐색이 훨씬 빨라져요.',
+      solution: String.raw`class Solution {
+    int[][] b;
+    boolean[][] row = new boolean[9][10], col = new boolean[9][10], box = new boolean[9][10];
+    int[] empty = new int[81];
+    int count = 0;
+
+    public int[][] solution(int[][] board) {
+        b = new int[9][9];
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                int v = board[r][c];
+                b[r][c] = v;
+                if (v == 0) empty[count++] = r * 9 + c;
+                else { row[r][v] = true; col[c][v] = true; box[r / 3 * 3 + c / 3][v] = true; }
+            }
+        }
+        fill(0);
+        return b;
+    }
+
+    boolean fill(int k) {
+        if (k == count) return true;
+        int r = empty[k] / 9, c = empty[k] % 9, x = r / 3 * 3 + c / 3;
+        for (int v = 1; v <= 9; v++) {
+            if (row[r][v] || col[c][v] || box[x][v]) continue;
+            row[r][v] = col[c][v] = box[x][v] = true;
+            b[r][c] = v;
+            if (fill(k + 1)) return true;
+            row[r][v] = col[c][v] = box[x][v] = false;
+            b[r][c] = 0;
+        }
+        return false;
+    }
+}
+`,
+      explain: '행·열·칸의 사용 여부를 표로 들고, 빈칸을 순서대로 작은 숫자부터 채우는 백트래킹이에요.',
+    },
   ];
+
+  // 문제 순서 = 분류 순서 (같은 분류 안에서는 적힌 순서). 사이드바·"다음 문제"·허브 이어하기가 이 순서를 따라요
+  const catOrder = Object.fromEntries(CATEGORIES.map((c, i) => [c.id, i]));
+  PROBLEMS.forEach((p, i) => { p._i = i; });
+  PROBLEMS.sort((a, b) => (catOrder[a.category] - catOrder[b.category]) || (a._i - b._i));
+  PROBLEMS.forEach((p) => { delete p._i; });
 
   root.ALGO_DATA = { CATEGORIES, PROBLEMS };
 })(typeof window !== 'undefined' ? window : globalThis);

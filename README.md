@@ -4,10 +4,10 @@
 
 | 과목 | 폴더 | 내용 |
 |---|---|---|
-| 🐧 Linux Quest | [`linux/`](linux/) | 가상 터미널로 배우는 서버 명령어 |
+| 🧩 Algorithm Quest | [`algo/`](algo/) | Java 로 푸는 코딩테스트 알고리즘 (17개 분류 · 63문제) |
 | 🗄️ SQL Quest | [`sql/`](sql/) | SQLite WASM 으로 배우는 실무 SQL |
 | ⎇ Git Quest | [`git/`](git/) | 상황별 시나리오로 배우는 Git |
-| 🧩 Algorithm Quest | [`algo/`](algo/) | Java 로 푸는 코딩테스트 알고리즘 |
+| 🐧 Linux Quest | [`linux/`](linux/) | 가상 터미널로 배우는 서버 명령어 |
 
 과목은 서로 섞이지 않고 각자의 영역에서 공부해요. 루트의 `index.html` 은 허브예요.
 

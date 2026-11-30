@@ -13,21 +13,16 @@
 
   window.DEV_QUEST_COURSES = [
     {
-      id: 'linux', path: 'linux/', icon: '🐧', name: 'Linux Quest', short: 'Linux',
-      iconPath: 'M3.5 5.5h17v13h-17z M7.5 10l3 2.5-3 2.5 M13 15h4', tagline: '가상 터미널로 배우는 서버 명령어',
-      desc: '파일 다루기부터 파이프, 프로세스, Docker, vi 까지 서버 운영 생존기.',
-      accent: '#3fb950',
-      storageKey: 'linuxQuestProgress_v1',
-      doneField: 'completed', // 진행 기록에서 완료한 퀘스트가 든 필드 (서버 랭킹 계산도 이 값을 써요)
-      doneIds: (saved) => saved.completed || [],
-      lastId: (saved, items) => (items[saved.currentIndex] ? items[saved.currentIndex].id : null),
-      scripts: () => ['linux/js/missions.js'],
-      // 미션 정의는 가상 파일시스템 헬퍼가 필요하지만, 목록만 만들 땐 빈 헬퍼로 충분해요.
-      items: () => {
-        const noop = () => ({});
-        return window.LINUX_MISSIONS_FACTORY({ D: noop, F: noop, HOME_PATH: [], getNodeFromHome: noop, arraysEqual: noop })
-          .map((m) => ({ id: m.id, difficulty: m.difficulty, title: m.title }));
-      },
+      id: 'algo', path: 'algo/', icon: '🧩', name: 'Algorithm Quest', short: 'Algorithm',
+      iconPath: 'M8.5 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3 M15.5 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3', tagline: 'Java 로 푸는 코딩테스트 알고리즘',
+      desc: '브라우저 안의 진짜 Java 17 로 해시, 스택, 그리디, 이분 탐색, BFS, DP, 다익스트라까지.',
+      accent: '#a371f7',
+      storageKey: 'algoQuestProgress_v1',
+      doneField: 'solved',
+      doneIds: (saved) => saved.solved || [],
+      lastId: (saved) => saved.lastId || null,
+      scripts: () => ['algo/js/problems.js'],
+      items: () => window.ALGO_DATA.PROBLEMS.map((p) => ({ id: p.id, difficulty: p.difficulty, title: p.title })),
     },
     {
       id: 'sql', path: 'sql/', icon: '🗄️', name: 'SQL Quest', short: 'SQL',
@@ -56,16 +51,21 @@
       items: () => window.GP.scenarios.map((s) => ({ id: s.id, difficulty: s.level, title: s.title })),
     },
     {
-      id: 'algo', path: 'algo/', icon: '🧩', name: 'Algorithm Quest', short: 'Algorithm',
-      iconPath: 'M8.5 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 2 1 3 3 3 M15.5 4c2 0 3 1 3 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 2-1 3-3 3', tagline: 'Java 로 푸는 코딩테스트 알고리즘',
-      desc: '브라우저 안의 진짜 Java 17 로 해시, 스택, 그리디, 이분 탐색, BFS, DP, 다익스트라까지.',
-      accent: '#a371f7',
-      storageKey: 'algoQuestProgress_v1',
-      doneField: 'solved',
-      doneIds: (saved) => saved.solved || [],
-      lastId: (saved) => saved.lastId || null,
-      scripts: () => ['algo/js/problems.js'],
-      items: () => window.ALGO_DATA.PROBLEMS.map((p) => ({ id: p.id, difficulty: p.difficulty, title: p.title })),
+      id: 'linux', path: 'linux/', icon: '🐧', name: 'Linux Quest', short: 'Linux',
+      iconPath: 'M3.5 5.5h17v13h-17z M7.5 10l3 2.5-3 2.5 M13 15h4', tagline: '가상 터미널로 배우는 서버 명령어',
+      desc: '파일 다루기부터 파이프, 프로세스, Docker, vi 까지 서버 운영 생존기.',
+      accent: '#3fb950',
+      storageKey: 'linuxQuestProgress_v1',
+      doneField: 'completed', // 진행 기록에서 완료한 퀘스트가 든 필드 (서버 랭킹 계산도 이 값을 써요)
+      doneIds: (saved) => saved.completed || [],
+      lastId: (saved, items) => (items[saved.currentIndex] ? items[saved.currentIndex].id : null),
+      scripts: () => ['linux/js/missions.js'],
+      // 미션 정의는 가상 파일시스템 헬퍼가 필요하지만, 목록만 만들 땐 빈 헬퍼로 충분해요.
+      items: () => {
+        const noop = () => ({});
+        return window.LINUX_MISSIONS_FACTORY({ D: noop, F: noop, HOME_PATH: [], getNodeFromHome: noop, arraysEqual: noop })
+          .map((m) => ({ id: m.id, difficulty: m.difficulty, title: m.title }));
+      },
     },
   ];
 })();
