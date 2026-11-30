@@ -16,6 +16,7 @@
 - **과목 4개**: 과목별 진행률, **랭킹** 미니 목록, 점수 규칙
 - 과목 화면은 주소 끝의 `#퀘스트id` 로 그 퀘스트를 바로 열어요 (예: `sql/index.html#agg-customer-order-count`).
 - 과목 화면에서 정답을 맞힌 **바로 다음에 Enter 나 Tab** 을 누르면 다음 퀘스트로 넘어가요 (그 전에 다른 키를 누르면 원래대로 입력돼요). `DevQuest.nextButton()` / `DevQuest.armNext()` 가 처리해요.
+- **라이트 · 다크 모드**: 처음엔 기기 설정을 따르고, 상단 바의 해·달 버튼(로그인 화면은 오른쪽 위)이나 **내 계정 → 화면 테마**에서 바꿔요. 이 브라우저에 기억해요. [`shared/theme.js`](shared/theme.js) 가 화면을 그리기 전에 `<html data-theme="light|dark">` 를 정하고, 각 화면 CSS 는 `:root[data-theme="light"]` 에서 색 변수만 바꿔요. Linux·Git 의 터미널과 코드 상자는 진짜 터미널처럼 어두운 색을 유지해요. **새 화면·부품을 만들 때는 색을 직접 쓰지 말고 색 변수를 쓰세요.**
 - 아이콘은 이모지 대신 `shared/dq.js` 의 선 아이콘(`DevQuest.icon('bulb')`, HTML 은 `<span data-icon="bulb"></span>`)을 써요. 시나리오 설명·축하 문구 속 이모지는 콘텐츠라 그대로 둬요.
 
 ## 백엔드 (Spring Boot)

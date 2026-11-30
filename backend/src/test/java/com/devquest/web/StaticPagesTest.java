@@ -80,6 +80,14 @@ class StaticPagesTest {
     }
 
     @Test
+    void 테마_스크립트는_로그인_없이() throws Exception {
+        // 로그인 화면도 그리기 전에 라이트·다크를 정해야 해서 로그인 없이 받아요
+        var res = new WebClient(port).get("/shared/theme.js");
+        assertThat(res.statusCode()).isEqualTo(200);
+        assertThat(res.body()).contains("DevQuestTheme");
+    }
+
+    @Test
     void 보안_헤더() throws Exception {
         var hub = web.get("/");
         String csp = hub.headers().firstValue("Content-Security-Policy").orElse("");

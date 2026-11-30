@@ -14,9 +14,19 @@
   :root {
     --bg: #0d1117; --surface: #161b22; --surface-2: #11161d; --line: #21262d; --line-strong: #2f3a4a;
     --text: #c9d1d9; --muted: #9da7b3; --strong: #f0f6fc; --accent: #58a6ff; --accent-ink: #0d1117;
+    --th: #1c2330; --orange: #ffa657; --yellow: #e3b341; --red: #f85149; --green: #3fb950;
     --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
+  /* 라이트 모드 (shared/theme.js 가 <html data-theme="light"> 를 붙여요) */
+  :root[data-theme="light"] {
+    --bg: #f6f8fa; --surface: #ffffff; --surface-2: #f6f8fa; --line: #d8dee4; --line-strong: #c4ccd5;
+    --text: #1f2328; --muted: #59636e; --strong: #0d1117; --accent: #0969da; --accent-ink: #ffffff;
+    --th: #eef1f4; --orange: #bc4c00; --yellow: #9a6700; --red: #cf222e; --green: #1a7f37;
+  }
+  /* 과목 색·티어 색은 흰 바탕에서 옅어서, 글자·아이콘으로 쓸 때만 조금 진하게 */
+  :root[data-theme="light"] .ico, :root[data-theme="light"] .rv-ico, :root[data-theme="light"] .hero-course .ico { filter: brightness(.82) saturate(1.15); }
+  :root[data-theme="light"] .tier-name, :root[data-theme="light"] .pill b, :root[data-theme="light"] .rk-table .tier { filter: brightness(.72) saturate(1.2); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
   a { color: var(--accent); }
@@ -29,7 +39,7 @@
   .logo { display: flex; align-items: center; gap: 10px; color: var(--strong); text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 17px; letter-spacing: .02em; }
   .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
   .top-right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .pill { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: var(--surface); border: 1px solid #2a313c; font-size: 13px; white-space: nowrap; }
+  .pill { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 13px; white-space: nowrap; }
   .pill:empty { display: none; }
   .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tier); }
   .pill b { color: var(--tier); }
@@ -50,7 +60,7 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; font: inherit; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; }
   .btn-primary { background: var(--accent); color: var(--accent-ink); border: 0; }
   .btn-primary:hover { filter: brightness(1.08); }
-  .btn-ghost { border: 1px solid #3a4452; color: var(--text); background: none; font-size: 15px; font-weight: 700; }
+  .btn-ghost { border: 1px solid var(--line-strong); color: var(--text); background: none; font-size: 15px; font-weight: 700; }
   .btn-ghost:hover { background: rgba(139,148,158,.12); }
   .btn:focus-visible, .tile:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
   .skeleton { color: var(--muted); }
@@ -77,11 +87,11 @@
   .activity { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
   .act-head { display: flex; align-items: center; gap: 10px; }
   .flame { width: 32px; height: 32px; flex: none; border-radius: 9px; display: grid; place-items: center; color: var(--muted); background: var(--surface); }
-  .flame.on { color: #ffa657; background: rgba(255,166,87,.14); }
+  .flame.on { color: var(--orange); background: rgba(255,166,87,.14); }
   .act-head b { font-family: var(--mono); font-size: 18px; color: var(--strong); }
   .act-head small { margin-left: 6px; font-size: 12px; color: var(--muted); }
   .act-tip { margin: 0; font-size: 13px; color: var(--muted); }
-  .act-tip b { color: #ffa657; }
+  .act-tip b { color: var(--orange); }
   .week { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .week li { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
   .week .cell { width: 100%; max-width: 30px; aspect-ratio: 1; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
@@ -140,12 +150,12 @@
   .ranking-head h2 { margin: 0; font-size: 20px; color: var(--strong); }
   .rk-note { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
   .rk-tabs { display: flex; gap: 6px; margin: 14px 0 12px; overflow-x: auto; padding-bottom: 2px; }
-  .rk-tabs button { flex: none; min-height: 36px; font: inherit; font-size: 13px; font-weight: 600; padding: 0 14px; border-radius: 99px; cursor: pointer; color: var(--muted); background: transparent; border: 1px solid #2a313c; white-space: nowrap; }
+  .rk-tabs button { flex: none; min-height: 36px; font: inherit; font-size: 13px; font-weight: 600; padding: 0 14px; border-radius: 99px; cursor: pointer; color: var(--muted); background: transparent; border: 1px solid var(--line-strong); white-space: nowrap; }
   .rk-tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
   .rk-tabs button:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
   .rk-list { max-height: 520px; overflow: auto; border-radius: 10px; border: 1px solid var(--line); }
   .rk-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-  .rk-table th { position: sticky; top: 0; z-index: 1; background: #1c2330; color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; padding: 8px 10px; }
+  .rk-table th { position: sticky; top: 0; z-index: 1; background: var(--th); color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; padding: 8px 10px; }
   .rk-table td { padding: 9px 10px; border-top: 1px solid var(--line); }
   .rk-table .num { text-align: right; white-space: nowrap; font-family: var(--mono); }
   .rk-table td.rank { width: 56px; text-align: center; }
@@ -156,7 +166,7 @@
   .rk-table td:last-child, .rk-table th:last-child { padding-right: 14px; }
   .rk-table tr.gap td { text-align: center; color: var(--muted); padding: 2px; font-size: 12px; }
   .rk-foot { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
-  .rk-excluded { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; color: #e3b341; background: rgba(227,179,65,.08); border: 1px solid rgba(227,179,65,.35); }
+  .rk-excluded { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; color: var(--yellow); background: rgba(227,179,65,.08); border: 1px solid rgba(227,179,65,.35); }
   /* 누적 · 이번 주 전환 */
   .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px; border: 1px solid var(--line-strong); flex: none; }
   .seg button { font: inherit; font-size: 12px; font-weight: 700; min-height: 28px; padding: 0 12px; border-radius: 99px; border: 0; cursor: pointer; color: var(--muted); background: transparent; white-space: nowrap; }
@@ -176,9 +186,9 @@
   .rv-title { font-weight: 700; color: var(--strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rv-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); align-items: center; }
   .rv-chip { padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line-strong); font-weight: 600; }
-  .rv-chip.bad { color: #f85149; border-color: rgba(248,81,73,.45); }
-  .rv-chip.warn { color: #e3b341; border-color: rgba(227,179,65,.45); }
-  .rv-chip.ok { color: #3fb950; border-color: rgba(63,185,80,.45); }
+  .rv-chip.bad { color: var(--red); border-color: rgba(248,81,73,.45); }
+  .rv-chip.warn { color: var(--yellow); border-color: rgba(227,179,65,.45); }
+  .rv-chip.ok { color: var(--green); border-color: rgba(63,185,80,.45); }
   .rv-go { flex: none; min-height: 36px; padding: 0 14px; font-size: 14px; }
   .rv-x { flex: none; width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
   .rv-x:hover { background: rgba(139,148,158,.14); color: var(--strong); }
@@ -209,6 +219,7 @@
     .rv-go { flex: 1; }
   }
 </style>
+<script src="shared/theme.js"></script><!-- 라이트·다크 테마 (화면을 그리기 전에) -->
 </head>
 <body>
 <header class="top">

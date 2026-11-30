@@ -117,6 +117,11 @@
   }
   if (location.hash) modeFromHash(); else $('username').focus();
 
+  // 라이트·다크 바꾸기 (오른쪽 위)
+  const tb = DQ.themeButton();
+  tb.classList.add('theme-corner');
+  document.body.appendChild(tb);
+
   // SSO: 서버에 키를 넣은 제공자만 버튼이 보여요 (없으면 이 영역은 숨겨져요)
   DQ.api('/api/auth/providers').then((r) => {
     if (!r.ok || !Array.isArray(r.data) || !r.data.length) return;

@@ -12,8 +12,41 @@
   --accent: #58a6ff;
   --red: #f85149;
   --yellow: #e3b341;
+  --raise: #21262d;
+  --raise-hover: #2d333b;
+  --scroll: #30363d;
   --font-mono: 'Consolas', 'Cascadia Code', 'D2Coding', 'Courier New', monospace;
   --font-ui: -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+}
+
+/* 라이트 모드 (shared/theme.js). 터미널·vi 편집기는 진짜 터미널처럼 어두운 색을 그대로 써요 */
+:root[data-theme="light"] {
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --panel-border: #d0d7de;
+  --text: #1f2328;
+  --muted: #59636e;
+  --green: #1a7f37;
+  --green-glow: #2da44e;
+  --accent: #0969da;
+  --red: #cf222e;
+  --yellow: #9a6700;
+  --raise: #eef1f4;
+  --raise-hover: #e3e8ee;
+  --scroll: #c4ccd5;
+}
+:root[data-theme="light"] #terminalWindow {
+  --text: #c9d1d9;
+  --muted: #8b949e;
+  --green: #56d364;
+  --green-glow: #3fb950;
+  --accent: #58a6ff;
+  --red: #f85149;
+  --yellow: #e3b341;
+  --panel-border: #2a313c;
+  --scroll: #30363d;
+  color: var(--text);
+  color-scheme: dark;
 }
 
 html, body {
@@ -77,7 +110,7 @@ html, body {
 .xp-bar-wrap {
   width: 160px;
   height: 8px;
-  background: #21262d;
+  background: var(--raise);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -177,14 +210,14 @@ html, body {
   width: 100%;
   margin-top: 20px;
   padding: 10px;
-  background: #21262d;
+  background: var(--raise);
   border: 1px solid var(--panel-border);
   color: var(--text);
   border-radius: 8px;
   cursor: pointer;
   font-size: 13px;
 }
-#cheatSheetBtn:hover { background: #2d333b; }
+#cheatSheetBtn:hover { background: var(--raise-hover); }
 
 /* ---------- Terminal pane ---------- */
 #terminalPane {
@@ -548,7 +581,7 @@ html, body {
 #terminalOutput::-webkit-scrollbar-thumb,
 #sidebar::-webkit-scrollbar-thumb,
 .modal-content::-webkit-scrollbar-thumb {
-  background: #30363d;
+  background: var(--scroll);
   border-radius: 4px;
 }
 

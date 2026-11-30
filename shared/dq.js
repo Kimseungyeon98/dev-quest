@@ -97,6 +97,8 @@
     clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7.5V12l3 2',
     trophy: 'M8 21h8 M12 17v4 M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v2a3 3 0 0 0 3 3 M17 6h3v2a3 3 0 0 1-3 3',
     arrow: 'M5 12h14 M13 6l6 6-6 6',
+    sun: 'M12 2.5v2 M12 19.5v2 M4.5 12h-2 M21.5 12h-2 M5.3 5.3l1.4 1.4 M17.3 17.3l1.4 1.4 M5.3 18.7l1.4-1.4 M17.3 6.7l1.4-1.4 M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0z',
+    moon: 'M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z',
     flame: 'M12 3c.6 3.2 3.6 4.7 4.6 7.8A5.6 5.6 0 1 1 6.2 9.4c.8 1.5 1.8 2.3 2.8 2.5C8.4 8.6 10 5.6 12 3z',
     copy: 'M8.5 8.5h11v12h-11z M5.5 15.5h-1v-12h11v1',
     download: 'M12 4v11 M7.5 10.5 12 15l4.5-4.5 M5 20h14',
@@ -506,6 +508,24 @@
 
   /* 로그인한 사람(닉네임)과 로그아웃 버튼. 닉네임을 누르면 내 계정(닉네임·비밀번호·복구 코드) 창이 열려요.
    * 백엔드 없이 파일·serve.js 로 열면(/api/me 가 없으면) 아무것도 안 보여요 */
+  /* 라이트·다크 바꾸기 버튼 (shared/theme.js). 지금이 어두우면 해, 밝으면 달 아이콘 */
+  function themeButton() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dq-theme-btn';
+    const paint = () => {
+      const T = window.DevQuestTheme; if (!T) { b.hidden = true; return; }
+      const dark = T.theme() === 'dark';
+      b.innerHTML = icon(dark ? 'sun' : 'moon', 17);
+      b.title = dark ? '밝은 화면으로' : '어두운 화면으로';
+      b.setAttribute('aria-label', b.title);
+    };
+    b.addEventListener('click', () => { if (window.DevQuestTheme) window.DevQuestTheme.toggle(); });
+    document.addEventListener('dq:theme', paint);
+    paint();
+    return b;
+  }
+
   async function mountAccount(host) {
     if (!host || location.protocol === 'file:') return;
     host.classList.add('dq-account');
@@ -514,6 +534,7 @@
     host.innerHTML = '<span class="dq-sync" aria-live="polite"></span>'
       + `<button type="button" class="dq-user${r.data.hasRecoveryCode || r.data.hasPassword === false ? '' : ' needs-rc'}" title="내 계정 (로그인 아이디: ${esc(r.data.username)})" aria-haspopup="dialog"><span class="dq-avatar" aria-hidden="true">${esc(Array.from(r.data.nickname)[0] || '?')}</span><span class="dq-uname">${esc(r.data.nickname)}</span></button>`
       + '<button type="button" class="dq-logout">로그아웃</button>';
+    host.insertBefore(themeButton(), host.querySelector('.dq-user'));
     host.querySelector('.dq-user').addEventListener('click', () => openAccountDialog());
     host.querySelector('.dq-logout').addEventListener('click', logout);
     if (sync.mode() === 'server') sync.setStatus('saved');
@@ -604,6 +625,14 @@
         <p class="dq-modal-error" role="alert"></p>
         <div class="dq-modal-actions"><button type="submit" class="dq-btn">닉네임 저장</button></div>
       </form>
+
+      <section class="dq-sec" data-sec="theme">
+        <h3>화면 테마</h3>
+        <div class="dq-theme-seg" role="group" aria-label="화면 테마">
+          <button type="button" data-theme-mode="system">기기 설정 따르기</button><button type="button" data-theme-mode="light">밝게</button><button type="button" data-theme-mode="dark">어둡게</button>
+        </div>
+        <p class="dq-modal-hint">이 브라우저에 기억해요. 상단 바의 해·달 버튼으로도 바꿀 수 있어요.</p>
+      </section>
 
       <section class="dq-sec" data-sec="sso" hidden>
         <h3>로그인 연결</h3>
@@ -724,6 +753,10 @@
     });
     if (section === 'delete') box.querySelector('[data-sec="delete"]').open = true;
     renderSso(sec('sso'));
+    const seg = sec('theme').querySelector('.dq-theme-seg');
+    const paintSeg = () => { const mode = window.DevQuestTheme ? window.DevQuestTheme.mode() : 'dark'; seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeMode === mode))); };
+    seg.addEventListener('click', (e) => { const b = e.target.closest('button[data-theme-mode]'); if (b && window.DevQuestTheme) { window.DevQuestTheme.set(b.dataset.themeMode); paintSeg(); } });
+    if (!window.DevQuestTheme) sec('theme').hidden = true; else paintSeg();
   }
 
   /* 내 계정 창의 "로그인 연결": 서버에 키가 있는 제공자만 보여요 (하나도 없으면 영역이 숨겨져요) */
@@ -865,7 +898,7 @@
   })();
 
   window.DevQuest = { DIFFICULTY, DIFF_KEYS, diffKey, diffMeta, levelInfo, needFor, TIERS, tierFor, stats, mountBar, esc, itemHtml, catHtml, api, mountAccount, logout, sync, afterSync, merge, notice, getMe, openNicknameDialog, openAccountDialog, showRecoveryCode, openModal,
-    icon, decorateIcons, armNext, disarmNext, nextButton, review };
+    icon, decorateIcons, armNext, disarmNext, nextButton, review, themeButton };
   // 정적 HTML 의 <span data-icon="…"> 채우기 (스크립트는 body 끝에서 불러서 요소가 이미 있어요)
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => decorateIcons()); else decorateIcons();

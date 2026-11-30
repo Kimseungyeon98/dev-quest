@@ -14,8 +14,34 @@
   --green-glow: #22c55e;
   --red: #f87171;
   --yellow: #fbbf24;
+  --raise: #182238;
+  --raise-hover: #1e2a45;
+  --scroll: #2a3550;
+  --tint: rgba(255,255,255,0.03);
   --font-mono: 'Consolas', 'Cascadia Code', 'D2Coding', 'Courier New', monospace;
   --font-ui: -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+}
+
+/* 라이트 모드 (shared/theme.js) */
+:root[data-theme="light"] {
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --panel-border: #d0d7de;
+  --surface: #f6f8fa;
+  --text: #1f2328;
+  --muted: #59636e;
+  --accent: #0f766e;
+  --accent-dim: rgba(15, 118, 110, 0.12);
+  --blue: #0969da;
+  --green: #1a7f37;
+  --green-glow: #2da44e;
+  --red: #cf222e;
+  --yellow: #9a6700;
+  --raise: #eef1f4;
+  --raise-hover: #e3e8ee;
+  --scroll: #c4ccd5;
+  --tint: rgba(31,35,40,0.04);
+  --accent-ink: #ffffff;
 }
 
 html, body {
@@ -104,14 +130,14 @@ html, body {
   width: 100%;
   margin-top: 10px;
   padding: 10px;
-  background: #182238;
+  background: var(--raise);
   border: 1px solid var(--panel-border);
   color: var(--text);
   border-radius: 8px;
   cursor: pointer;
   font-size: 13px;
 }
-#cheatSheetBtn:hover { background: #1e2a45; }
+#cheatSheetBtn:hover { background: var(--raise-hover); }
 
 /* ---------- Work pane ---------- */
 #workPane {
@@ -253,7 +279,7 @@ html, body {
 #runBtn {
   background: var(--accent);
   border: none;
-  color: #04201c;
+  color: var(--accent-ink);
   font-weight: 700;
   padding: 9px 18px;
   border-radius: 7px;
@@ -279,7 +305,7 @@ html, body {
 }
 .result-table th { background: var(--surface); color: var(--accent); position: sticky; top: 0; }
 .result-table td.cell-null { color: var(--muted); font-style: italic; }
-.result-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+.result-table tbody tr:hover { background: var(--tint); }
 
 #planArea { margin-top: 2px; }
 .plan-text {
@@ -322,7 +348,7 @@ html, body {
 #shortAnswerSubmit {
   background: var(--accent);
   border: none;
-  color: #04201c;
+  color: var(--accent-ink);
   font-weight: 700;
   padding: 9px 18px;
   border-radius: 7px;
@@ -363,7 +389,7 @@ html, body {
 }
 .modal-close:hover { color: var(--text); }
 #cheatSheetList { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-.cheat-item { border-left: 3px solid var(--accent); padding: 6px 12px; background: rgba(255,255,255,0.03); border-radius: 4px; }
+.cheat-item { border-left: 3px solid var(--accent); padding: 6px 12px; background: var(--tint); border-radius: 4px; }
 .cheat-item .cmd { font-family: var(--font-mono); color: var(--accent); font-size: 13px; font-weight: 700; }
 .cheat-item .desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
@@ -372,7 +398,7 @@ html, body {
 /* scrollbars */
 #workPane::-webkit-scrollbar, #sidebar::-webkit-scrollbar, .modal-content::-webkit-scrollbar { width: 8px; }
 #workPane::-webkit-scrollbar-thumb, #sidebar::-webkit-scrollbar-thumb, .modal-content::-webkit-scrollbar-thumb {
-  background: #2a3550; border-radius: 4px;
+  background: var(--scroll); border-radius: 4px;
 }
 
 /* ============================================================
