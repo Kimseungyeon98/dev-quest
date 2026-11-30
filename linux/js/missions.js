@@ -186,7 +186,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'pipe', title: '18화. 최종 미션: 파이프 연결하기', difficulty: 3,
+      id: 'pipe', title: '18화. 파이프 연결하기', difficulty: 3,
       desc: '팀장: "마지막이야. access.log에서 404 에러가 몇 번 발생했는지, 파일을 열어보지 말고 명령어 하나로(파이프로 연결해서) 한 번에 구해봐." (| 기호로 명령어의 출력을 다음 명령어의 입력으로 연결할 수 있어요)',
       fs: { 'access.log': F(['GET /api 200', 'GET /login 404', 'GET /home 200', 'GET /missing 404', 'GET /api 500', 'GET /old 404', 'GET /health 200'].join('\n')) },
       hints: ['cat access.log | grep 404 | wc -l', '파이프(|)는 앞 명령어의 출력 결과를 뒷 명령어의 입력으로 그대로 넘겨줍니다.'],
@@ -748,10 +748,16 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
     },
   ];
 
-  MISSIONS.forEach((m) => {
+  MISSIONS.forEach((m, i) => {
     const hit = Object.keys(LINUX_CATEGORY_OF).find((c) => LINUX_CATEGORY_OF[c].includes(m.id));
     m.category = hit || 'etc';
+    m._i = i;
   });
+
+  // 순서: 분류 순서 → 같은 분류 안에서는 난이도 낮은 것부터 (같으면 적힌 순서). 잠금 해제·"다음 퀘스트"·제목의 "N화" 가 이 순서를 따라요
+  const catOrder = Object.fromEntries((window.LINUX_CATEGORIES || []).map((c, i) => [c.id, i]));
+  MISSIONS.sort((a, b) => ((catOrder[a.category] ?? 99) - (catOrder[b.category] ?? 99)) || (a.difficulty - b.difficulty) || (a._i - b._i));
+  MISSIONS.forEach((m, i) => { delete m._i; m.title = m.title.replace(/^\d+화\. /, `${i + 1}화. `); });
 
   return MISSIONS;
 };

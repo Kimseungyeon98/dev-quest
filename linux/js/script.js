@@ -42,8 +42,9 @@
     }));
     DevQuest.sync.changed('linux'); // 계정에도 저장
   }
+  // 앞 미션을 끝내면 열려요. 이미 끝낸 미션은 순서가 바뀌어도 항상 열려 있어요
   function isUnlocked(i) {
-    return i === 0 || game.completed.has(MISSIONS[i - 1].id);
+    return i === 0 || game.completed.has(MISSIONS[i].id) || game.completed.has(MISSIONS[i - 1].id);
   }
 
   /* ============================================================

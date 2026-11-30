@@ -982,6 +982,12 @@
     }
   );
 
+  // 순서: 분류 순서 → 같은 분류 안에서는 난이도 낮은 것부터 (같으면 적힌 순서). 사이드바·"다음 문제"가 이 순서를 따라요
+  const catOrder = Object.fromEntries(CATEGORIES.map((c, i) => [c.id, i]));
+  PROBLEMS.forEach((p, i) => { p._i = i; });
+  PROBLEMS.sort((a, b) => ((catOrder[a.category] ?? 99) - (catOrder[b.category] ?? 99)) || (a.difficulty - b.difficulty) || (a._i - b._i));
+  PROBLEMS.forEach((p) => { delete p._i; });
+
   const DATA = { SCHEMAS, CATEGORIES, PROBLEMS };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = DATA;

@@ -6,4 +6,5 @@ window.GIT_PLAYBOOK_SCENARIO_FILES = [
   'scenarios-2-merge-undo.js',
   'scenarios-3-history-remote.js',
   'scenarios-4-inspect-advanced.js',
+  'scenario-order.js', // 마지막: 분류 → 난이도 순으로 정렬
 ];
