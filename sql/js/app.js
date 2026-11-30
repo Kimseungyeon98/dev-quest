@@ -229,12 +229,12 @@
   });
 
   function renderProblemBrief(problem) {
-    const diff = DATA.DIFFICULTY_META[problem.difficulty];
+    const diff = window.DevQuest.diffMeta(problem.difficulty);
     el.problemTitle.innerHTML = '';
     const t = document.createElement('span');
     t.textContent = problem.title;
     const tag = document.createElement('span');
-    tag.className = 'diff-tag diff-' + problem.difficulty;
+    tag.className = 'diff-tag ' + diff.cls;
     tag.textContent = `${diff.stars} ${diff.label}`;
     el.problemTitle.appendChild(t);
     el.problemTitle.appendChild(tag);

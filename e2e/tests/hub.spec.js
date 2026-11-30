@@ -70,7 +70,7 @@ test('랭킹을 누적 · 이번 주로 바꿔 볼 수 있고, 고른 기간을 
 
   await seg('#rankMini', 'week').click();
   await expect(page.locator('#rankMini h2 small')).toContainText('이번 주');
-  await expect(page.locator('#rankMini li.me .xp')).toHaveText('200 XP'); // 방금 깬 쉬움 2개
+  await expect(page.locator('#rankMini li.me .xp')).toHaveText('100 XP'); // 방금 깬 입문(50 XP) 2개
   await page.click('#openRanking');
   await expect(seg('#ranking', 'week')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#rankingBody thead th')).toHaveText(['순위', '닉네임', 'XP', '완료']);

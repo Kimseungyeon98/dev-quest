@@ -2,12 +2,12 @@
 :root {
   --dq-surface: #151b23; --dq-raise: #1f2630; --dq-field: #0d1117; --dq-line: #2a313c; --dq-line-2: #3a4452;
   --dq-text: #c9d1d9; --dq-strong: #f0f6fc; --dq-muted: #8b949e; --dq-accent-ink: #0d1117;
-  --dq-blue: #58a6ff; --dq-green: #56d364; --dq-yellow: #e3b341; --dq-red: #ff7b72; --dq-orange: #ffa657;
+  --dq-blue: #58a6ff; --dq-green: #56d364; --dq-yellow: #e3b341; --dq-red: #ff7b72; --dq-orange: #ffa657; --dq-cyan: #56d4dd;
 }
 :root[data-theme="light"] {
   --dq-surface: #ffffff; --dq-raise: #eef1f4; --dq-field: #ffffff; --dq-line: #d0d7de; --dq-line-2: #b8c0ca;
   --dq-text: #1f2328; --dq-strong: #0d1117; --dq-muted: #59636e; --dq-accent-ink: #ffffff;
-  --dq-blue: #0969da; --dq-green: #1a7f37; --dq-yellow: #9a6700; --dq-red: #cf222e; --dq-orange: #bc4c00;
+  --dq-blue: #0969da; --dq-green: #1a7f37; --dq-yellow: #9a6700; --dq-red: #cf222e; --dq-orange: #bc4c00; --dq-cyan: #1b7c83;
 }
 /* Dev Quest 공용 상단 바 — 모든 과목이 똑같은 모양을 써요 */
 .dqbar {
@@ -78,7 +78,8 @@
 .dq-i-ck { width: 18px; color: var(--dq-green); font-weight: 800; flex: none; text-align: center; }
 .dq-item.done .dq-i-ti { color: var(--muted, var(--dq-muted)); }
 /* 난이도 표시 (모든 과목 공통 색) */
-.diff-easy { color: var(--dq-green); } .diff-medium { color: var(--dq-yellow); } .diff-hard { color: var(--dq-red); }
+/* 5단계: 1 입문 · 2 초급 · 3 중급 · 4 고급 · 5 심화 */
+.diff-1 { color: var(--dq-cyan); } .diff-2 { color: var(--dq-green); } .diff-3 { color: var(--dq-yellow); } .diff-4 { color: var(--dq-orange); } .diff-5 { color: var(--dq-red); }
 /* 로그인한 아이디 + 로그아웃 (허브와 과목 상단 바 공통) */
 .dq-account:empty { display: none; }
 .dq-account { display: flex; align-items: center; gap: 8px; flex: none; font-size: 12px; color: var(--muted, var(--dq-muted)); }

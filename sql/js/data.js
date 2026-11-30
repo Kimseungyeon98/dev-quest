@@ -531,19 +531,13 @@
     { id: 'perf', desc: '실행 계획 읽기와 인덱스 튜닝', label: '인덱스 & 성능 튜닝', icon: '⚡' },
   ];
 
-  const DIFFICULTY_META = {
-    easy: { label: '초급', stars: '★☆☆' },
-    medium: { label: '중급', stars: '★★☆' },
-    hard: { label: '고급', stars: '★★★' },
-  };
-
   const PROBLEMS = [];
   /* ============================================================
    * 1. 기본 조회
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'basics-vip', category: 'basics', difficulty: 'easy', schemaId: 'ecommerce', type: 'query',
+      id: 'basics-vip', category: 'basics', difficulty: 1, schemaId: 'ecommerce', type: 'query',
       title: 'VIP 등급 고객 조회',
       scenario: 'PM: "이번에 VIP 등급 고객한테 감사 쿠폰 보낼 건데, 이름이랑 이메일 리스트 좀 뽑아주세요. 가입일 오래된 순으로요."',
       hints: ['WHERE grade = \'VIP\'', 'ORDER BY signup_date 로 오래된 순(오름차순) 정렬하세요.'],
@@ -554,7 +548,7 @@
       starterSql: '-- customers 테이블에서 VIP 등급 고객의 name, email을 가입일 오름차순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'basics-recent-users', category: 'basics', difficulty: 'easy', schemaId: 'community', type: 'query',
+      id: 'basics-recent-users', category: 'basics', difficulty: 1, schemaId: 'community', type: 'query',
       title: '최근 가입한 회원 10명',
       scenario: '운영자: "최근에 누가 새로 가입했는지 확인하고 싶어요. 가장 최근 가입자부터 10명만 보여주세요."',
       hints: ['ORDER BY joined_at DESC', 'LIMIT 10'],
@@ -565,7 +559,7 @@
       starterSql: '-- users 테이블에서 최근 가입한 10명을 조회하세요\nSELECT\n',
     },
     {
-      id: 'basics-unpaid-invoices', category: 'basics', difficulty: 'easy', schemaId: 'saas_billing', type: 'query',
+      id: 'basics-unpaid-invoices', category: 'basics', difficulty: 1, schemaId: 'saas_billing', type: 'query',
       title: '미납 청구서 찾기',
       scenario: '재무팀: "이번 달 미납 청구서 목록이 필요해요. billing_month가 2024-05인 것 중에 아직 결제 안 된 것만요."',
       hints: ["WHERE billing_month = '2024-05'", 'paid_at이 NULL인 행을 찾으려면 paid_at IS NULL 을 씁니다. (= NULL 은 동작하지 않아요!)'],
@@ -576,7 +570,7 @@
       starterSql: "-- 2024-05 청구서 중 미납(paid_at이 NULL)인 건을 조회하세요\nSELECT\n",
     },
     {
-      id: 'basics-low-stock', category: 'basics', difficulty: 'easy', schemaId: 'perf_shop', type: 'query',
+      id: 'basics-low-stock', category: 'basics', difficulty: 2, schemaId: 'perf_shop', type: 'query',
       title: '특정 카테고리 고가 상품',
       scenario: 'MD: "전자기기 카테고리 중에서 5만원 넘는 상품만 가격 높은 순으로 보여주세요."',
       hints: ["WHERE category = '전자기기' AND price > 50000", 'ORDER BY price DESC'],
@@ -587,7 +581,7 @@
       starterSql: '-- products 테이블에서 전자기기 중 5만원 초과 상품을 가격 높은 순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'basics-room-schedule', category: 'basics', difficulty: 'easy', schemaId: 'booking', type: 'query',
+      id: 'basics-room-schedule', category: 'basics', difficulty: 2, schemaId: 'booking', type: 'query',
       title: '특정 회의실 예약 내역',
       scenario: '총무팀: "한라회의실(room_id=1) 예약 내역을 시간순으로 전부 보여주세요."',
       hints: ['WHERE room_id = 1', 'ORDER BY start_time'],
@@ -604,7 +598,7 @@
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'join-order-customer', category: 'join', difficulty: 'easy', schemaId: 'ecommerce', type: 'query',
+      id: 'join-order-customer', category: 'join', difficulty: 2, schemaId: 'ecommerce', type: 'query',
       title: '주문에 고객 이름 붙이기',
       scenario: 'CS팀: "주문 목록에 고객 이름이 안 보여서 매번 customer_id로 다시 찾아봐야 해요. 주문번호, 고객이름, 주문일, 상태를 한 번에 보여주세요."',
       hints: ['orders와 customers를 customer_id = id 조건으로 INNER JOIN 하세요.'],
@@ -615,7 +609,7 @@
       starterSql: '-- orders와 customers를 조인해서 주문id, 고객이름, 주문일, 상태를 조회하세요\nSELECT\n',
     },
     {
-      id: 'join-category-revenue', category: 'join', difficulty: 'medium', schemaId: 'ecommerce', type: 'query',
+      id: 'join-category-revenue', category: 'join', difficulty: 3, schemaId: 'ecommerce', type: 'query',
       title: '카테고리별 판매 매출',
       scenario: '마케팅팀: "카테고리별로 지금까지 얼마나 팔렸는지 매출(수량×단가 합) 좀 뽑아주세요."',
       hints: ['products와 order_items를 product_id로 JOIN 하세요.', 'SUM(quantity * unit_price)로 매출을 계산하고 category로 GROUP BY 하세요.'],
@@ -626,7 +620,7 @@
       starterSql: '-- order_items와 products를 조인해서 카테고리별 매출(SUM(quantity*unit_price))을 매출 높은 순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'join-posts-author-left', category: 'join', difficulty: 'medium', schemaId: 'community', type: 'query',
+      id: 'join-posts-author-left', category: 'join', difficulty: 3, schemaId: 'community', type: 'query',
       title: '게시글 + 작성자 (탈퇴자 포함)',
       scenario: '운영자: "게시글 목록에 작성자 닉네임을 붙여서 보여주세요. 밴 당한 유저가 쓴 글도 빠지면 안 돼요 — 누락 없이 전부 보여야 해요."',
       hints: ['INNER JOIN 대신 LEFT JOIN을 쓰면 posts 쪽 행이 하나도 빠지지 않습니다.', 'posts LEFT JOIN users ON posts.user_id = users.id'],
@@ -637,7 +631,7 @@
       starterSql: '-- posts를 기준으로 users를 LEFT JOIN해서 게시글id, 제목, 작성자명을 조회하세요\nSELECT\n',
     },
     {
-      id: 'join-manager-selfjoin', category: 'join', difficulty: 'hard', schemaId: 'hr_payroll', type: 'query',
+      id: 'join-manager-selfjoin', category: 'join', difficulty: 4, schemaId: 'hr_payroll', type: 'query',
       title: '직원과 매니저 이름 함께 보기',
       scenario: '인사팀: "조직도 자료용으로, 직원 이름이랑 그 직원의 매니저 이름을 나란히 보여주는 표가 필요해요. 매니저가 없는 팀장급은 매니저 칸이 비어있어도 돼요."',
       hints: ['employees 테이블을 자기 자신과 조인합니다 (self join).', 'employees e LEFT JOIN employees m ON e.manager_id = m.id', '팀장은 manager_id가 NULL이라 LEFT JOIN이 필요해요.'],
@@ -648,7 +642,7 @@
       starterSql: '-- employees를 자기 자신과 LEFT JOIN해서 직원명, 매니저명을 조회하세요 (매니저 없으면 NULL)\nSELECT\n',
     },
     {
-      id: 'join-anti-no-reservation', category: 'join', difficulty: 'hard', schemaId: 'booking', type: 'query',
+      id: 'join-anti-no-reservation', category: 'join', difficulty: 4, schemaId: 'booking', type: 'query',
       title: '6월에 한 번도 예약 안 된 회의실',
       scenario: '총무팀: "회의실 활용도 보고서를 써야 하는데, 6월 한 달 동안 아예 예약이 없었던 회의실이 있는지 확인해주세요."',
       hints: ['rooms를 기준으로 reservations를 LEFT JOIN 하세요.', '조인 후 reservations 쪽 컬럼(예: r.id)이 NULL인 행만 WHERE로 걸러내면, "매칭되는 예약이 없는" 회의실만 남습니다.'],
@@ -665,7 +659,7 @@
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'agg-customer-order-count', category: 'aggregate', difficulty: 'medium', schemaId: 'ecommerce', type: 'query',
+      id: 'agg-customer-order-count', category: 'aggregate', difficulty: 3, schemaId: 'ecommerce', type: 'query',
       title: '주문 5건 이상인 단골 고객',
       scenario: 'CRM팀: "단골 고객 등급 산정 때문에, 주문을 5건 이상 한 고객의 id와 주문 건수를 뽑아주세요."',
       hints: ['customer_id로 GROUP BY 하고 COUNT(*)로 건수를 셉니다.', 'GROUP BY 결과에 조건을 걸 땐 WHERE가 아니라 HAVING을 씁니다.'],
@@ -676,7 +670,7 @@
       starterSql: '-- customer_id별 주문건수를 구하고, 5건 이상인 고객만 주문건수 내림차순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'agg-category-avg-price', category: 'aggregate', difficulty: 'easy', schemaId: 'ecommerce', type: 'query',
+      id: 'agg-category-avg-price', category: 'aggregate', difficulty: 2, schemaId: 'ecommerce', type: 'query',
       title: '카테고리별 평균 가격',
       scenario: 'MD: "카테고리별로 평균 상품 가격이 얼마나 되는지 궁금해요. 비싼 카테고리 순으로 보여주세요."',
       hints: ['category로 GROUP BY 하고 AVG(price)를 사용하세요.'],
@@ -687,7 +681,7 @@
       starterSql: '-- products를 카테고리별로 묶어 평균가격을 비싼 순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'agg-top-commented-posts', category: 'aggregate', difficulty: 'medium', schemaId: 'community', type: 'query',
+      id: 'agg-top-commented-posts', category: 'aggregate', difficulty: 3, schemaId: 'community', type: 'query',
       title: '댓글 많은 게시글 TOP 5',
       scenario: '운영자: "요즘 핫한 글이 뭔지 보려고요. 댓글 많은 순으로 게시글 제목이랑 댓글 수 TOP 5 뽑아주세요. 댓글 수가 같으면 게시글 id가 작은 순으로 해주세요."',
       hints: ['posts와 comments를 JOIN한 뒤 post_id(또는 posts.id)로 GROUP BY 하세요.', 'COUNT(comments.id)로 댓글 수를 세고, ORDER BY 댓글수 DESC, 게시글 id ASC 로 정렬한 뒤 LIMIT 5.', '댓글 수가 같은 글이 여러 개일 때는 보조 정렬 기준이 없으면 결과가 매번 달라질 수 있어서, 실무에서도 ORDER BY 뒤에 id 같은 보조 기준을 꼭 붙입니다.'],
@@ -698,7 +692,7 @@
       starterSql: '-- posts와 comments를 조인해서 게시글 제목, 댓글 수를 조회하세요 (댓글 많은 순, 같으면 id 작은 순, 상위 5개)\nSELECT\n',
     },
     {
-      id: 'agg-dept-avg-salary', category: 'aggregate', difficulty: 'medium', schemaId: 'hr_payroll', type: 'query',
+      id: 'agg-dept-avg-salary', category: 'aggregate', difficulty: 3, schemaId: 'hr_payroll', type: 'query',
       title: '부서별 평균 급여, 예산과 함께',
       scenario: '재무팀: "부서별 평균 급여를 부서 예산이랑 같이 보고 싶어요. 부서명, 평균급여, 예산 순서로요."',
       hints: ['employees를 department_id로 GROUP BY 하고, departments와 JOIN해서 이름/예산을 가져오세요.'],
@@ -709,7 +703,7 @@
       starterSql: '-- employees와 departments를 조인해서 부서별 평균급여와 예산을 평균급여 높은 순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'agg-monthly-revenue', category: 'aggregate', difficulty: 'medium', schemaId: 'saas_billing', type: 'query',
+      id: 'agg-monthly-revenue', category: 'aggregate', difficulty: 3, schemaId: 'saas_billing', type: 'query',
       title: '월별 결제 완료 매출',
       scenario: 'CFO: "월별로 실제로 결제된(미납 제외) 매출 합계를 월 순서대로 보여주세요."',
       hints: ['WHERE paid_at IS NOT NULL 로 미납 건을 제외하세요.', 'billing_month로 GROUP BY 하고 SUM(amount).'],
@@ -720,7 +714,7 @@
       starterSql: '-- 결제완료(paid_at NOT NULL)된 청구서만 월별로 합산해서 월 순서대로 조회하세요\nSELECT\n',
     },
     {
-      id: 'agg-room-usage-hours', category: 'aggregate', difficulty: 'hard', schemaId: 'booking', type: 'query',
+      id: 'agg-room-usage-hours', category: 'aggregate', difficulty: 4, schemaId: 'booking', type: 'query',
       title: '회의실별 총 예약 시간',
       scenario: '총무팀: "회의실별로 6월 한 달 동안 총 몇 시간 예약됐는지 집계해주세요. 많이 쓴 순서로요."',
       hints: ["시간 차이는 날짜함수로 계산합니다: (julianday(end_time) - julianday(start_time)) * 24 가 시간(hour) 차이예요.", 'rooms와 reservations를 JOIN하고 room 기준으로 GROUP BY, SUM으로 합산하세요.'],
@@ -737,7 +731,7 @@
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'sub-above-avg-price', category: 'subquery', difficulty: 'medium', schemaId: 'ecommerce', type: 'query',
+      id: 'sub-above-avg-price', category: 'subquery', difficulty: 3, schemaId: 'ecommerce', type: 'query',
       title: '평균보다 비싼 상품',
       scenario: 'MD: "전체 평균 가격보다 비싼 상품만 추려주세요."',
       hints: ['먼저 (SELECT AVG(price) FROM products)로 평균을 구하고, 그 값을 WHERE price > (...) 처럼 스칼라 서브쿼리로 넣으세요.'],
@@ -748,7 +742,7 @@
       starterSql: '-- 전체 평균가격보다 비싼 상품을 가격 높은 순으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'sub-customers-no-order', category: 'subquery', difficulty: 'medium', schemaId: 'ecommerce', type: 'query',
+      id: 'sub-customers-no-order', category: 'subquery', difficulty: 3, schemaId: 'ecommerce', type: 'query',
       title: '한 번도 주문 안 한 고객',
       scenario: 'CRM팀: "휴면 고객 타겟팅을 위해, 가입했지만 한 번도 주문한 적 없는 고객 목록이 필요해요."',
       hints: ['customer_id NOT IN (SELECT customer_id FROM orders) 를 사용하세요.', 'orders.customer_id에 NULL이 있으면 NOT IN이 이상하게 동작하니 주의하세요 (이 테이블엔 NULL이 없어서 괜찮습니다).'],
@@ -759,7 +753,7 @@
       starterSql: '-- orders에 한 번도 등장하지 않은 customer_id를 가진 고객을 조회하세요 (NOT IN)\nSELECT\n',
     },
     {
-      id: 'sub-not-exists-vs-notin', category: 'subquery', difficulty: 'hard', schemaId: 'ecommerce', type: 'query',
+      id: 'sub-not-exists-vs-notin', category: 'subquery', difficulty: 4, schemaId: 'ecommerce', type: 'query',
       title: 'NOT EXISTS로 다시 작성하기',
       scenario: '시니어 개발자: "방금 짠 NOT IN 쿼리, NULL 들어오면 위험하다고 했죠? NOT EXISTS로 같은 결과가 나오게 바꿔보세요."',
       hints: ['NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id) 형태의 상관 서브쿼리를 사용하세요.'],
@@ -771,7 +765,7 @@
       starterSql: '-- NOT EXISTS 상관 서브쿼리로 주문 이력이 없는 고객을 조회하세요\nSELECT\n',
     },
     {
-      id: 'sub-salary-above-dept-avg', category: 'subquery', difficulty: 'hard', schemaId: 'hr_payroll', type: 'query',
+      id: 'sub-salary-above-dept-avg', category: 'subquery', difficulty: 4, schemaId: 'hr_payroll', type: 'query',
       title: '부서 평균보다 급여 높은 직원',
       scenario: '인사팀: "각자 소속 부서 평균 급여보다 더 받는 직원들이 누군지 알고 싶어요."',
       hints: ['상관 서브쿼리: 바깥 쿼리의 e.department_id를 안쪽 서브쿼리에서 참조합니다.', 'WHERE e.salary > (SELECT AVG(salary) FROM employees e2 WHERE e2.department_id = e.department_id)'],
@@ -782,7 +776,7 @@
       starterSql: '-- 각 직원의 급여가 소속 부서 평균급여보다 높은 직원을 상관 서브쿼리로 조회하세요\nSELECT\n',
     },
     {
-      id: 'sub-available-rooms', category: 'subquery', difficulty: 'hard', schemaId: 'booking', type: 'query',
+      id: 'sub-available-rooms', category: 'subquery', difficulty: 5, schemaId: 'booking', type: 'query',
       title: '특정 시간에 예약 가능한 회의실',
       scenario: '직원: "2024-06-10 10:00~11:00에 비어있는 회의실이 어디 있는지 찾아주세요."',
       hints: ['NOT EXISTS로, 그 시간대에 겹치는 예약이 없는 회의실만 찾습니다.', '시간이 겹치는 조건: r.start_time < \'2024-06-10 11:00\' AND r.end_time > \'2024-06-10 10:00\''],
@@ -799,7 +793,7 @@
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'win-row-number-per-customer', category: 'window', difficulty: 'medium', schemaId: 'ecommerce', type: 'query',
+      id: 'win-row-number-per-customer', category: 'window', difficulty: 3, schemaId: 'ecommerce', type: 'query',
       title: '고객별 주문에 순번 매기기',
       scenario: '개발팀: "고객별로 주문 순서(1번째 주문, 2번째 주문...)를 매긴 컬럼이 필요해요. 주문일 기준으로요."',
       hints: ['ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date) 를 사용하세요.'],
@@ -810,7 +804,7 @@
       starterSql: '-- 고객별로 주문일 순서대로 순번을 매기세요 (ROW_NUMBER)\nSELECT\n',
     },
     {
-      id: 'win-rank-salary-in-dept', category: 'window', difficulty: 'medium', schemaId: 'hr_payroll', type: 'query',
+      id: 'win-rank-salary-in-dept', category: 'window', difficulty: 3, schemaId: 'hr_payroll', type: 'query',
       title: '부서 내 급여 순위',
       scenario: '인사팀: "부서마다 급여 1등이 누군지, 전체 직원에 대해 순위를 매겨서 보여주세요."',
       hints: ['RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) 를 사용하세요.'],
@@ -821,7 +815,7 @@
       starterSql: '-- 부서별로 급여 순위를 매기세요 (RANK, 급여 높은 사람이 1등)\nSELECT\n',
     },
     {
-      id: 'win-running-total', category: 'window', difficulty: 'hard', schemaId: 'saas_billing', type: 'query',
+      id: 'win-running-total', category: 'window', difficulty: 4, schemaId: 'saas_billing', type: 'query',
       title: '월별 누적 매출',
       scenario: 'CFO: "월별 매출을 누적으로(이번 달까지 합산) 보여주는 표를 만들어주세요."',
       hints: ['먼저 월별 매출을 GROUP BY로 구한 다음, 그 결과에 SUM(...) OVER (ORDER BY billing_month) 를 씌우세요.', '서브쿼리(또는 CTE)로 월별 매출을 먼저 만들고 바깥에서 윈도우 함수를 적용하는 2단계 구조입니다.'],
@@ -832,7 +826,7 @@
       starterSql: '-- 월별 매출(결제완료분만)을 구한 뒤, 그 결과에 누적합을 구하는 SUM() OVER를 적용하세요\nSELECT\n',
     },
     {
-      id: 'win-top-n-per-category', category: 'window', difficulty: 'hard', schemaId: 'community', type: 'query',
+      id: 'win-top-n-per-category', category: 'window', difficulty: 5, schemaId: 'community', type: 'query',
       title: '카테고리별 조회수 TOP 2',
       scenario: '콘텐츠팀: "카테고리마다 조회수 가장 높은 글 2개씩만 모아서 보여주세요."',
       hints: ['먼저 RANK() OVER (PARTITION BY category ORDER BY view_count DESC)로 순위를 매기고, 바깥 쿼리에서 그 순위가 2 이하인 것만 걸러내세요.', '윈도우 함수 결과는 WHERE에서 바로 못 쓰니, 서브쿼리로 감싸고 바깥에서 WHERE rnk <= 2 처럼 걸러야 합니다.'],
@@ -849,7 +843,7 @@
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'tr-status-label', category: 'transform', difficulty: 'easy', schemaId: 'ecommerce', type: 'query',
+      id: 'tr-status-label', category: 'transform', difficulty: 2, schemaId: 'ecommerce', type: 'query',
       title: '주문 상태를 요약 라벨로 변환',
       scenario: '프론트 개발자: "status 값 그대로 말고, \'취소\'는 \'취소됨\', 나머지는 전부 \'처리중\'으로 묶어서 내려주실 수 있나요? 프론트에서 분기 처리를 줄이고 싶어요."',
       hints: ['CASE WHEN status = \'취소\' THEN \'취소됨\' ELSE \'처리중\' END 형태를 사용하세요.'],
@@ -860,7 +854,7 @@
       starterSql: "-- status가 '취소'면 '취소됨', 아니면 '처리중'으로 라벨링하세요 (CASE WHEN)\nSELECT\n",
     },
     {
-      id: 'tr-tenure-years', category: 'transform', difficulty: 'medium', schemaId: 'hr_payroll', type: 'query',
+      id: 'tr-tenure-years', category: 'transform', difficulty: 3, schemaId: 'hr_payroll', type: 'query',
       title: '근속 연수 계산',
       scenario: '인사팀: "2024-12-31 기준으로 각 직원의 근속 연수가 몇 년인지 계산해주세요."',
       hints: ["(julianday('2024-12-31') - julianday(hire_date)) / 365 로 대략적인 연수를 구할 수 있습니다.", 'CAST(... AS INTEGER)로 정수로 내림할 수 있어요.'],
@@ -871,7 +865,7 @@
       starterSql: "-- 2024-12-31 기준 근속연수를 정수로 계산해서 오래 근무한 순으로 조회하세요\nSELECT\n",
     },
     {
-      id: 'tr-email-domain', category: 'transform', difficulty: 'medium', schemaId: 'ecommerce', type: 'query',
+      id: 'tr-email-domain', category: 'transform', difficulty: 3, schemaId: 'ecommerce', type: 'query',
       title: '이메일 도메인별 고객 수',
       scenario: '마케팅팀: "고객들이 어떤 이메일 서비스를 많이 쓰는지 궁금해요. @ 뒤의 도메인별로 인원수를 세어주세요."',
       hints: ["SUBSTR(email, INSTR(email, '@') + 1) 로 '@' 뒤 부분을 잘라낼 수 있습니다.", '그 결과로 GROUP BY 하고 COUNT(*)를 구하세요.'],
@@ -882,7 +876,7 @@
       starterSql: "-- 이메일의 '@' 뒤 도메인별로 고객 수를 세어 많은 순으로 조회하세요\nSELECT\n",
     },
     {
-      id: 'tr-time-of-day', category: 'transform', difficulty: 'medium', schemaId: 'booking', type: 'query',
+      id: 'tr-time-of-day', category: 'transform', difficulty: 3, schemaId: 'booking', type: 'query',
       title: '예약 시간대를 오전/오후/저녁으로 구간화',
       scenario: '총무팀: "예약이 오전/오후/저녁 중 언제 몰리는지 보고 싶어요. 시간대별로 라벨 붙여서 건수를 세어주세요."',
       hints: ["시작 시각의 '시'만 뽑으려면 CAST(SUBSTR(start_time, 12, 2) AS INTEGER) 를 사용하세요 (예: '2024-06-10 14:00'에서 14).", 'CASE WHEN으로 9~11시=오전, 12~17시=오후, 18시 이후=저녁으로 구간화하세요.'],
@@ -899,7 +893,7 @@
    * ========================================================== */
   PROBLEMS.push(
     {
-      id: 'perf-read-scan', category: 'perf', difficulty: 'easy', schemaId: 'perf_shop', type: 'short-answer',
+      id: 'perf-read-scan', category: 'perf', difficulty: 2, schemaId: 'perf_shop', type: 'short-answer',
       title: '실행계획 읽기: 어디를 훑고 있나요?',
       scenario: 'DBA: "운영 DB에서 이 쿼리가 느리다는 리포트가 올라왔어요. EXPLAIN QUERY PLAN 결과부터 읽는 연습을 해봐요."\n\n대상 쿼리: SELECT * FROM orders WHERE customer_id = 77',
       hints: ['아래 표시된 실행계획에서 "SCAN 테이블명" 형태의 문구를 찾아보세요.', 'SCAN은 인덱스를 못 타고 테이블 전체를 처음부터 끝까지 훑는다는 뜻입니다.'],
@@ -910,7 +904,7 @@
       acceptedAnswers: ['orders'],
     },
     {
-      id: 'perf-add-index', category: 'perf', difficulty: 'medium', schemaId: 'perf_shop', type: 'query',
+      id: 'perf-add-index', category: 'perf', difficulty: 3, schemaId: 'perf_shop', type: 'query',
       title: 'SCAN을 SEARCH로 바꾸기',
       scenario: 'DBA: "customer_id로 주문 조회하는 API가 트래픽이 많은데 매번 3,000건을 다 훑고 있어요. 인덱스부터 만들어주세요."\n\n최적화 대상 쿼리: SELECT * FROM orders WHERE customer_id = 77',
       hints: ['CREATE INDEX idx_orders_customer ON orders(customer_id); 를 입력하고 실행해보세요.', '실행 후 아래 "실행계획" 패널이 SEARCH로 바뀌는지 확인하세요.'],
@@ -924,7 +918,7 @@
       _testSql: 'CREATE INDEX idx_orders_customer ON orders(customer_id);',
     },
     {
-      id: 'perf-composite-index', category: 'perf', difficulty: 'hard', schemaId: 'perf_shop', type: 'query',
+      id: 'perf-composite-index', category: 'perf', difficulty: 4, schemaId: 'perf_shop', type: 'query',
       title: '정렬까지 커버하는 복합 인덱스',
       scenario: 'DBA: "방금 인덱스 만든 쿼리에 ORDER BY까지 붙었더니 다시 느려졌어요. 정렬까지 인덱스로 처리되게 해주세요."\n\n최적화 대상 쿼리: SELECT * FROM orders WHERE customer_id = 77 ORDER BY order_date',
       hints: ['단일 컬럼 인덱스만 있으면 정렬은 별도로 "TEMP B-TREE"를 만들어서 처리합니다 (느림).', 'CREATE INDEX idx_orders_cust_date ON orders(customer_id, order_date); 처럼 조건 컬럼과 정렬 컬럼을 함께 묶은 복합 인덱스를 만들어보세요.', '복합 인덱스는 컬럼 순서가 중요합니다 — WHERE에 쓰는 컬럼을 앞에, ORDER BY 컬럼을 뒤에 둡니다.'],
@@ -938,7 +932,7 @@
       _testSql: 'CREATE INDEX idx_orders_cust_date ON orders(customer_id, order_date);',
     },
     {
-      id: 'perf-indexed-by', category: 'perf', difficulty: 'hard', schemaId: 'perf_shop', type: 'query',
+      id: 'perf-indexed-by', category: 'perf', difficulty: 4, schemaId: 'perf_shop', type: 'query',
       title: '특정 인덱스를 강제로 지정하기 (힌트)',
       scenario: 'DBA: "orders.status에는 이미 idx_orders_status 인덱스가 있어요. MySQL이었으면 FORCE INDEX(idx_orders_status) 처럼 힌트를 줬을 텐데, SQLite에서는 INDEXED BY 절로 특정 인덱스를 콕 집어 쓰게 강제할 수 있어요. status=\'취소\'인 주문을 idx_orders_status를 명시해서 조회해보세요."',
       hints: ["SELECT * FROM orders INDEXED BY idx_orders_status WHERE status = '취소' 형태로 작성하세요.", 'INDEXED BY 뒤에는 반드시 실제로 존재하는 인덱스 이름을 써야 합니다.'],
@@ -951,7 +945,7 @@
       starterSql: "-- idx_orders_status 인덱스를 INDEXED BY로 명시해서 status='취소' 주문을 조회하세요\nSELECT\n",
     },
     {
-      id: 'perf-like-no-index', category: 'perf', difficulty: 'medium', schemaId: 'perf_shop', type: 'short-answer',
+      id: 'perf-like-no-index', category: 'perf', difficulty: 3, schemaId: 'perf_shop', type: 'short-answer',
       title: 'LIKE 검색은 왜 인덱스를 못 탈까',
       scenario: 'DBA: "name 컬럼에 인덱스를 만들어놨는데도 LIKE \'%5\' 검색이 여전히 느리다고 하네요. 왜 그런지 실행계획으로 확인해봐요."\n\n대상 쿼리: SELECT * FROM customers WHERE name LIKE \'%5\'',
       hints: ['인덱스는 "사전처럼" 앞글자부터 순서대로 찾아갑니다. 검색어 앞에 %가 붙으면 어디서부터 찾아야 할지 알 수 없어요.', "반대로 LIKE '김%'처럼 뒤에만 %가 붙으면 인덱스를 탈 수 있습니다."],
@@ -963,7 +957,7 @@
       acceptedAnswers: ['scan', 'SCAN'],
     },
     {
-      id: 'perf-correlated-to-join', category: 'perf', difficulty: 'hard', schemaId: 'perf_shop', type: 'query',
+      id: 'perf-correlated-to-join', category: 'perf', difficulty: 5, schemaId: 'perf_shop', type: 'query',
       title: '상관 서브쿼리를 JOIN으로 리팩터링',
       scenario: '시니어 개발자: "APM에 이 쿼리가 평균 400ms 넘게 걸린다고 떴어요. 주문마다 서브쿼리가 다시 도는 구조라 그래요. 결과는 그대로 두고 JOIN으로 다시 짜볼까요?"\n\n느린 원본 쿼리:\nSELECT o.id, o.customer_id, o.amount\nFROM orders o\nWHERE o.amount > (\n  SELECT AVG(o2.amount) FROM orders o2 WHERE o2.customer_id = o.customer_id\n)',
       hints: ['먼저 고객별 평균금액을 구하는 서브쿼리를 "파생 테이블"로 만드세요: (SELECT customer_id, AVG(amount) AS avg_amt FROM orders GROUP BY customer_id)', '그 파생 테이블을 orders와 customer_id로 JOIN한 뒤, WHERE o.amount > avg_amt 로 비교하세요.'],
@@ -974,7 +968,7 @@
       starterSql: '-- 고객별 평균 주문금액보다 큰 주문을, 상관 서브쿼리 없이 JOIN(파생 테이블)으로 조회하세요\nSELECT\n',
     },
     {
-      id: 'perf-or-to-union', category: 'perf', difficulty: 'hard', schemaId: 'perf_shop', type: 'query',
+      id: 'perf-or-to-union', category: 'perf', difficulty: 5, schemaId: 'perf_shop', type: 'query',
       title: 'OR 조건을 UNION으로 쪼개서 인덱스 활용하기',
       scenario: 'DBA: "customer_id에도 status에도 각각 인덱스가 있는데, OR로 묶은 쿼리는 여전히 풀스캔이에요. 두 조건을 UNION으로 쪼개서 각자 인덱스를 타게 만들어볼까요?"\n\n최적화 대상(원본) 쿼리: SELECT * FROM orders WHERE customer_id = 77 OR status = \'취소\'',
       hints: ['customer_id=77인 결과와 status=\'취소\'인 결과를 각각 SELECT로 조회하고 UNION으로 합치세요.', 'UNION(ALL 없이)은 자동으로 중복을 제거하므로, 두 조건에 동시에 해당하는 주문이 두 번 나오지 않습니다.'],
@@ -988,7 +982,7 @@
     }
   );
 
-  const DATA = { SCHEMAS, CATEGORIES, PROBLEMS, DIFFICULTY_META };
+  const DATA = { SCHEMAS, CATEGORIES, PROBLEMS };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = DATA;
   } else {

@@ -133,4 +133,15 @@ class CompletionsTest {
         assertThat(after.get(more.get(2)).get("live")).isEqualTo(true);
         assertThat(after.get(g.get(0)).get("live")).isEqualTo(false);
     }
+
+    @Test
+    void 난이도가_바뀌면_서버를_켤_때_예전_완료_기록의_XP_도_맞춤() throws Exception {
+        User u = user();
+        String q = ids("sql", 1).get(0);
+        int xp = catalog.course("sql").questXp().get(q);
+        jdbc.update("insert into quest_completions (user_id, course_id, quest_id, xp, completed_at, live) values (?, 'sql', ?, ?, now(), true)",
+                u.id(), q, xp + 77); // 예전 난이도의 XP 였다고 치고
+        scores.recomputeAll();
+        assertThat(jdbc.queryForObject("select xp from quest_completions where user_id = ? and quest_id = ?", Integer.class, u.id(), q)).isEqualTo(xp);
+    }
 }

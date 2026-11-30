@@ -110,9 +110,6 @@ html, body {
 .current-label { text-transform: none; letter-spacing: normal; color: var(--text); font-size: 12px; }
 
 .diff-badge { flex-shrink: 0; font-size: 9px; letter-spacing: 1px; }
-.diff-badge.diff-easy, .diff-tag.diff-easy { color: var(--green); }
-.diff-badge.diff-medium, .diff-tag.diff-medium { color: var(--yellow); }
-.diff-badge.diff-hard, .diff-tag.diff-hard { color: var(--red); }
 .diff-tag {
   display: inline-block;
   margin-left: 10px;
@@ -122,9 +119,7 @@ html, body {
   border-radius: 10px;
   vertical-align: middle;
 }
-.diff-tag.diff-easy { background: rgba(74, 222, 128, 0.15); }
-.diff-tag.diff-medium { background: rgba(251, 191, 36, 0.15); }
-.diff-tag.diff-hard { background: rgba(248, 113, 113, 0.15); }
+.diff-tag { background: color-mix(in srgb, currentColor 14%, transparent); } /* 글자 색은 shared/dq.css 의 .diff-1 ~ .diff-5 */
 
 #cheatSheetBtn {
   width: 100%;

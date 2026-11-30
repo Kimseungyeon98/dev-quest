@@ -140,7 +140,7 @@
   const PROBLEMS = [
     /* ================= 구현·문자열 ================= */
     {
-      id: 'impl-reverse-words', category: 'impl', difficulty: 'easy', title: '로그 문장 뒤집기',
+      id: 'impl-reverse-words', category: 'impl', difficulty: 2, title: '로그 문장 뒤집기',
       desc: '서버 로그 분석기가 문장을 거꾸로 읽어야 해요. 문장 `s` 의 **단어 순서**를 뒤집은 문자열을 return 하세요.\n\n'
         + '단어는 공백으로 구분돼요. `s` 의 앞뒤에 공백이 있거나 단어 사이에 공백이 여러 개 있을 수 있지만, 결과에서는 단어 사이에 공백을 **하나만** 두고 앞뒤 공백은 없애야 해요.',
       constraints: ['1 ≤ `s` 의 길이 ≤ 200,000', '`s` 는 영어 소문자와 공백으로만 이루어져 있고, 단어가 하나 이상 있어요.'],
@@ -180,7 +180,7 @@ class Solution {
       explain: '`trim()` + 정규식 `\\s+` 로 단어만 뽑고, 뒤에서부터 `StringBuilder` 에 붙여요. O(n).',
     },
     {
-      id: 'impl-max-profit', category: 'impl', difficulty: 'easy', title: '서버 비용 최저가에 사서 팔기',
+      id: 'impl-max-profit', category: 'impl', difficulty: 2, title: '서버 비용 최저가에 사서 팔기',
       desc: '클라우드 예약 인스턴스의 날짜별 가격 `prices` 가 주어져요. 어느 하루에 한 번 사고, 그 **이후** 어느 하루에 한 번 팔 때 얻을 수 있는 최대 이익을 return 하세요. 이익을 낼 수 없으면 0 을 return 해요.',
       constraints: ['1 ≤ `prices` 의 길이 ≤ 100,000', '1 ≤ `prices[i]` ≤ 10,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'prices' }] },
@@ -210,7 +210,7 @@ class Solution {
       explain: '한 번 훑으면서 최저가를 갱신하고, 오늘 가격 − 최저가로 최대 이익을 갱신해요. O(n).',
     },
     {
-      id: 'impl-rotate', category: 'impl', difficulty: 'easy', title: '대시보드 위젯 90도 회전',
+      id: 'impl-rotate', category: 'impl', difficulty: 2, title: '대시보드 위젯 90도 회전',
       desc: '대시보드의 위젯 배치를 나타내는 2차원 배열 `board` 를 **시계 방향으로 90도** 회전한 배열을 return 하세요. `board` 는 정사각형이 아닐 수도 있어요 (n × m 이면 결과는 m × n).',
       constraints: ['1 ≤ `board` 의 행/열 개수 ≤ 100', '-1,000 ≤ `board[i][j]` ≤ 1,000'],
       method: { name: 'solution', ret: 'int[][]', params: [{ type: 'int[][]', name: 'board' }] },
@@ -239,7 +239,7 @@ class Solution {
       explain: '`answer[j][n - 1 - i] = board[i][j]` 한 줄이 회전의 전부예요.',
     },
     {
-      id: 'impl-spiral', category: 'impl', difficulty: 'medium', title: '달팽이 모양 좌석 배치',
+      id: 'impl-spiral', category: 'impl', difficulty: 3, title: '달팽이 모양 좌석 배치',
       desc: '세미나실 n × n 좌석에 1 번부터 n² 번까지 번호를 붙여요. 왼쪽 위에서 시작해 **오른쪽 → 아래 → 왼쪽 → 위** 순서로, 벽이나 이미 번호가 붙은 칸을 만나면 시계 방향으로 꺾으며 채워요. 완성된 배치를 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 100'],
       method: { name: 'solution', ret: 'int[][]', params: [{ type: 'int', name: 'n' }] },
@@ -289,7 +289,7 @@ class Solution {
 
     /* ================= 해시 ================= */
     {
-      id: 'hash-two-sum', category: 'hash', difficulty: 'easy', title: '합이 맞는 두 주문 찾기',
+      id: 'hash-two-sum', category: 'hash', difficulty: 2, title: '합이 맞는 두 주문 찾기',
       desc: '정산 담당자가 금액 합이 정확히 `target` 이 되는 주문 두 개를 찾고 있어요. 주문 금액 배열 `nums` 에서 합이 `target` 인 두 원소의 인덱스 `[i, j]` (i < j) 를 return 하세요. 답은 **정확히 하나** 있어요.',
       constraints: ['2 ≤ `nums` 의 길이 ≤ 100,000', '-1,000,000,000 ≤ `nums[i]`, `target` ≤ 1,000,000,000', '같은 원소를 두 번 쓸 수 없어요.'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'nums' }, { type: 'int', name: 'target' }] },
@@ -331,7 +331,7 @@ class Solution {
       explain: '한 번 훑으면서 짝꿍이 이미 맵에 있는지 확인하고, 없으면 자신을 넣어요. O(n).',
     },
     {
-      id: 'hash-anagram-groups', category: 'hash', difficulty: 'medium', title: '애너그램 태그 묶기',
+      id: 'hash-anagram-groups', category: 'hash', difficulty: 3, title: '애너그램 태그 묶기',
       desc: '블로그 태그 중에서 글자 구성이 같은 것(애너그램)은 같은 그룹으로 묶으려고 해요. 예를 들어 `"eat"`, `"tea"`, `"ate"` 는 한 그룹이에요. 태그 배열 `words` 를 묶었을 때 **그룹의 개수**를 return 하세요.',
       constraints: ['1 ≤ `words` 의 길이 ≤ 100,000', '1 ≤ `words[i]` 의 길이 ≤ 10, 영어 소문자'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String[]', name: 'words' }] },
@@ -364,7 +364,7 @@ class Solution {
       explain: '각 단어를 정렬한 문자열을 키로 삼아 HashSet 에 넣어요.',
     },
     {
-      id: 'hash-subarray-sum', category: 'hash', difficulty: 'medium', title: '목표 트래픽 구간 세기',
+      id: 'hash-subarray-sum', category: 'hash', difficulty: 4, title: '목표 트래픽 구간 세기',
       desc: '분 단위 트래픽 변화량 배열 `nums` 가 있어요. 합이 정확히 `k` 인 **연속 구간**의 개수를 return 하세요. 변화량은 음수일 수도 있어요.',
       constraints: ['1 ≤ `nums` 의 길이 ≤ 100,000', '-1,000 ≤ `nums[i]` ≤ 1,000', '-100,000,000 ≤ `k` ≤ 100,000,000', '답이 int 범위를 넘을 수 있어요.'],
       method: { name: 'solution', ret: 'long', params: [{ type: 'int[]', name: 'nums' }, { type: 'int', name: 'k' }] },
@@ -405,7 +405,7 @@ class Solution {
 
     /* ================= 스택·큐·덱 ================= */
     {
-      id: 'stack-brackets', category: 'stack', difficulty: 'easy', title: '설정 파일 괄호 검사',
+      id: 'stack-brackets', category: 'stack', difficulty: 2, title: '설정 파일 괄호 검사',
       desc: 'JSON 비슷한 설정 파일에서 괄호만 뽑아 낸 문자열 `s` 가 있어요. `()`, `[]`, `{}` 가 올바르게 짝지어져 있으면 `true`, 아니면 `false` 를 return 하세요. 올바르다는 건 여는 괄호가 같은 종류의 닫는 괄호로, 올바른 순서로 닫힌다는 뜻이에요.',
       constraints: ['1 ≤ `s` 의 길이 ≤ 200,000', '`s` 는 `()[]{}` 로만 이루어져 있어요.'],
       method: { name: 'solution', ret: 'boolean', params: [{ type: 'String', name: 's' }] },
@@ -456,7 +456,7 @@ class Solution {
       explain: '닫는 괄호마다 스택 맨 위와 짝을 맞추고, 끝났을 때 스택이 비어 있어야 해요.',
     },
     {
-      id: 'stack-next-greater', category: 'stack', difficulty: 'medium', title: '다음 고점 알림',
+      id: 'stack-next-greater', category: 'stack', difficulty: 3, title: '다음 고점 알림',
       desc: '주가 알림 서비스는 각 날짜마다 "오른쪽으로 가장 먼저 나오는 더 높은 가격"을 보여 줘요. 배열 `nums` 의 각 원소에 대해, 오른쪽에서 처음으로 나오는 **자신보다 큰 수**를 담은 배열을 return 하세요. 그런 수가 없으면 -1 이에요.',
       constraints: ['1 ≤ `nums` 의 길이 ≤ 100,000', '1 ≤ `nums[i]` ≤ 1,000,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'nums' }] },
@@ -496,7 +496,7 @@ class Solution {
       explain: '새 값이 들어올 때 자기보다 작은 스택 원소들의 답을 확정하고 꺼내요. 총 O(n).',
     },
     {
-      id: 'stack-josephus', category: 'stack', difficulty: 'medium', title: '원형 테이블 발표 순서',
+      id: 'stack-josephus', category: 'stack', difficulty: 3, title: '원형 테이블 발표 순서',
       desc: '1 번부터 `n` 번까지 개발자가 원형 테이블에 앉아 있어요. 1 번부터 세기 시작해 `k` 번째 사람이 발표하고 자리를 떠나요. 그다음 사람부터 다시 세어 `k` 번째 사람이 발표해요. 모두 발표할 때까지 반복할 때 **발표 순서**를 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 1,000', '1 ≤ `k` ≤ 1,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int', name: 'k' }] },
@@ -530,7 +530,7 @@ class Solution {
       explain: 'k - 1 명을 뒤로 돌리고 k 번째를 꺼내는 걸 n 번 반복해요. O(n·k).',
     },
     {
-      id: 'stack-sliding-max', category: 'stack', difficulty: 'hard', title: '구간별 최대 CPU 사용률',
+      id: 'stack-sliding-max', category: 'stack', difficulty: 4, title: '구간별 최대 CPU 사용률',
       desc: '초 단위 CPU 사용률 `nums` 에서, 길이 `k` 인 구간을 한 칸씩 밀면서 각 구간의 **최댓값**을 구해 배열로 return 하세요. 결과의 길이는 `nums.length - k + 1` 이에요.',
       constraints: ['1 ≤ `k` ≤ `nums` 의 길이 ≤ 100,000', '-10,000 ≤ `nums[i]` ≤ 10,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'nums' }, { type: 'int', name: 'k' }] },
@@ -569,7 +569,7 @@ class Solution {
 
     /* ================= 정렬·그리디 ================= */
     {
-      id: 'greedy-largest-number', category: 'greedy', difficulty: 'medium', title: '가장 큰 버전 번호 만들기',
+      id: 'greedy-largest-number', category: 'greedy', difficulty: 3, title: '가장 큰 버전 번호 만들기',
       desc: '숫자 조각 배열 `numbers` 를 원하는 순서로 이어 붙여 만들 수 있는 **가장 큰 수**를 문자열로 return 하세요. 예를 들어 `[6, 10, 2]` 로는 `"6102"`, `"6210"`, `"1062"` … 를 만들 수 있고 가장 큰 수는 `"6210"` 이에요.',
       constraints: ['1 ≤ `numbers` 의 길이 ≤ 10,000', '0 ≤ `numbers[i]` ≤ 1,000', '답이 매우 클 수 있어서 문자열로 return 해요.'],
       method: { name: 'solution', ret: 'String', params: [{ type: 'int[]', name: 'numbers' }] },
@@ -604,7 +604,7 @@ class Solution {
       explain: '`b + a` 와 `a + b` 를 비교하는 Comparator 로 정렬하고, 맨 앞이 "0" 이면 전부 0 이에요.',
     },
     {
-      id: 'greedy-meetings', category: 'greedy', difficulty: 'medium', title: '회의실 하나로 최대한 많이',
+      id: 'greedy-meetings', category: 'greedy', difficulty: 3, title: '회의실 하나로 최대한 많이',
       desc: '회의실이 하나뿐이에요. 회의 목록 `meetings` 의 각 원소는 `[시작, 끝]` 이고, 한 회의가 끝나는 시각에 바로 다음 회의를 시작할 수 있어요. 겹치지 않게 진행할 수 있는 회의의 **최대 개수**를 return 하세요. 시작과 끝이 같은 회의도 있을 수 있어요.',
       constraints: ['1 ≤ `meetings` 의 길이 ≤ 100,000', '0 ≤ 시작 ≤ 끝 ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[][]', name: 'meetings' }] },
@@ -641,7 +641,7 @@ class Solution {
       explain: '끝나는 시각(같으면 시작 시각) 순으로 정렬한 뒤, 이전 회의가 끝난 뒤 시작하는 회의를 차례로 골라요. O(n log n).',
     },
     {
-      id: 'greedy-boats', category: 'greedy', difficulty: 'medium', title: '서버 랙에 장비 싣기',
+      id: 'greedy-boats', category: 'greedy', difficulty: 3, title: '서버 랙에 장비 싣기',
       desc: '이삿짐 트럭의 각 칸에는 장비를 **최대 2개**까지, 무게 합이 `limit` 이하가 되도록 실을 수 있어요. 장비 무게 배열 `weights` 를 모두 싣는 데 필요한 **칸 수의 최솟값**을 return 하세요.',
       constraints: ['1 ≤ `weights` 의 길이 ≤ 50,000', '40 ≤ `weights[i]` ≤ 240', '`limit` 는 가장 무거운 장비보다 크거나 같아요 (≤ 240).'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'weights' }, { type: 'int', name: 'limit' }] },
@@ -675,7 +675,7 @@ class Solution {
       explain: '정렬 + 양 끝 투 포인터. 무거운 쪽은 항상 싣고, 가벼운 쪽은 함께 실을 수 있을 때만 움직여요.',
     },
     {
-      id: 'greedy-min-rooms', category: 'greedy', difficulty: 'hard', title: '필요한 회의실 수',
+      id: 'greedy-min-rooms', category: 'greedy', difficulty: 4, title: '필요한 회의실 수',
       desc: '오늘 예정된 회의 `intervals` 의 각 원소는 `[시작, 끝)` 이에요 (끝나는 시각에 다른 회의가 시작해도 겹치지 않아요). 모든 회의를 진행하려면 회의실이 **최소 몇 개** 필요한지 return 하세요.',
       constraints: ['1 ≤ `intervals` 의 길이 ≤ 100,000', '0 ≤ 시작 < 끝 ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[][]', name: 'intervals' }] },
@@ -722,7 +722,7 @@ class Solution {
 
     /* ================= 이분 탐색 ================= */
     {
-      id: 'search-count-range', category: 'search', difficulty: 'medium', title: '가격대별 상품 수 조회',
+      id: 'search-count-range', category: 'search', difficulty: 3, title: '가격대별 상품 수 조회',
       desc: '쇼핑몰 상품 가격 배열 `prices` 가 있어요. 조회 요청 `queries` 의 각 원소 `[lo, hi]` 마다 가격이 **lo 이상 hi 이하**인 상품 수를 구해 배열로 return 하세요.',
       constraints: ['1 ≤ `prices` 의 길이 ≤ 100,000', '1 ≤ `queries` 의 길이 ≤ 100,000', '-1,000,000,000 ≤ `prices[i]`, lo ≤ hi ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'prices' }, { type: 'int[][]', name: 'queries' }] },
@@ -771,7 +771,7 @@ class Solution {
       explain: '정렬 O(n log n) + 조회마다 이분 탐색 두 번 O(log n).',
     },
     {
-      id: 'search-cut-cables', category: 'search', difficulty: 'medium', title: '랜선 같은 길이로 자르기',
+      id: 'search-cut-cables', category: 'search', difficulty: 3, title: '랜선 같은 길이로 자르기',
       desc: '길이가 제각각인 랜선 `cables` 를 모두 **같은 정수 길이 L** 로 잘라서 `n` 개 이상 만들려고 해요 (남는 자투리는 버려요). 만들 수 있는 **L 의 최댓값**을 return 하세요. L = 1 이면 항상 만들 수 있어요.',
       constraints: ['1 ≤ `cables` 의 길이 ≤ 10,000', '1 ≤ `cables[i]` ≤ 2,147,483,647 (int 최댓값)', '1 ≤ `n` ≤ 1,000,000, 랜선 길이의 합 ≥ n'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'cables' }, { type: 'int', name: 'n' }] },
@@ -806,7 +806,7 @@ class Solution {
       explain: '가능하면 더 길게(lo = mid), 불가능하면 짧게(hi = mid − 1). 위쪽 중간값 `(lo + hi + 1) / 2` 를 써야 무한 루프가 안 생겨요.',
     },
     {
-      id: 'search-build-servers', category: 'search', difficulty: 'hard', title: '빌드 서버 최소 시간',
+      id: 'search-build-servers', category: 'search', difficulty: 4, title: '빌드 서버 최소 시간',
       desc: '빌드 작업 `n` 개를 서버 여러 대에 나눠 처리해요. `times[i]` 는 i 번 서버가 작업 하나를 처리하는 데 걸리는 시간(분)이에요. 서버는 한 번에 작업 하나만 처리하고, 모든 서버가 동시에 일할 수 있어요. 모든 작업을 끝내는 **최소 시간**을 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 1,000,000', '1 ≤ `times` 의 길이 ≤ 100,000', '1 ≤ `times[i]` ≤ 1,000,000', '답이 int 범위를 넘을 수 있어요.'],
       method: { name: 'solution', ret: 'long', params: [{ type: 'int', name: 'n' }, { type: 'int[]', name: 'times' }] },
@@ -847,7 +847,7 @@ class Solution {
 
     /* ================= 투 포인터·누적합 ================= */
     {
-      id: 'window-range-sum', category: 'window', difficulty: 'easy', title: '기간별 매출 합계',
+      id: 'window-range-sum', category: 'window', difficulty: 2, title: '기간별 매출 합계',
       desc: '일별 매출 배열 `sales` 와 조회 요청 `queries` 가 있어요. 각 요청 `[l, r]` 마다 `sales[l] + … + sales[r]` 을 구해 배열로 return 하세요 (인덱스는 0 부터, 양 끝 포함).',
       constraints: ['1 ≤ `sales` 의 길이 ≤ 100,000', '0 ≤ `sales[i]` ≤ 100,000', '1 ≤ `queries` 의 길이 ≤ 100,000, 0 ≤ l ≤ r < n'],
       method: { name: 'solution', ret: 'long[]', params: [{ type: 'int[]', name: 'sales' }, { type: 'int[][]', name: 'queries' }] },
@@ -878,7 +878,7 @@ class Solution {
       explain: '누적합 배열을 한 번 만들고, 각 요청을 뺄셈 한 번으로 답해요.',
     },
     {
-      id: 'window-longest-unique', category: 'window', difficulty: 'medium', title: '중복 없는 가장 긴 세션',
+      id: 'window-longest-unique', category: 'window', difficulty: 3, title: '중복 없는 가장 긴 세션',
       desc: '사용자 행동 로그 문자열 `s` 에서 **같은 문자가 두 번 나오지 않는** 가장 긴 연속 부분 문자열의 길이를 return 하세요.',
       constraints: ['1 ≤ `s` 의 길이 ≤ 100,000', '`s` 는 출력 가능한 ASCII 문자(공백 포함)로 이루어져 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 's' }] },
@@ -916,7 +916,7 @@ class Solution {
       explain: '문자별 마지막 위치를 배열로 기억하고, 중복이 구간 안에 있을 때만 left 를 앞으로 당겨요.',
     },
     {
-      id: 'window-min-length', category: 'window', difficulty: 'medium', title: '목표 처리량을 넘는 가장 짧은 구간',
+      id: 'window-min-length', category: 'window', difficulty: 3, title: '목표 처리량을 넘는 가장 짧은 구간',
       desc: '초당 처리량 배열 `nums` (모두 양수) 에서 합이 `target` **이상**인 연속 구간 중 가장 짧은 구간의 길이를 return 하세요. 그런 구간이 없으면 0 이에요.',
       constraints: ['1 ≤ `nums` 의 길이 ≤ 100,000', '1 ≤ `nums[i]` ≤ 100', '1 ≤ `target` ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'nums' }, { type: 'int', name: 'target' }] },
@@ -952,7 +952,7 @@ class Solution {
 
     /* ================= 그래프 탐색 ================= */
     {
-      id: 'graph-network', category: 'graph', difficulty: 'easy', title: '사내 네트워크 그룹 수',
+      id: 'graph-network', category: 'graph', difficulty: 2, title: '사내 네트워크 그룹 수',
       desc: '사내 PC `n` 대(0 ~ n-1 번)가 케이블 `cables` 로 연결돼 있어요. 각 원소 `[a, b]` 는 a 와 b 가 직접 연결됐다는 뜻이에요 (양방향). 직접 또는 다른 PC 를 거쳐 서로 연결된 PC 들을 한 그룹으로 볼 때, **그룹의 수**를 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 100,000', '0 ≤ `cables` 의 길이 ≤ 100,000', '0 ≤ a, b < n, a ≠ b'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'cables' }] },
@@ -1003,7 +1003,7 @@ class Solution {
       explain: '방문하지 않은 정점마다 BFS 로 연결된 정점을 모두 방문 처리하고, 시작한 횟수를 세요. O(n + m).',
     },
     {
-      id: 'graph-islands', category: 'graph', difficulty: 'medium', title: '데이터센터 구역 수',
+      id: 'graph-islands', category: 'graph', difficulty: 3, title: '데이터센터 구역 수',
       desc: '데이터센터 평면도 `grid` 에서 1 은 서버 랙, 0 은 빈 공간이에요. **상하좌우**로 붙어 있는 랙들은 하나의 구역이에요. 구역의 수를 return 하세요.',
       constraints: ['1 ≤ `grid` 의 행/열 개수 ≤ 300', '`grid[i][j]` 는 0 또는 1'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[][]', name: 'grid' }] },
@@ -1064,7 +1064,7 @@ class Solution {
       explain: '새 구역의 시작점을 찾을 때마다 BFS 로 구역 전체를 칠해요. 모든 칸을 한 번씩 보므로 O(n·m).',
     },
     {
-      id: 'graph-maze', category: 'graph', difficulty: 'medium', title: '물류 로봇 최단 경로',
+      id: 'graph-maze', category: 'graph', difficulty: 3, title: '물류 로봇 최단 경로',
       desc: '창고 지도 `maze` 에서 1 은 지나갈 수 있는 칸, 0 은 선반이에요. 로봇이 왼쪽 위 `(0, 0)` 에서 오른쪽 아래 `(n-1, m-1)` 까지 상하좌우로 이동할 때 **지나는 칸 수의 최솟값**(시작 칸과 도착 칸 포함)을 return 하세요. 도착할 수 없으면 -1 이에요.',
       constraints: ['1 ≤ `maze` 의 행/열 개수 ≤ 400', '`maze[i][j]` 는 0 또는 1'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[][]', name: 'maze' }] },
@@ -1124,7 +1124,7 @@ class Solution {
       explain: '시작 칸에서 BFS 를 돌리며 거리를 기록하고, 도착 칸을 꺼내는 순간 그 거리를 return 해요.',
     },
     {
-      id: 'graph-word-ladder', category: 'graph', difficulty: 'hard', title: '브랜치 이름 한 글자씩 바꾸기',
+      id: 'graph-word-ladder', category: 'graph', difficulty: 4, title: '브랜치 이름 한 글자씩 바꾸기',
       desc: '브랜치 이름 `begin` 을 `target` 으로 바꾸려고 해요. 한 번에 **한 글자만** 바꿀 수 있고, 바꾼 결과는 반드시 허용 목록 `words` 에 있는 이름이어야 해요. 최소 몇 번 바꿔야 하는지 return 하세요. 바꿀 수 없으면 0 이에요.',
       constraints: ['모든 단어의 길이는 같고 2 ~ 10, 영어 소문자', '1 ≤ `words` 의 길이 ≤ 5,000, 중복 없음', '`begin` ≠ `target`, `begin` 은 `words` 에 없을 수도 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 'begin' }, { type: 'String', name: 'target' }, { type: 'String[]', name: 'words' }] },
@@ -1196,7 +1196,7 @@ class Solution {
 
     /* ================= 동적 계획법 ================= */
     {
-      id: 'dp-stairs', category: 'dp', difficulty: 'easy', title: '배포 단계 오르기',
+      id: 'dp-stairs', category: 'dp', difficulty: 2, title: '배포 단계 오르기',
       desc: '배포 파이프라인에 `n` 개의 단계가 있어요. 한 번에 **1 단계 또는 2 단계**씩 진행할 수 있을 때, 마지막 단계까지 가는 방법의 수를 **1,000,000,007 로 나눈 나머지**로 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 100,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }] },
@@ -1229,7 +1229,7 @@ class Solution {
       explain: '직전 두 값만 있으면 되니 변수 두 개로 O(n) 시간, O(1) 공간이에요.',
     },
     {
-      id: 'dp-coin', category: 'dp', difficulty: 'medium', title: '최소 개수 쿠폰 조합',
+      id: 'dp-coin', category: 'dp', difficulty: 3, title: '최소 개수 쿠폰 조합',
       desc: '여러 금액의 쿠폰 `coupons` 가 무제한으로 있어요. 금액 합이 정확히 `amount` 가 되도록 쿠폰을 고를 때 **최소 쿠폰 수**를 return 하세요. 만들 수 없으면 -1 이에요.',
       constraints: ['1 ≤ `coupons` 의 길이 ≤ 50', '1 ≤ `coupons[i]` ≤ 500', '0 ≤ `amount` ≤ 10,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'coupons' }, { type: 'int', name: 'amount' }] },
@@ -1267,7 +1267,7 @@ class Solution {
       explain: '금액 1 부터 amount 까지, 마지막에 쓴 쿠폰을 하나씩 가정해 최솟값을 구해요. O(amount × 쿠폰 수).',
     },
     {
-      id: 'dp-knapsack', category: 'dp', difficulty: 'medium', title: '노트북 가방 챙기기',
+      id: 'dp-knapsack', category: 'dp', difficulty: 3, title: '노트북 가방 챙기기',
       desc: '출장 가방에 최대 `capacity` 무게까지 담을 수 있어요. 물건 i 의 무게는 `weights[i]`, 가치는 `values[i]` 이고 각 물건은 **하나씩만** 있어요. 담을 수 있는 가치 합의 최댓값을 return 하세요.',
       constraints: ['1 ≤ 물건 수 ≤ 100', '1 ≤ `weights[i]` ≤ 50,000, 0 ≤ `values[i]` ≤ 1,000', '1 ≤ `capacity` ≤ 50,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'weights' }, { type: 'int[]', name: 'values' }, { type: 'int', name: 'capacity' }] },
@@ -1299,7 +1299,7 @@ class Solution {
       explain: '물건마다 용량을 거꾸로 훑으며 "이 물건을 넣는 경우"와 비교해요. O(물건 수 × 용량).',
     },
     {
-      id: 'dp-lcs', category: 'dp', difficulty: 'medium', title: '두 커밋 메시지의 공통 부분',
+      id: 'dp-lcs', category: 'dp', difficulty: 4, title: '두 커밋 메시지의 공통 부분',
       desc: '두 문자열 `a`, `b` 의 **최장 공통 부분 수열(LCS)** 의 길이를 return 하세요. 부분 수열은 순서는 유지하되 연속하지 않아도 되는 문자들의 나열이에요. 예를 들어 `"ACAYKP"` 와 `"CAPCAK"` 의 LCS 는 `"ACAK"` (길이 4) 예요.',
       constraints: ['1 ≤ `a`, `b` 의 길이 ≤ 1,000', '영어 대문자'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 'a' }, { type: 'String', name: 'b' }] },
@@ -1332,7 +1332,7 @@ class Solution {
       explain: '표를 왼쪽 위에서부터 채우고, 오른쪽 아래 칸이 답이에요. O(n·m).',
     },
     {
-      id: 'dp-lis', category: 'dp', difficulty: 'hard', title: '꾸준히 오른 최장 기간',
+      id: 'dp-lis', category: 'dp', difficulty: 4, title: '꾸준히 오른 최장 기간',
       desc: '일별 활성 사용자 수 배열 `nums` 에서 **최장 증가 부분 수열(LIS)** 의 길이를 return 하세요. 부분 수열은 순서를 유지한 채 일부를 고른 것이고, 증가는 엄격하게(같은 값은 안 됨) 커지는 것을 말해요.',
       constraints: ['1 ≤ `nums` 의 길이 ≤ 100,000', '-1,000,000,000 ≤ `nums[i]` ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'nums' }] },
@@ -1368,7 +1368,7 @@ class Solution {
       explain: '`Arrays.binarySearch` 는 값이 없으면 `-(삽입 위치) - 1` 을 돌려줘요. 그 위치를 x 로 바꾸며 tails 를 유지해요. O(n log n).',
     },
     {
-      id: 'dp-edit-distance', category: 'dp', difficulty: 'hard', title: '오타 교정 최소 편집',
+      id: 'dp-edit-distance', category: 'dp', difficulty: 4, title: '오타 교정 최소 편집',
       desc: '검색어 자동 교정을 만들고 있어요. 문자열 `a` 를 `b` 로 바꾸는 데 필요한 **최소 편집 횟수**를 return 하세요. 한 번의 편집은 문자 하나를 **삽입**, **삭제**, 또는 **다른 문자로 교체**하는 거예요.',
       constraints: ['0 ≤ `a`, `b` 의 길이 ≤ 1,000', '영어 소문자'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 'a' }, { type: 'String', name: 'b' }] },
@@ -1406,7 +1406,7 @@ class Solution {
 
     /* ================= 힙·최단 경로·MST ================= */
     {
-      id: 'adv-merge-cost', category: 'adv', difficulty: 'medium', title: '로그 파일 합치기 최소 비용',
+      id: 'adv-merge-cost', category: 'adv', difficulty: 3, title: '로그 파일 합치기 최소 비용',
       desc: '크기가 `sizes` 인 로그 파일들을 하나로 합치려고 해요. 두 파일(크기 a, b)을 합치면 비용이 **a + b** 들고, 합친 결과는 크기 a + b 인 파일 하나가 돼요. 모든 파일을 하나로 합치는 **최소 총비용**을 return 하세요. 파일이 하나면 0 이에요.',
       constraints: ['1 ≤ `sizes` 의 길이 ≤ 100,000', '1 ≤ `sizes[i]` ≤ 1,000', '답이 int 범위를 넘을 수 있어요.'],
       method: { name: 'solution', ret: 'long', params: [{ type: 'int[]', name: 'sizes' }] },
@@ -1442,7 +1442,7 @@ class Solution {
       explain: '최소 힙에서 가장 작은 두 개를 꺼내 합치고 다시 넣기를 반복해요. O(n log n).',
     },
     {
-      id: 'adv-dijkstra', category: 'adv', difficulty: 'hard', title: '배송 거점 최단 거리',
+      id: 'adv-dijkstra', category: 'adv', difficulty: 4, title: '배송 거점 최단 거리',
       desc: '배송 거점 `n` 개(0 ~ n-1)가 도로 `roads` 로 이어져 있어요. 각 원소 `[u, v, w]` 는 u 와 v 사이에 길이 w 인 양방향 도로가 있다는 뜻이에요. 거점 `start` 에서 각 거점까지의 **최단 거리**를 배열로 return 하세요. 갈 수 없는 거점은 -1 이에요.',
       constraints: ['1 ≤ `n` ≤ 20,000', '0 ≤ `roads` 의 길이 ≤ 100,000', '1 ≤ w ≤ 10,000, 같은 두 거점 사이에 도로가 여러 개일 수 있어요.'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'roads' }, { type: 'int', name: 'start' }] },
@@ -1499,7 +1499,7 @@ class Solution {
       explain: '우선순위 큐로 가장 가까운 거점부터 확정하며 이웃 거리를 줄여 나가요. O((n + m) log n).',
     },
     {
-      id: 'adv-topo', category: 'adv', difficulty: 'hard', title: '마이그레이션 실행 순서',
+      id: 'adv-topo', category: 'adv', difficulty: 4, title: '마이그레이션 실행 순서',
       desc: 'DB 마이그레이션 `n` 개(0 ~ n-1)를 실행하려고 해요. `prereq` 의 각 원소 `[a, b]` 는 **a 를 먼저 실행해야 b 를 실행**할 수 있다는 뜻이에요. 가능한 실행 순서 중, 실행할 수 있는 것이 여러 개면 **번호가 작은 것부터** 실행한 순서를 return 하세요. 순환 의존이 있어서 모두 실행할 수 없으면 빈 배열을 return 해요.',
       constraints: ['1 ≤ `n` ≤ 100,000', '0 ≤ `prereq` 의 길이 ≤ 200,000', '0 ≤ a, b < n, a ≠ b'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'prereq' }] },
@@ -1552,7 +1552,7 @@ class Solution {
       explain: '진입 차수 0 인 작업을 최소 힙에 넣고, 꺼낼 때마다 이웃의 진입 차수를 줄여요. O((n + m) log n).',
     },
     {
-      id: 'adv-mst', category: 'adv', difficulty: 'hard', title: '최소 비용으로 지점 연결',
+      id: 'adv-mst', category: 'adv', difficulty: 4, title: '최소 비용으로 지점 연결',
       desc: '회사 지점 `n` 개(0 ~ n-1)를 전용선으로 연결하려고 해요. `links` 의 각 원소 `[a, b, cost]` 는 a 와 b 를 잇는 비용이에요. 모든 지점이 (직접 또는 다른 지점을 거쳐) 연결되도록 할 때 **최소 총비용**을 return 하세요. 항상 모두 연결할 수 있게 주어져요.',
       constraints: ['1 ≤ `n` ≤ 20,000', 'n - 1 ≤ `links` 의 길이 ≤ 100,000', '1 ≤ cost ≤ 100,000', '답이 int 범위를 넘을 수 있어요.'],
       method: { name: 'solution', ret: 'long', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'links' }] },
@@ -1604,7 +1604,7 @@ class Solution {
 
     /* ================= 완전 탐색·백트래킹 ================= */
     {
-      id: 'brute-target-sum', category: 'brute', difficulty: 'medium', title: '부호를 붙여 목표 점수 만들기',
+      id: 'brute-target-sum', category: 'brute', difficulty: 3, title: '부호를 붙여 목표 점수 만들기',
       desc: '숫자 배열 `numbers` 의 각 수 앞에 `+` 또는 `-` 를 붙여(순서는 그대로) 모두 더했을 때 `target` 이 되는 **방법의 수**를 return 하세요.',
       constraints: ['1 ≤ `numbers` 의 길이 ≤ 20', '1 ≤ `numbers[i]` ≤ 50', '-1,000 ≤ `target` ≤ 1,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'numbers' }, { type: 'int', name: 'target' }] },
@@ -1638,7 +1638,7 @@ class Solution {
       explain: '각 수마다 + / − 두 갈래로 재귀하고, 끝에서 합을 확인해요. O(2ⁿ).',
     },
     {
-      id: 'brute-n-queen', category: 'brute', difficulty: 'hard', title: 'N-Queen 서버 배치',
+      id: 'brute-n-queen', category: 'brute', difficulty: 4, title: 'N-Queen 서버 배치',
       desc: 'n × n 격자에 서버 n 대를 배치하려고 해요. 간섭을 피하려면 어떤 두 서버도 **같은 행, 같은 열, 같은 대각선**에 있으면 안 돼요 (체스의 퀸처럼). 가능한 배치 방법의 수를 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 11'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }] },
@@ -1686,7 +1686,7 @@ class Solution {
     },
     /* ================= 해시 (추가) ================= */
     {
-      id: 'hash-first-unique', category: 'hash', difficulty: 'easy', title: '처음으로 한 번만 나온 에러 코드',
+      id: 'hash-first-unique', category: 'hash', difficulty: 1, title: '처음으로 한 번만 나온 에러 코드',
       desc: '에러 코드가 한 글자씩 기록된 문자열 `s` 가 있어요. **딱 한 번만 나온 글자** 중 가장 앞에 있는 글자의 인덱스(0부터)를 return 하세요. 그런 글자가 없으면 -1 을 return 해요.',
       constraints: ['1 ≤ `s` 의 길이 ≤ 300,000', '`s` 는 영어 소문자로만 이루어져 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 's' }] },
@@ -1718,7 +1718,7 @@ class Solution {
 
     /* ================= 이분 탐색 (추가) ================= */
     {
-      id: 'search-rotated', category: 'search', difficulty: 'medium', title: '회전된 버전 목록에서 찾기',
+      id: 'search-rotated', category: 'search', difficulty: 4, title: '회전된 버전 목록에서 찾기',
       desc: '서로 다른 버전 번호를 오름차순으로 정렬해 둔 배열이 어느 지점에서 **회전**됐어요. 예를 들어 `[0,1,2,4,5,6,7]` 이 `[4,5,6,7,0,1,2]` 가 될 수 있어요.\n\n'
         + '회전된 배열 `nums` 와 찾을 값 `targets` 가 주어질 때, 각 값이 있는 **인덱스**를 순서대로 담은 배열을 return 하세요. 없으면 -1 이에요.',
       constraints: ['1 ≤ `nums` 의 길이 ≤ 200,000 (값은 모두 달라요)', '1 ≤ `targets` 의 길이 ≤ 200,000', '-1,000,000,000 ≤ 값 ≤ 1,000,000,000'],
@@ -1775,7 +1775,7 @@ class Solution {
 
     /* ================= 투 포인터·누적합 (추가) ================= */
     {
-      id: 'window-max-sum-k', category: 'window', difficulty: 'easy', title: '연속 k일 최대 방문자 수',
+      id: 'window-max-sum-k', category: 'window', difficulty: 1, title: '연속 k일 최대 방문자 수',
       desc: '날짜별 방문자 수 `visitors` 와 기간 `k` 가 주어져요. **연속된 k일** 방문자 수 합 중 가장 큰 값을 return 하세요.',
       constraints: ['1 ≤ `k` ≤ `visitors` 의 길이 ≤ 300,000', '0 ≤ `visitors[i]` ≤ 100,000'],
       method: { name: 'solution', ret: 'long', params: [{ type: 'int[]', name: 'visitors' }, { type: 'int', name: 'k' }] },
@@ -1810,7 +1810,7 @@ class Solution {
 
     /* ================= 구간·차분 배열 ================= */
     {
-      id: 'sweep-merge', category: 'sweep', difficulty: 'medium', title: '겹치는 점검 시간 합치기',
+      id: 'sweep-merge', category: 'sweep', difficulty: 3, title: '겹치는 점검 시간 합치기',
       desc: '서버 점검 시간 `intervals[i] = [start, end]` 가 주어져요 (start 와 end 를 모두 포함하는 구간). **겹치거나 맞닿는**(앞 구간의 end 와 뒤 구간의 start 가 같은) 구간을 하나로 합쳐서, 시작 시각 순서로 return 하세요.',
       constraints: ['1 ≤ `intervals` 의 길이 ≤ 100,000', '0 ≤ start ≤ end ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int[][]', params: [{ type: 'int[][]', name: 'intervals' }] },
@@ -1855,7 +1855,7 @@ class Solution {
       explain: '시작 시각으로 정렬하고, 마지막으로 합친 구간과 겹치면 끝을 늘리고 아니면 새로 추가해요.',
     },
     {
-      id: 'sweep-diff', category: 'sweep', difficulty: 'medium', title: '구간 할인 이벤트 한 번에 적용하기',
+      id: 'sweep-diff', category: 'sweep', difficulty: 3, title: '구간 할인 이벤트 한 번에 적용하기',
       desc: '상품 `n` 개의 가격 변동이 모두 0 에서 시작해요. 이벤트 `updates[i] = [l, r, v]` 는 **l 번부터 r 번까지**(0부터, 포함) 상품에 `v` 를 더해요. 모든 이벤트를 적용한 뒤의 배열을 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 200,000', '1 ≤ `updates` 의 길이 ≤ 200,000', '0 ≤ l ≤ r < n, -1,000 ≤ v ≤ 1,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'updates' }] },
@@ -1891,7 +1891,7 @@ class Solution {
       explain: '구간의 시작에 +v, 끝 다음 칸에 −v 를 적고 누적합을 구해요. O(n + q).',
     },
     {
-      id: 'sweep-2d-sum', category: 'sweep', difficulty: 'medium', title: '지도 구역 인구 합 (2차원 누적합)',
+      id: 'sweep-2d-sum', category: 'sweep', difficulty: 3, title: '지도 구역 인구 합 (2차원 누적합)',
       desc: '도시 지도 `grid` 의 각 칸에 인구가 적혀 있어요. 질문 `queries[i] = [r1, c1, r2, c2]` 마다 왼쪽 위 `(r1, c1)` 부터 오른쪽 아래 `(r2, c2)` 까지 직사각형(경계 포함)의 인구 합을 구해, 순서대로 담은 배열을 return 하세요.',
       constraints: ['1 ≤ 행·열 개수 ≤ 500', '0 ≤ `grid[i][j]` ≤ 1,000', '1 ≤ `queries` 의 길이 ≤ 100,000', '0 ≤ r1 ≤ r2 < 행 개수, 0 ≤ c1 ≤ c2 < 열 개수'],
       method: { name: 'solution', ret: 'long[]', params: [{ type: 'int[][]', name: 'grid' }, { type: 'int[][]', name: 'queries' }] },
@@ -1933,7 +1933,7 @@ class Solution {
 
     /* ================= 수학·정수론 ================= */
     {
-      id: 'math-gcd-lcm', category: 'math', difficulty: 'easy', title: '배치 작업이 다시 겹치는 시각',
+      id: 'math-gcd-lcm', category: 'math', difficulty: 1, title: '배치 작업이 다시 겹치는 시각',
       desc: '두 배치 작업이 각각 `a` 분, `b` 분마다 실행돼요. 두 주기를 똑같이 나눌 수 있는 **가장 긴 시간**(최대공약수)과, 0분에 함께 시작한 두 작업이 **처음으로 다시 동시에 실행되는 시각**(최소공배수)을 `[최대공약수, 최소공배수]` 로 return 하세요.',
       constraints: ['1 ≤ `a`, `b` ≤ 1,000,000'],
       method: { name: 'solution', ret: 'long[]', params: [{ type: 'int', name: 'a' }, { type: 'int', name: 'b' }] },
@@ -1967,7 +1967,7 @@ class Solution {
       explain: '유클리드 호제법으로 최대공약수를 구하고, 넘치지 않게 `a / g * b` 를 long 으로 계산해요.',
     },
     {
-      id: 'math-primes', category: 'math', difficulty: 'medium', title: '소수 번호 서버 세기',
+      id: 'math-primes', category: 'math', difficulty: 2, title: '소수 번호 서버 세기',
       desc: '서버 번호가 1 부터 `n` 까지 있어요. 번호가 **소수**인 서버는 특별 점검을 받아요. 점검받는 서버가 몇 대인지 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 5,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }] },
@@ -2002,7 +2002,7 @@ class Solution {
       explain: '체로 합성수를 지우면서 남은 수를 세요. O(n log log n).',
     },
     {
-      id: 'math-modpow', category: 'math', difficulty: 'medium', title: '트래픽 증가 예측 (빠른 거듭제곱)',
+      id: 'math-modpow', category: 'math', difficulty: 3, title: '트래픽 증가 예측 (빠른 거듭제곱)',
       desc: '트래픽이 매일 `a` 배씩 늘어나요. `b` 일 뒤의 배율 aᵇ 은 너무 커서, **1,000,000,007 로 나눈 나머지**를 return 하세요. (b = 0 이면 1 이에요.)',
       constraints: ['1 ≤ `a` ≤ 1,000,000,000', '0 ≤ `b` ≤ 1,000,000,000,000,000 (10¹⁵)'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'a' }, { type: 'long', name: 'b' }] },
@@ -2038,7 +2038,7 @@ class Solution {
 
     /* ================= 문자열 알고리즘 ================= */
     {
-      id: 'str-compress', category: 'string', difficulty: 'easy', title: '로그 압축 (같은 글자 묶기)',
+      id: 'str-compress', category: 'string', difficulty: 1, title: '로그 압축 (같은 글자 묶기)',
       desc: '로그를 줄이려고, 같은 글자가 **연속**되면 `글자 + 개수` 로 바꿔요. 개수가 1 이면 숫자는 쓰지 않아요. 예: `aaabccdddd` → `a3bc2d4`. 압축한 문자열을 return 하세요.',
       constraints: ['1 ≤ `s` 의 길이 ≤ 300,000', '`s` 는 영어 소문자로만 이루어져 있어요.'],
       method: { name: 'solution', ret: 'String', params: [{ type: 'String', name: 's' }] },
@@ -2072,7 +2072,7 @@ class Solution {
       explain: '같은 글자 덩어리의 끝까지 j 를 옮기고, 글자와 (2개 이상이면) 개수를 붙여요. O(n).',
     },
     {
-      id: 'str-palindrome', category: 'string', difficulty: 'medium', title: '가장 긴 대칭 구간 (팰린드롬)',
+      id: 'str-palindrome', category: 'string', difficulty: 3, title: '가장 긴 대칭 구간 (팰린드롬)',
       desc: '문자열 `s` 의 **연속된 부분 문자열** 중 앞에서 읽으나 뒤에서 읽으나 같은 것(팰린드롬)의 최대 길이를 return 하세요.',
       constraints: ['1 ≤ `s` 의 길이 ≤ 5,000', '`s` 는 영어 소문자로만 이루어져 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 's' }] },
@@ -2110,7 +2110,7 @@ class Solution {
       explain: '2n − 1 개의 중심에서 양쪽으로 넓혀 보며 가장 긴 길이를 기록해요. O(n²).',
     },
     {
-      id: 'str-kmp', category: 'string', difficulty: 'hard', title: '로그에서 패턴 찾기 (KMP)',
+      id: 'str-kmp', category: 'string', difficulty: 5, title: '로그에서 패턴 찾기 (KMP)',
       desc: '로그 문자열 `text` 에 `pattern` 이 **몇 번** 나오는지 return 하세요. 겹쳐서 나와도 각각 세요. 예: `text = "aaaa"`, `pattern = "aa"` 이면 3번이에요.',
       constraints: ['1 ≤ `text` 의 길이 ≤ 500,000', '1 ≤ `pattern` 의 길이 ≤ 50,000', '둘 다 영어 소문자로만 이루어져 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'String', name: 'text' }, { type: 'String', name: 'pattern' }] },
@@ -2162,7 +2162,7 @@ class Solution {
     },
     /* ================= 비트 연산·비트마스크 ================= */
     {
-      id: 'bit-count', category: 'bit', difficulty: 'easy', title: '켜진 기능 플래그 세기',
+      id: 'bit-count', category: 'bit', difficulty: 1, title: '켜진 기능 플래그 세기',
       desc: '서비스마다 기능 플래그를 정수 하나에 비트로 저장해요 (켜진 기능 = 1인 비트). 정수 배열 `flags` 의 각 값마다 **켜진 비트(1)의 개수**를 담은 배열을 return 하세요.',
       constraints: ['1 ≤ `flags` 의 길이 ≤ 200,000', '0 ≤ `flags[i]` ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'flags' }] },
@@ -2196,7 +2196,7 @@ class Solution {
       explain: '`x &= x - 1` 로 1 비트를 하나씩 지우면서 세요.',
     },
     {
-      id: 'bit-single', category: 'bit', difficulty: 'easy', title: '짝이 없는 요청 ID 찾기',
+      id: 'bit-single', category: 'bit', difficulty: 2, title: '짝이 없는 요청 ID 찾기',
       desc: '요청 ID 목록 `ids` 에서 모든 ID 가 **정확히 두 번** 나오는데, 딱 하나만 한 번 나와요. 그 ID 를 return 하세요. 배열이나 맵을 따로 만들지 않고도 풀 수 있어요.',
       constraints: ['1 ≤ `ids` 의 길이 ≤ 200,001 (홀수)', '1 ≤ `ids[i]` ≤ 1,000,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'ids' }] },
@@ -2223,7 +2223,7 @@ class Solution {
       explain: '전부 XOR 하면 짝이 있는 값은 사라지고 하나만 남아요. O(n), 메모리 O(1).',
     },
     {
-      id: 'bit-subset', category: 'bit', difficulty: 'medium', title: '예산에 딱 맞는 기능 조합 수',
+      id: 'bit-subset', category: 'bit', difficulty: 3, title: '예산에 딱 맞는 기능 조합 수',
       desc: '이번 분기에 넣을 수 있는 기능 `n` 개의 개발 비용 `costs` 가 있어요. 기능을 **하나 이상** 골라 비용 합이 정확히 `budget` 이 되는 조합의 수를 return 하세요. 비용이 같아도 다른 기능이면 다른 조합이에요.',
       constraints: ['1 ≤ `n` ≤ 20', '1 ≤ `costs[i]` ≤ 1,000,000', '1 ≤ `budget` ≤ 20,000,000'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'costs' }, { type: 'int', name: 'budget' }] },
@@ -2263,7 +2263,7 @@ class Solution {
       explain: '모든 부분집합을 mask 로 훑으며 합을 계산해요. O(2ⁿ × n).',
     },
     {
-      id: 'bit-tsp', category: 'bit', difficulty: 'hard', title: '모든 데이터센터 순회 (외판원 문제)',
+      id: 'bit-tsp', category: 'bit', difficulty: 5, title: '모든 데이터센터 순회 (외판원 문제)',
       desc: '데이터센터 `n` 곳을 점검해요. `cost[i][j]` 는 i 에서 j 로 가는 비용이에요 (갈 때와 올 때 비용이 다를 수 있어요). **0번에서 출발해 모든 곳을 정확히 한 번씩** 들른 뒤 0번으로 돌아오는 최소 비용을 return 하세요.',
       constraints: ['2 ≤ `n` ≤ 16', 'i ≠ j 이면 1 ≤ `cost[i][j]` ≤ 1,000,000, `cost[i][i]` = 0'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[][]', name: 'cost' }] },
@@ -2324,7 +2324,7 @@ class Solution {
 
     /* ================= 트리 ================= */
     {
-      id: 'tree-leaves', category: 'tree', difficulty: 'easy', title: '부하 직원이 없는 직원 수',
+      id: 'tree-leaves', category: 'tree', difficulty: 1, title: '부하 직원이 없는 직원 수',
       desc: '직원 `n` 명(0번 ~ n−1번)의 조직도가 `parent` 로 주어져요. `parent[i]` 는 i 번 직원의 상사 번호이고, 대표는 `parent` 가 -1 이에요 (딱 한 명). **부하 직원이 한 명도 없는 직원**(트리의 리프)이 몇 명인지 return 하세요.',
       constraints: ['1 ≤ `n` ≤ 200,000', '상사 번호가 부하 번호보다 클 수도 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'parent' }] },
@@ -2353,7 +2353,7 @@ class Solution {
       explain: '부모로 등장한 노드를 표시하고, 표시되지 않은 노드(리프)를 세요. O(n).',
     },
     {
-      id: 'tree-height', category: 'tree', difficulty: 'medium', title: '조직도 깊이',
+      id: 'tree-height', category: 'tree', difficulty: 3, title: '조직도 깊이',
       desc: '`parent` 로 주어진 조직도(앞 문제와 같은 형식)에서, 대표부터 가장 먼 직원까지 거치는 **단계 수**(간선 수, 트리의 높이)를 return 하세요. 대표 한 명뿐이면 0 이에요.',
       constraints: ['1 ≤ `n` ≤ 200,000', '조직도가 한 줄(대표 → 1명 → 1명 → …)일 수도 있어요.'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int[]', name: 'parent' }] },
@@ -2409,7 +2409,7 @@ class Solution {
       explain: '자식 목록을 만들고 대표에서 BFS 로 내려가며 가장 깊은 깊이를 기록해요. O(n).',
     },
     {
-      id: 'tree-lca', category: 'tree', difficulty: 'hard', title: '두 직원의 가장 가까운 공통 상사',
+      id: 'tree-lca', category: 'tree', difficulty: 5, title: '두 직원의 가장 가까운 공통 상사',
       desc: '`parent` 로 주어진 조직도(앞 문제와 같은 형식)에서, 질문 `queries[i] = [u, v]` 마다 두 직원의 **가장 가까운 공통 상사**를 구해 순서대로 return 하세요. 한 사람이 다른 사람의 상사이면 그 사람이 답이고, u 와 v 가 같으면 u 가 답이에요 (최소 공통 조상, LCA).',
       constraints: ['1 ≤ `n` ≤ 100,000', '1 ≤ `queries` 의 길이 ≤ 100,000'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int[]', name: 'parent' }, { type: 'int[][]', name: 'queries' }] },
@@ -2496,7 +2496,7 @@ class Solution {
 
     /* ================= 유니온 파인드 ================= */
     {
-      id: 'dsu-group-size', category: 'dsu', difficulty: 'medium', title: '친구 추천 그룹 크기',
+      id: 'dsu-group-size', category: 'dsu', difficulty: 3, title: '친구 추천 그룹 크기',
       desc: '사용자 `n` 명(0번 ~ n−1번)이 `pairs[i] = [a, b]` 순서대로 친구가 돼요. 친구의 친구도 같은 그룹이에요. **친구를 맺을 때마다** 그 직후 a 가 속한 그룹의 인원 수를 구해, 순서대로 담은 배열을 return 하세요.',
       constraints: ['2 ≤ `n` ≤ 200,000', '1 ≤ `pairs` 의 길이 ≤ 200,000', 'a ≠ b, 이미 같은 그룹일 수도 있어요.'],
       method: { name: 'solution', ret: 'int[]', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'pairs' }] },
@@ -2552,7 +2552,7 @@ class Solution {
       explain: '크기를 저장하는 유니온 파인드로 합치고, 대표의 크기를 바로 읽어요. 거의 O(1) × 질문 수.',
     },
     {
-      id: 'dsu-first-cycle', category: 'dsu', difficulty: 'medium', title: '순환을 만드는 첫 번째 케이블',
+      id: 'dsu-first-cycle', category: 'dsu', difficulty: 3, title: '순환을 만드는 첫 번째 케이블',
       desc: '서버 `n` 대(0번 ~ n−1번)를 케이블 `cables[i] = [a, b]` 순서대로 연결해요. **이미 (다른 케이블들을 거쳐) 연결돼 있는 두 서버를 다시 잇는**, 즉 처음으로 순환을 만드는 케이블의 번호(1부터)를 return 하세요. 끝까지 순환이 생기지 않으면 -1 이에요.',
       constraints: ['2 ≤ `n` ≤ 200,000', '1 ≤ `cables` 의 길이 ≤ 200,000', 'a ≠ b'],
       method: { name: 'solution', ret: 'int', params: [{ type: 'int', name: 'n' }, { type: 'int[][]', name: 'cables' }] },
@@ -2602,7 +2602,7 @@ class Solution {
       explain: '케이블마다 두 서버의 대표를 비교해 같으면 그 케이블이 답이에요. 거의 O(케이블 수).',
     },
     {
-      id: 'dsu-queries', category: 'dsu', difficulty: 'hard', title: '실시간 네트워크 연결 확인',
+      id: 'dsu-queries', category: 'dsu', difficulty: 4, title: '실시간 네트워크 연결 확인',
       desc: '서버 `n` 대가 있어요. 요청 `queries[i] = [type, a, b]` 를 순서대로 처리해요.\n\n'
         + '- `type = 0`: a 와 b 를 케이블로 연결해요.\n- `type = 1`: 지금 a 와 b 가 (여러 케이블을 거쳐서라도) 연결돼 있으면 1, 아니면 0 을 결과에 추가해요. a 와 b 가 같으면 1 이에요.\n\n'
         + '`type = 1` 결과만 순서대로 담은 배열을 return 하세요.',
@@ -2669,7 +2669,7 @@ class Solution {
 
     /* ================= 펜윅·세그먼트 트리 ================= */
     {
-      id: 'rq-fenwick', category: 'rangeq', difficulty: 'hard', title: '실시간 매출 합계 (펜윅 트리)',
+      id: 'rq-fenwick', category: 'rangeq', difficulty: 5, title: '실시간 매출 합계 (펜윅 트리)',
       desc: '지점별 매출 `nums` 가 있어요. 요청 `queries[i] = [type, a, b]` 를 순서대로 처리해요.\n\n'
         + '- `type = 1`: a 번 지점(0부터)의 매출을 **b 로 바꿔요**.\n- `type = 2`: a 번부터 b 번 지점까지(포함) 매출 합을 결과에 추가해요.\n\n'
         + '`type = 2` 결과만 순서대로 담은 배열을 return 하세요.',
@@ -2735,7 +2735,7 @@ class Solution {
       explain: '펜윅 트리로 바꾸기(차이만큼 더하기)와 앞부분 합을 O(log n) 에 해요.',
     },
     {
-      id: 'rq-segment-min', category: 'rangeq', difficulty: 'hard', title: '구간 최저 응답 시간 (세그먼트 트리)',
+      id: 'rq-segment-min', category: 'rangeq', difficulty: 5, title: '구간 최저 응답 시간 (세그먼트 트리)',
       desc: '서버별 응답 시간 `nums` 가 있어요. 요청 `queries[i] = [type, a, b]` 를 순서대로 처리해요.\n\n'
         + '- `type = 1`: a 번 서버(0부터)의 응답 시간을 **b 로 바꿔요**.\n- `type = 2`: a 번부터 b 번 서버까지(포함) 응답 시간의 **최솟값**을 결과에 추가해요.\n\n'
         + '`type = 2` 결과만 순서대로 담은 배열을 return 하세요.',
@@ -2807,7 +2807,7 @@ class Solution {
 
     /* ================= 완전 탐색·백트래킹 (추가) ================= */
     {
-      id: 'brute-combination-sum', category: 'brute', difficulty: 'medium', title: '쿠폰 조합 모두 나열하기',
+      id: 'brute-combination-sum', category: 'brute', difficulty: 3, title: '쿠폰 조합 모두 나열하기',
       desc: '서로 다른 금액의 쿠폰 `coupons` 가 있고, 같은 쿠폰을 **여러 번** 쓸 수 있어요. 합이 정확히 `target` 이 되는 쿠폰 조합을 모두 return 하세요.\n\n'
         + '각 조합은 금액 오름차순으로, 조합들은 **사전 순**(첫 번째 금액이 작은 것부터, 같으면 다음 금액을 비교)으로 정렬해요. 조합이 없으면 빈 배열이에요.',
       constraints: ['1 ≤ `coupons` 의 길이 ≤ 10 (값은 모두 달라요)', '1 ≤ `coupons[i]` ≤ 30', '1 ≤ `target` ≤ 30'],
@@ -2862,7 +2862,7 @@ class Solution {
       explain: '정렬한 뒤 시작 인덱스를 넘기는 백트래킹으로 조합을 사전 순으로 만들어요.',
     },
     {
-      id: 'brute-sudoku', category: 'brute', difficulty: 'hard', title: '스도쿠 배치 완성',
+      id: 'brute-sudoku', category: 'brute', difficulty: 4, title: '스도쿠 배치 완성',
       desc: '9 × 9 판 `board` 에 1~9 를 채워요. 0 은 빈칸이에요. 각 **행**, 각 **열**, 굵은 선으로 나뉜 3 × 3 **칸** 안에 1~9 가 한 번씩만 들어가야 해요. 완성된 판을 return 하세요.\n\n'
         + '답이 여러 개일 수 있으면, **빈칸을 위에서 아래·왼쪽에서 오른쪽 순서로, 작은 숫자부터 넣어 볼 때 처음 찾게 되는 답**을 return 해요. 입력에는 항상 답이 있어요.',
       constraints: ['`board` 는 9 × 9, 값은 0 ~ 9', '처음 채워진 숫자들은 규칙을 어기지 않아요.'],

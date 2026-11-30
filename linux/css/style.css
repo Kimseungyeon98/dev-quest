@@ -198,13 +198,8 @@ html, body {
   letter-spacing: 0.5px;
 }
 
-.diff-easy { color: var(--green); }
-.diff-medium { color: var(--yellow); }
-.diff-hard { color: var(--red); }
 
-.diff-tag.diff-easy { background: rgba(86, 211, 100, 0.15); color: var(--green); }
-.diff-tag.diff-medium { background: rgba(227, 179, 65, 0.15); color: var(--yellow); }
-.diff-tag.diff-hard { background: rgba(248, 81, 73, 0.15); color: var(--red); }
+.diff-tag { background: color-mix(in srgb, currentColor 14%, transparent); } /* 글자 색은 shared/dq.css 의 .diff-1 ~ .diff-5 */
 
 #cheatSheetBtn {
   width: 100%;

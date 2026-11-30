@@ -2,23 +2,27 @@
  * 모든 과목이 같은 규칙으로 점수를 계산해서 허브와 각 과목 화면이 항상 같은 값을 보여 줘요.
  *
  * 규칙
- *  - 난이도(초급/중급/고급)마다 XP 가중치가 달라요. (초급 100 · 중급 150 · 고급 250)
+ *  - 난이도는 5단계(1 입문 · 2 초급 · 3 중급 · 4 고급 · 5 심화)이고 XP 가중치가 달라요. (50 · 100 · 150 · 200 · 300)
  *  - 레벨업에 필요한 XP 는 레벨이 오를수록 늘어나요.
  *  - 티어는 "전체 XP 가중치 대비 내가 얻은 XP 비율"로 정해요. */
 (function () {
   'use strict';
 
   const DIFFICULTY = {
-    easy: { label: '초급', stars: '★☆☆', xp: 100, cls: 'diff-easy' },
-    medium: { label: '중급', stars: '★★☆', xp: 150, cls: 'diff-medium' },
-    hard: { label: '고급', stars: '★★★', xp: 250, cls: 'diff-hard' },
+    1: { level: 1, label: '입문', stars: '★☆☆☆☆', xp: 50, cls: 'diff-1' },
+    2: { level: 2, label: '초급', stars: '★★☆☆☆', xp: 100, cls: 'diff-2' },
+    3: { level: 3, label: '중급', stars: '★★★☆☆', xp: 150, cls: 'diff-3' },
+    4: { level: 4, label: '고급', stars: '★★★★☆', xp: 200, cls: 'diff-4' },
+    5: { level: 5, label: '심화', stars: '★★★★★', xp: 300, cls: 'diff-5' },
   };
-  const DIFF_KEYS = ['easy', 'medium', 'hard'];
+  const DIFF_KEYS = [1, 2, 3, 4, 5];
+  const LEGACY = { easy: 2, medium: 3, hard: 4 }; // 예전 3단계 값
 
-  /* 'easy' | 'medium' | 'hard' 또는 숫자 난이도(1~5)를 3단계로 맞춘다 */
+  /* 난이도 값(1~5, "3" 같은 문자열, 예전 'easy'·'medium'·'hard')을 1~5 로 맞춘다 */
   function diffKey(d) {
-    if (typeof d === 'number') return d <= 2 ? 'easy' : d === 3 ? 'medium' : 'hard';
-    return DIFFICULTY[d] ? d : 'easy';
+    if (typeof d === 'string') d = LEGACY[d] || Number(d);
+    if (typeof d !== 'number' || !Number.isFinite(d)) return 2;
+    return Math.min(5, Math.max(1, Math.round(d)));
   }
   function diffMeta(d) { return DIFFICULTY[diffKey(d)]; }
 
@@ -48,7 +52,7 @@
   /* items: [{id, difficulty}], doneIds: 완료한 id 배열 */
   function stats(items, doneIds) {
     const done = new Set(doneIds || []);
-    const by = { easy: { done: 0, total: 0 }, medium: { done: 0, total: 0 }, hard: { done: 0, total: 0 } };
+    const by = Object.fromEntries(DIFF_KEYS.map((k) => [k, { done: 0, total: 0 }])); // 난이도(1~5)별 완료·전체 수
     let xp = 0, maxXp = 0, doneCount = 0;
     items.forEach((it) => {
       const k = diffKey(it.difficulty);

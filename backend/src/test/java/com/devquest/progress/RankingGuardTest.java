@@ -56,10 +56,10 @@ class RankingGuardTest {
         return new User(web, name, jdbc.queryForObject("select id from users where username = ?", Long.class, name));
     }
 
-    /** sql 쉬움(100 XP) 퀘스트 n개 */
+    /** sql 중급(150 XP) 퀘스트 n개 */
     private List<String> easySql(int n) {
         List<String> ids = new ArrayList<>();
-        catalog.course("sql").questXp().forEach((id, xp) -> { if (xp == 100 && ids.size() < n) ids.add(id); });
+        catalog.course("sql").questXp().forEach((id, xp) -> { if (xp == 150 && ids.size() < n) ids.add(id); });
         assertThat(ids).hasSize(n);
         return ids;
     }
@@ -99,8 +99,8 @@ class RankingGuardTest {
         assertThat(jdbc.queryForObject("select count(*) from quest_completions where user_id = ? and live", Integer.class, u.id())).isEqualTo(2);
 
         assertThat(status(u)).isEqualTo("ok");
-        assertThat(ranking(u, "course=sql").get("me").get("xp").asInt()).isEqualTo(800);
-        assertThat(ranking(u, "course=sql&period=week").get("me").get("xp").asInt()).isEqualTo(200);
+        assertThat(ranking(u, "course=sql").get("me").get("xp").asInt()).isEqualTo(1200);
+        assertThat(ranking(u, "course=sql&period=week").get("me").get("xp").asInt()).isEqualTo(300);
     }
 
     @Test
@@ -111,7 +111,7 @@ class RankingGuardTest {
         saveSql(u, q.subList(0, 6));
         assertThat(status(u)).isEqualTo("ok"); // 6개 = pace-limit
         JsonNode before = ranking(u, "course=sql");
-        assertThat(before.get("me").get("xp").asInt()).isEqualTo(600);
+        assertThat(before.get("me").get("xp").asInt()).isEqualTo(900);
         assertThat(before.get("myStatus").asString()).isEqualTo("ok");
 
         saveSql(u, q.subList(0, 9)); // 10분 안에 9개
@@ -130,11 +130,11 @@ class RankingGuardTest {
         for (JsonNode x : list) if (x.get("username").asString().equals(u.name())) mine = x;
         assertThat(mine).isNotNull();
         assertThat(mine.get("note").asString()).contains("10분 동안 퀘스트 9개");
-        assertThat(mine.get("xp").asInt()).isEqualTo(900);
+        assertThat(mine.get("xp").asInt()).isEqualTo(1350);
 
         var res = admin("PUT", "/users/" + u.name() + "/ranking", "{\"status\":\"trusted\"}", ADMIN);
         assertThat(res.statusCode()).as(res.body()).isEqualTo(200);
-        assertThat(ranking(u, "course=sql").get("me").get("xp").asInt()).isEqualTo(900);
+        assertThat(ranking(u, "course=sql").get("me").get("xp").asInt()).isEqualTo(1350);
         List<String> more = new ArrayList<>(q);
         catalog.course("sql").questXp().keySet().stream().filter(id -> !q.contains(id)).limit(3).forEach(more::add);
         saveSql(u, more); // 믿을 수 있는 계정은 다시 빠지지 않아요
@@ -149,9 +149,9 @@ class RankingGuardTest {
     @Test
     void 새_계정이_짧은_시간에_전체_XP_의_큰_비율을_모으면_확인() throws Exception {
         User u = user();
-        // 다른 과목에서 이미 많이 모은 것처럼 (전체 XP 의 5% 에서 100 XP 모자라게 → 쉬운 SQL 하나(100 XP)로 넘어요)
+        // 다른 과목에서 이미 많이 모은 것처럼 (전체 XP 의 5% 에서 150 XP 모자라게 → 중급 SQL 하나(150 XP)로 넘어요)
         int threshold = (int) Math.ceil(catalog.maxXpAll() * 0.05);
-        jdbc.update("insert into course_scores (user_id, course_id, xp, done_count, reached_at) values (?, 'linux', ?, 10, now())", u.id(), threshold - 100);
+        jdbc.update("insert into course_scores (user_id, course_id, xp, done_count, reached_at) values (?, 'linux', ?, 10, now())", u.id(), threshold - 150);
         saveSql(u, easySql(1));
         assertThat(status(u)).isEqualTo("review");
         assertThat(jdbc.queryForObject("select ranking_note from users where id = ?", String.class, u.id()))

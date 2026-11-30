@@ -81,7 +81,7 @@ button { font: inherit; }
 .problem-head h2 { margin: 0; font-size: 20px; color: var(--strong); line-height: 1.35; }
 .problem-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; font-size: 12px; }
 .chip { padding: 2px 9px; border-radius: 99px; background: var(--track); border: 1px solid var(--panel-border); white-space: nowrap; }
-.chip.diff-easy { color: var(--green); } .chip.diff-medium { color: var(--yellow); } .chip.diff-hard { color: var(--red); }
+/* 난이도 칩 글자 색은 shared/dq.css 의 .diff-1 ~ .diff-5 */
 .chip.solved { color: var(--green); border-color: rgba(86, 211, 100, .4); }
 .problem-desc p { margin: 0 0 10px; }
 #problemPane h3 { font-size: 15px; color: var(--strong); margin: 20px 0 8px; padding-top: 14px; border-top: 1px solid var(--panel-border); }

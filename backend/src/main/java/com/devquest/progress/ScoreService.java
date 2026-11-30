@@ -109,6 +109,14 @@ public class ScoreService {
             update(rs.getLong("user_id"), course, json.readTree(rs.getString("data")), rs.getTimestamp("updated_at").toInstant(), false);
             n[0]++;
         });
+        // 난이도(XP)가 바뀐 퀘스트는 이미 남은 완료 기록의 XP 도 맞춰요 (주간 랭킹·이번 주 기록이 이 값을 더해요)
+        List<Object[]> xpRows = new ArrayList<>();
+        for (QuestCatalog.Course c : catalog.courses()) {
+            c.questXp().forEach((quest, xp) -> xpRows.add(new Object[] {xp, c.id(), quest, xp}));
+        }
+        int[] fixed = jdbc.batchUpdate("update quest_completions set xp = ? where course_id = ? and quest_id = ? and xp <> ?", xpRows);
+        int fixedCount = java.util.Arrays.stream(fixed).sum();
+        if (fixedCount > 0) log.info("완료 기록 XP 를 지금 난이도에 맞춤: {}개", fixedCount);
         String[] courses = catalog.courseIds().toArray(String[]::new);
         int removed = courses.length == 0 ? 0 : jdbc.update("delete from course_scores where course_id <> all (?)", (Object) courses);
         if (courses.length > 0) jdbc.update("delete from quest_completions where course_id <> all (?)", (Object) courses);

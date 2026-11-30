@@ -46,7 +46,7 @@ for (const p of PROBLEMS) {
   if (seen.has(p.id)) errs.push('id 중복');
   seen.add(p.id);
   if (!catIds.has(p.category)) errs.push(`알 수 없는 분류: ${p.category}`);
-  if (!['easy', 'medium', 'hard'].includes(p.difficulty)) errs.push(`알 수 없는 난이도: ${p.difficulty}`);
+  if (![1, 2, 3, 4, 5].includes(p.difficulty)) errs.push(`알 수 없는 난이도 (1~5): ${p.difficulty}`);
   p.examples.forEach((e, i) => {
     const got = p.ref(...JSON.parse(JSON.stringify(e.args)));
     if (!AJ.sameValue(got, e.expected)) errs.push(`예제 ${i + 1}: ref = ${AJ.formatValue(got)}, expected = ${AJ.formatValue(e.expected)}`);

@@ -17,11 +17,6 @@
   const dqBar = window.DevQuest.mountBar('linux');
   const MISSION_ITEMS = MISSIONS.map((m) => ({ id: m.id, difficulty: m.difficulty }));
 
-  const DIFFICULTY_META = {
-    easy: { label: '초급', stars: '★☆☆', className: 'diff-easy' },
-    medium: { label: '중급', stars: '★★☆', className: 'diff-medium' },
-    hard: { label: '고급', stars: '★★★', className: 'diff-hard' },
-  };
 
   const game = {
     ctx: null,
@@ -190,12 +185,12 @@
   });
 
   function renderMissionBrief(mission) {
-    const diff = DIFFICULTY_META[mission.difficulty];
+    const diff = window.DevQuest.diffMeta(mission.difficulty);
     el.missionTitle.innerHTML = '';
     const titleText = document.createElement('span');
     titleText.textContent = mission.title;
     const diffTag = document.createElement('span');
-    diffTag.className = 'diff-tag ' + diff.className;
+    diffTag.className = 'diff-tag ' + diff.cls;
     diffTag.textContent = `${diff.stars} ${diff.label}`;
     el.missionTitle.appendChild(titleText);
     el.missionTitle.appendChild(diffTag);

@@ -60,7 +60,7 @@ class RankingApiTest {
         return json.readTree(res.body());
     }
 
-    /** algo 퀘스트 id 를 XP 와 함께 (easy 100 · medium 150 · hard 250) */
+    /** algo 퀘스트 id 를 XP 로 골라요 (입문 50 · 초급 100 · 중급 150 · 고급 200 · 심화 300) */
     private List<String> algoIds(String difficultyXp, int n) {
         int xp = Integer.parseInt(difficultyXp);
         List<String> ids = new ArrayList<>();
@@ -127,14 +127,14 @@ class RankingApiTest {
     @Test
     void 진행도로_XP_를_계산하고_카탈로그에_없는_id_는_세지_않음() throws Exception {
         Player p = player();
-        List<String> hard = algoIds("250", 2);
+        List<String> hard = algoIds("300", 2);
         List<String> withFake = new ArrayList<>(hard);
         withFake.add("not-a-real-quest");
         withFake.add(hard.get(0)); // 중복도 한 번만
         save(p, "algo", "{\"solved\":" + ids(withFake) + ",\"codes\":{}}");
 
         JsonNode me = ranking(p, "algo").get("me");
-        assertThat(me.get("xp").asInt()).isEqualTo(500);
+        assertThat(me.get("xp").asInt()).isEqualTo(600);
         assertThat(me.get("done").asInt()).isEqualTo(2);
         assertThat(me.get("nickname").asString()).isEqualTo(p.nickname());
         assertThat(me.get("me").asBoolean()).isTrue();
@@ -202,14 +202,14 @@ class RankingApiTest {
     void 서버를_켤_때_예전_진행도로_점수를_다시_계산() throws Exception {
         Player p = player();
         Long id = jdbc.queryForObject("select id from users where username = ?", Long.class, p.username());
-        String quest = algoIds("250", 1).get(0);
+        String quest = algoIds("300", 1).get(0);
         // 랭킹 기능 전에 저장된 진행도처럼 점수 없이 넣어요
         jdbc.update("insert into progress (user_id, course_id, data, version) values (?, 'algo', ?::jsonb, 1)",
                 id, "{\"solved\":[\"" + quest + "\"]}");
         assertThat(jdbc.queryForObject("select count(*) from course_scores where user_id = ?", Integer.class, id)).isZero();
         scores.recomputeAll();
         assertThat(jdbc.queryForObject("select xp from course_scores where user_id = ? and course_id = 'algo'", Integer.class, id))
-                .isEqualTo(250);
+                .isEqualTo(300);
     }
 
     @Test

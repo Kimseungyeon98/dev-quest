@@ -37,7 +37,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
 
   const MISSIONS = [
     {
-      id: 'pwd', title: '1화. 여기가 어디지?', difficulty: 'easy',
+      id: 'pwd', title: '1화. 여기가 어디지?', difficulty: 1,
       desc: '팀장: "서버 접속했으면 제일 먼저 네가 어디 있는지부터 확인해야지. pwd 명령어로 현재 위치(경로)를 출력해봐."',
       fs: {},
       hints: ['pwd는 Print Working Directory의 약자예요.', '터미널에 pwd 를 입력하고 Enter를 눌러보세요.'],
@@ -45,7 +45,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'pwd' && !s.error,
     },
     {
-      id: 'ls', title: '2화. 뭐가 있는지 봐야지', difficulty: 'easy',
+      id: 'ls', title: '2화. 뭐가 있는지 봐야지', difficulty: 1,
       desc: '팀장: "이 폴더 안에 어떤 파일들이 있는지 목록을 좀 보여줘."',
       fs: { 'notice.txt': F('오늘자 배포 공지입니다.'), 'todo.txt': F('1. 로그 확인\n2. 백업 폴더 정리') },
       hints: ['ls 명령어를 입력해보세요.'],
@@ -53,7 +53,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'ls' && !s.error,
     },
     {
-      id: 'ls-a', title: '3화. 숨겨진 게 있다던데', difficulty: 'easy',
+      id: 'ls-a', title: '3화. 숨겨진 게 있다던데', difficulty: 1,
       desc: '팀장: "이 서버에 설정 파일이 하나 숨겨져 있을 거야. 기본 ls로는 안 보여. 숨김 파일까지 보는 옵션을 써봐." (숨김 파일은 이름이 점(.)으로 시작해요)',
       fs: { 'readme.txt': F('평범한 파일'), '.env': F('DB_PASSWORD=hunter2') },
       hints: ['ls -a 를 사용하면 점(.)으로 시작하는 숨김 파일도 보여줍니다.'],
@@ -61,7 +61,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'ls' && s.args.includes('-a') && s.output.some((l) => l.includes('.env')),
     },
     {
-      id: 'cd', title: '4화. 작업 폴더로 이동', difficulty: 'easy',
+      id: 'cd', title: '4화. 작업 폴더로 이동', difficulty: 1,
       desc: '팀장: "오늘 작업할 프로젝트는 projects/api-server 폴더에 있어. 거기로 이동해줘."',
       fs: { projects: D({ 'api-server': D({}), 'batch-server': D({}) }) },
       hints: ['cd projects 로 먼저 이동한 뒤, cd api-server 로 더 들어갈 수 있어요.', '한 번에 이동하려면 cd projects/api-server 처럼 경로를 이어서 써도 됩니다.'],
@@ -69,7 +69,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => arraysEqual(s.ctx.cwd, HOME_PATH.concat(['projects', 'api-server'])),
     },
     {
-      id: 'cat', title: '5화. 이 파일 내용이 뭐야', difficulty: 'easy',
+      id: 'cat', title: '5화. 이 파일 내용이 뭐야', difficulty: 1,
       desc: '팀장: "config.txt 파일 안에 접속 정보가 적혀 있을 거야. 내용 좀 확인해줘."',
       fs: { 'config.txt': F('HOST=192.168.0.10\nPORT=8080\nENV=production') },
       hints: ['cat 파일명 으로 파일 내용을 화면에 출력할 수 있어요.'],
@@ -77,7 +77,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'cat' && s.args.includes('config.txt') && !s.error,
     },
     {
-      id: 'mkdir', title: '6화. 백업 폴더 만들기', difficulty: 'easy',
+      id: 'mkdir', title: '6화. 백업 폴더 만들기', difficulty: 1,
       desc: '팀장: "배포 전에 백업용 폴더 하나 만들어놔. 이름은 backup 으로."',
       fs: {},
       hints: ['mkdir 폴더이름 으로 새 디렉터리를 만들 수 있어요.'],
@@ -85,7 +85,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'backup'); return !!n && n.type === 'dir'; },
     },
     {
-      id: 'touch', title: '7화. 로그 파일 미리 만들기', difficulty: 'easy',
+      id: 'touch', title: '7화. 로그 파일 미리 만들기', difficulty: 1,
       desc: '팀장: "오늘 배치 스크립트가 쓸 로그 파일을 미리 만들어놔야 해. batch.log 파일 하나 생성해줘."',
       fs: {},
       hints: ['touch 파일이름 으로 빈 파일을 만들 수 있어요.'],
@@ -93,7 +93,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'batch.log'); return !!n && n.type === 'file'; },
     },
     {
-      id: 'echo-redirect', title: '8화. 설정값 기록하기', difficulty: 'medium',
+      id: 'echo-redirect', title: '8화. 설정값 기록하기', difficulty: 2,
       desc: '팀장: "deploy.env 파일을 만들고 그 안에 STAGE=production 이라고 적어놔." (echo와 > 리다이렉션 사용: echo "내용" > 파일명)',
       fs: {},
       hints: ['echo "STAGE=production" > deploy.env 처럼 입력해보세요.', '> 기호는 echo의 출력 결과를 화면 대신 파일에 저장(덮어쓰기)합니다.'],
@@ -101,7 +101,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'deploy.env'); return !!n && n.type === 'file' && n.content.trim() === 'STAGE=production'; },
     },
     {
-      id: 'echo-append', title: '9화. 한 줄 더 추가하기', difficulty: 'medium',
+      id: 'echo-append', title: '9화. 한 줄 더 추가하기', difficulty: 2,
       desc: '팀장: "deploy.env에 REGION=ap-northeast-2 한 줄 더 추가해줘. 기존 내용은 지우면 안 돼!" (>> 를 쓰면 덮어쓰지 않고 맨 아래에 추가됩니다)',
       fs: { 'deploy.env': F('STAGE=production') },
       hints: ['echo "REGION=ap-northeast-2" >> deploy.env 처럼 입력해보세요.', '>는 덮어쓰기, >>는 이어쓰기라는 점을 기억하세요.'],
@@ -109,7 +109,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'deploy.env'); return !!n && n.content.replace(/\r/g, '') === 'STAGE=production\nREGION=ap-northeast-2'; },
     },
     {
-      id: 'cp', title: '10화. 설정 파일 복사', difficulty: 'easy',
+      id: 'cp', title: '10화. 설정 파일 복사', difficulty: 1,
       desc: '팀장: "config.txt를 config.txt.bak 이라는 이름으로 백업 복사본을 만들어놔."',
       fs: { 'config.txt': F('HOST=192.168.0.10\nPORT=8080') },
       hints: ['cp 원본파일 복사할파일명'],
@@ -121,7 +121,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'mv', title: '11화. 파일 이름 정리', difficulty: 'easy',
+      id: 'mv', title: '11화. 파일 이름 정리', difficulty: 1,
       desc: '팀장: "draft_report.txt는 이제 최종본이니까 이름을 final_report.txt로 바꿔줘." (mv는 이동뿐 아니라 이름 변경에도 사용돼요)',
       fs: { 'draft_report.txt': F('2026년 상반기 실적 보고서') },
       hints: ['mv 원래이름 새이름'],
@@ -133,7 +133,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'rm', title: '12화. 임시 파일 삭제', difficulty: 'easy',
+      id: 'rm', title: '12화. 임시 파일 삭제', difficulty: 1,
       desc: '팀장: "temp_cache.tmp 파일은 이제 필요 없으니까 지워버려."',
       fs: { 'temp_cache.tmp': F('임시 데이터'), 'important.txt': F('지우면 안 되는 파일') },
       hints: ['rm 파일이름'],
@@ -141,7 +141,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => !getNodeFromHome(s.ctx, 'temp_cache.tmp') && !!getNodeFromHome(s.ctx, 'important.txt'),
     },
     {
-      id: 'rm-r', title: '13화. 옛날 폴더 통째로 삭제', difficulty: 'medium',
+      id: 'rm-r', title: '13화. 옛날 폴더 통째로 삭제', difficulty: 2,
       desc: '팀장: "old_version 폴더 안에 있는 옛날 소스들 이제 다 필요없어. 폴더째로 지워줘." (일반 rm으로는 폴더를 못 지웁니다)',
       fs: { old_version: D({ 'app.js': F('legacy code'), 'style.css': F('legacy style') }) },
       hints: ['rm -r 폴더이름', '폴더는 rm만으로 지울 수 없고 -r(재귀) 옵션이 꼭 필요해요.'],
@@ -149,7 +149,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => !getNodeFromHome(s.ctx, 'old_version'),
     },
     {
-      id: 'grep', title: '14화. 에러 로그 찾기', difficulty: 'medium',
+      id: 'grep', title: '14화. 에러 로그 찾기', difficulty: 2,
       desc: '팀장: "어제 배포하고 나서 에러 났다는 얘기가 있어. server.log에서 ERROR가 포함된 줄만 뽑아봐."',
       fs: { 'server.log': F('INFO Starting server\nINFO Listening on port 8080\nERROR Connection refused to DB\nINFO Health check ok\nERROR Timeout while calling payment API') },
       hints: ['grep ERROR server.log', 'grep 찾을단어 파일명 형태로 사용해요.'],
@@ -157,7 +157,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'grep' && s.output.length > 0 && s.output.every((l) => l.includes('ERROR')),
     },
     {
-      id: 'find', title: '15화. 파일이 어디 있는지 찾기', difficulty: 'medium',
+      id: 'find', title: '15화. 파일이 어디 있는지 찾기', difficulty: 2,
       desc: '팀장: "누가 treasure.txt 파일을 어디 폴더에 뒀는지 까먹었대. 폴더 구조 전체에서 그 파일 좀 찾아줘."',
       fs: { src: D({ main: D({ 'utils.js': F('...'), deep: D({ 'treasure.txt': F('여기 숨어있었다!') }) }) }), docs: D({ 'readme.md': F('...') }) },
       hints: ['find . -name "treasure.txt"', 'find 검색시작경로 -name "찾을파일명" 형태로 사용해요. .은 현재 위치를 의미합니다.'],
@@ -165,7 +165,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'find' && s.output.some((l) => l.endsWith('treasure.txt')),
     },
     {
-      id: 'chmod', title: '16화. 실행 권한 주기', difficulty: 'medium',
+      id: 'chmod', title: '16화. 실행 권한 주기', difficulty: 2,
       desc: '팀장: "deploy.sh 스크립트를 실행하려는데 권한이 없다고 뜨네. 소유자(owner)한테 실행 권한을 추가해줘." (ls -l 로 현재 권한을 확인할 수 있어요)',
       fs: { 'deploy.sh': F('#!/bin/bash\necho deploying...', 'rw-r--r--') },
       hints: ['chmod 700 deploy.sh 처럼 숫자로 권한을 바꾸거나, chmod u+x deploy.sh 처럼 소유자에게 실행권한(x)만 추가할 수도 있어요.', 'ls -l 로 권한이 바뀌었는지 확인해보세요.'],
@@ -173,7 +173,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'deploy.sh'); return !!n && n.perm[2] === 'x'; },
     },
     {
-      id: 'wc', title: '17화. 줄 수 세기', difficulty: 'easy',
+      id: 'wc', title: '17화. 줄 수 세기', difficulty: 1,
       desc: '팀장: "access.log에 로그가 몇 줄이나 쌓였는지 세어봐. 하나하나 세지 말고."',
       fs: { 'access.log': F(Array.from({ length: 37 }, (_, i) => `192.168.0.${i % 255} GET /api/users 200`).join('\n')) },
       hints: ['wc -l 파일명', 'wc는 word count의 약자지만 -l 옵션을 주면 줄(line) 수만 세줍니다.'],
@@ -186,7 +186,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'pipe', title: '18화. 최종 미션: 파이프 연결하기', difficulty: 'hard',
+      id: 'pipe', title: '18화. 최종 미션: 파이프 연결하기', difficulty: 3,
       desc: '팀장: "마지막이야. access.log에서 404 에러가 몇 번 발생했는지, 파일을 열어보지 말고 명령어 하나로(파이프로 연결해서) 한 번에 구해봐." (| 기호로 명령어의 출력을 다음 명령어의 입력으로 연결할 수 있어요)',
       fs: { 'access.log': F(['GET /api 200', 'GET /login 404', 'GET /home 200', 'GET /missing 404', 'GET /api 500', 'GET /old 404', 'GET /health 200'].join('\n')) },
       hints: ['cat access.log | grep 404 | wc -l', '파이프(|)는 앞 명령어의 출력 결과를 뒷 명령어의 입력으로 그대로 넘겨줍니다.'],
@@ -199,7 +199,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'ls-l', title: '19화. 권한을 눈으로 확인하기', difficulty: 'medium',
+      id: 'ls-l', title: '19화. 권한을 눈으로 확인하기', difficulty: 2,
       desc: '팀장: "deploy.sh랑 backup.sh 둘 다 있는데, 파일을 열어보지 말고 어떤 파일에 실행 권한이 있는지 목록으로 확인해봐." (ls -l 은 각 파일의 종류(d/-)와 권한(rwx)을 함께 보여줘요)',
       fs: { 'deploy.sh': F('#!/bin/bash\necho deploy', 'rwxr-xr-x'), 'backup.sh': F('#!/bin/bash\necho backup', 'rw-r--r--') },
       hints: ['ls -l 을 입력해보세요.', '맨 앞 10글자가 타입+권한이에요. 예: -rwxr-xr-x 이면 실행(x) 권한이 있는 파일입니다.'],
@@ -207,7 +207,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'ls' && s.args.includes('-l') && !s.error,
     },
     {
-      id: 'mkdir-p', title: '20화. 폴더 구조 한 번에 만들기', difficulty: 'medium',
+      id: 'mkdir-p', title: '20화. 폴더 구조 한 번에 만들기', difficulty: 2,
       desc: '팀장: "배포 릴리즈 폴더 구조를 releases/2026/v1 이렇게 3단계로 만들어야 하는데, 중간 폴더가 하나도 없어. 중간 경로 없다고 에러 내지 말고 한 번에 만드는 옵션을 써봐."',
       fs: {},
       hints: ['mkdir -p releases/2026/v1', '-p 옵션은 중간 경로 폴더가 없어도 한 번에 다 만들어줘요(parents).'],
@@ -215,7 +215,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'releases/2026/v1'); return !!n && n.type === 'dir'; },
     },
     {
-      id: 'cp-r', title: '21화. 폴더째로 백업하기', difficulty: 'medium',
+      id: 'cp-r', title: '21화. 폴더째로 백업하기', difficulty: 2,
       desc: '팀장: "static 폴더 안에 있는 파일들이 중요한데, 배포 전에 static_backup 이라는 이름으로 폴더째 복사해놔. 파일 하나하나 복사하지 말고 폴더 통째로."',
       fs: { static: D({ 'logo.png': F('binary-data'), 'main.css': F('body{}') }) },
       hints: ['cp -r static static_backup', '폴더를 복사할 때는 -r(재귀) 옵션이 꼭 필요해요.'],
@@ -227,7 +227,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'rm-f', title: '22화. 있어도 없어도 안전하게 지우기', difficulty: 'medium',
+      id: 'rm-f', title: '22화. 있어도 없어도 안전하게 지우기', difficulty: 2,
       desc: '팀장: "배포 스크립트에 temp.lock 파일 지우는 코드가 들어가는데, 어떤 서버는 이 파일이 있고 어떤 서버는 없어. 파일이 없어도 에러 없이 넘어가게 지워봐." (rm은 대상이 없으면 에러를 냅니다. -f 옵션을 쓰면 에러 없이 조용히 넘어가요)',
       fs: {},
       hints: ['rm -f temp.lock', '-f(force) 옵션은 삭제할 대상이 없어도 에러를 내지 않아요. 배포 스크립트에서 자주 씁니다.'],
@@ -235,7 +235,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'rm' && s.args.includes('-f') && s.args.includes('temp.lock') && !s.error,
     },
     {
-      id: 'chmod-755', title: '23화. 팀 전체가 실행할 수 있게', difficulty: 'hard',
+      id: 'chmod-755', title: '23화. 팀 전체가 실행할 수 있게', difficulty: 3,
       desc: '팀장: "deploy_all.sh는 팀원 전체가 실행할 수 있어야 해. 근데 내용을 수정할 수 있는 건 소유자만 되게. 숫자 권한 755로 바꿔줘."',
       fs: { 'deploy_all.sh': F('#!/bin/bash', 'rw-r--r--') },
       hints: ['chmod 755 deploy_all.sh', '7=rwx(소유자), 5=r-x(그룹), 5=r-x(다른 사용자) 입니다.'],
@@ -243,7 +243,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'deploy_all.sh'); return !!n && n.perm === 'rwxr-xr-x'; },
     },
     {
-      id: 'chmod-644', title: '24화. 민감한 설정 파일 잠그기', difficulty: 'hard',
+      id: 'chmod-644', title: '24화. 민감한 설정 파일 잠그기', difficulty: 3,
       desc: '팀장: "db_config.yml에 DB 비밀번호가 들어있는데 권한이 너무 풀려있어(rwxrwxrwx). 소유자만 쓰기 가능하고, 나머지는 읽기만 되도록 644로 바꿔줘."',
       fs: { 'db_config.yml': F('password: hunter2', 'rwxrwxrwx') },
       hints: ['chmod 644 db_config.yml', '6=rw-(소유자), 4=r--(그룹), 4=r--(다른 사용자) 입니다. 민감한 설정 파일은 이렇게 권한을 좁혀야 안전해요.'],
@@ -251,7 +251,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'db_config.yml'); return !!n && n.perm === 'rw-r--r--'; },
     },
     {
-      id: 'grep-i', title: '25화. 대소문자 상관없이 찾기', difficulty: 'medium',
+      id: 'grep-i', title: '25화. 대소문자 상관없이 찾기', difficulty: 2,
       desc: '팀장: "이 로그는 개발자마다 제각각으로 남겨서 error, Error, ERROR가 섞여 있어. 대소문자 구분 없이 다 찾아줘."',
       fs: { 'mixed.log': F('info boot ok\nError: db timeout\nWARN low memory\nERROR disk full\nerror: retry failed\ninfo done') },
       hints: ['grep -i error mixed.log', '-i(ignore case) 옵션을 쓰면 대소문자를 구분하지 않고 검색합니다.'],
@@ -264,7 +264,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'grep-r', title: '26화. 폴더 전체 뒤지기', difficulty: 'hard',
+      id: 'grep-r', title: '26화. 폴더 전체 뒤지기', difficulty: 3,
       desc: '팀장: "logs 폴더 밑에 날짜별 하위 폴더가 나뉘어 있는데, 그 안 전체에서 FATAL 이라는 단어가 있는 줄을 다 찾아줘. 폴더를 하나하나 들어가지 말고 한 번에."',
       fs: { logs: D({ '2026-08-13': D({ 'app.log': F('INFO start\nWARN cache miss') }), '2026-08-14': D({ 'app.log': F('INFO start\nFATAL out of memory') }), '2026-08-15': D({ 'app.log': F('INFO start\nFATAL disk crashed\nINFO retrying') }) }) },
       hints: ['grep -r FATAL logs', '-r(recursive) 옵션을 쓰면 폴더 하위 전체 파일을 다 뒤져서 찾아줍니다.'],
@@ -272,7 +272,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'grep' && (s.args.includes('-r') || s.args.includes('-R')) && s.output.length === 2 && s.output.every((l) => l.includes('FATAL')),
     },
     {
-      id: 'find-type', title: '27화. 폴더만 골라내기', difficulty: 'medium',
+      id: 'find-type', title: '27화. 폴더만 골라내기', difficulty: 2,
       desc: '팀장: "projects2 폴더 밑에 파일이랑 폴더가 섞여 있는데, 폴더(디렉터리) 목록만 뽑아줘. 파일은 빼고."',
       fs: { projects2: D({ api: D({}), batch: D({}), 'readme.md': F('...'), 'config.json': F('{}') }) },
       hints: ['find projects2 -type d', '-type d 는 디렉터리(폴더)만, -type f는 파일만 걸러줍니다.'],
@@ -284,7 +284,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'head', title: '28화. 앞부분만 빠르게 확인하기', difficulty: 'easy',
+      id: 'head', title: '28화. 앞부분만 빠르게 확인하기', difficulty: 1,
       desc: '팀장: "server_list.txt에 서버 100대 목록이 쭉 적혀 있는데, 전체 다 볼 필요 없고 처음 5개만 확인하고 싶어."',
       fs: { 'server_list.txt': F(Array.from({ length: 100 }, (_, i) => `server-${String(i + 1).padStart(3, '0')}`).join('\n')) },
       hints: ['head -n 5 server_list.txt', 'head는 파일의 앞부분(기본 10줄)을 보여줍니다. -n 숫자로 줄 수를 지정할 수 있어요.'],
@@ -297,7 +297,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'tail', title: '29화. 최신 로그만 빠르게 확인하기', difficulty: 'easy',
+      id: 'tail', title: '29화. 최신 로그만 빠르게 확인하기', difficulty: 1,
       desc: '팀장: "배포 로그가 엄청 쌓였는데, 방금 배포가 성공했는지만 빨리 알고 싶어. 마지막 5줄만 보여줘."',
       fs: { 'deploy_history.log': F(Array.from({ length: 50 }, (_, i) => (i === 49 ? 'STEP 50 DEPLOY SUCCESS' : `STEP ${i + 1} running...`)).join('\n')) },
       hints: ['tail -n 5 deploy_history.log', 'tail은 파일의 끝부분(기본 10줄)을 보여줍니다. 실시간 로그 확인할 때 자주 써요.'],
@@ -310,7 +310,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'sort-uniq', title: '30화. 중복 없는 접속자 목록 뽑기', difficulty: 'hard',
+      id: 'sort-uniq', title: '30화. 중복 없는 접속자 목록 뽑기', difficulty: 3,
       desc: '팀장: "access_ip.log에 접속 IP가 순서 없이 막 쌓여있는데, 중복 제거하고 어떤 IP들이 접속했는지 목록만 뽑아줘." (uniq는 "바로 위 줄"과 같을 때만 중복 제거를 해요. 그래서 먼저 정렬을 해야 합니다)',
       fs: { 'access_ip.log': F(['10.0.0.2', '10.0.0.1', '10.0.0.3', '10.0.0.1', '10.0.0.2', '10.0.0.1', '10.0.0.3'].join('\n')) },
       hints: ['sort access_ip.log | uniq', 'uniq는 정렬 없이 쓰면 제대로 중복 제거가 안 돼요. sort로 먼저 순서를 맞춰야 합니다.'],
@@ -323,7 +323,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'uniq-c', title: '31화. 몇 번씩 접속했는지 세기', difficulty: 'hard',
+      id: 'uniq-c', title: '31화. 몇 번씩 접속했는지 세기', difficulty: 3,
       desc: '팀장: "이번엔 목록만 말고, 각 IP가 몇 번씩 접속했는지 횟수까지 같이 보고 싶어."',
       fs: { 'access_ip2.log': F(['10.0.0.5', '10.0.0.5', '10.0.0.9', '10.0.0.5', '10.0.0.9', '10.0.0.1'].join('\n')) },
       hints: ['sort access_ip2.log | uniq -c', '-c 옵션을 uniq에 주면 각 줄이 몇 번 반복됐는지 앞에 숫자로 보여줍니다.'],
@@ -343,7 +343,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'wc-w', title: '32화. 커밋 메시지 길이 확인', difficulty: 'easy',
+      id: 'wc-w', title: '32화. 커밋 메시지 길이 확인', difficulty: 1,
       desc: '팀장: "commit_message.txt에 커밋 메시지 초안을 써놨는데, 컨벤션상 너무 길면 안 돼. 몇 단어인지 세어봐."',
       fs: { 'commit_message.txt': F('fix login page validation bug and improve error message handling for empty password field') },
       hints: ['wc -w commit_message.txt', 'wc에 -w 옵션을 주면 줄 수 대신 단어(word) 수를 세어줍니다.'],
@@ -356,7 +356,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'chain-mkdir-touch', title: '33화. 명령어 두 개를 한 줄로', difficulty: 'hard',
+      id: 'chain-mkdir-touch', title: '33화. 명령어 두 개를 한 줄로', difficulty: 3,
       desc: '팀장: "매번 폴더 만들고 파일 만들고 두 줄 치기 귀찮지 않아? &&로 이어서 한 줄에 처리하는 법을 배워봐. release 폴더를 만들고, 그 안에 CHANGELOG.md 파일까지 한 줄로 만들어줘."',
       fs: {},
       hints: ['mkdir release && touch release/CHANGELOG.md', '&&는 앞 명령어가 성공했을 때만 뒤 명령어를 실행합니다. 여러 명령을 한 줄로 이어붙일 때 사용해요.'],
@@ -369,7 +369,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'chain-cd-ls', title: '34화. 이동하자마자 확인까지', difficulty: 'medium',
+      id: 'chain-cd-ls', title: '34화. 이동하자마자 확인까지', difficulty: 2,
       desc: '팀장: "workspace 폴더로 이동하고 나서 바로 그 안의 파일 목록까지 한 줄 명령어로 확인해줘."',
       fs: { workspace: D({ 'main.py': F('print(1)'), 'utils.py': F('...') }) },
       hints: ['cd workspace && ls', '이동 명령(cd)과 확인 명령(ls)을 &&로 이어서 한 번에 실행할 수 있어요.'],
@@ -381,7 +381,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'final-boss', title: '35화. 최종 보스: 일일 에러 리포트 만들기', difficulty: 'hard',
+      id: 'final-boss', title: '35화. 최종 보스: 일일 에러 리포트 만들기', difficulty: 5,
       desc: '팀장: "오늘 날짜(2026-08-15) 로그 중에서 ERROR가 몇 건인지 세어서, 그 숫자를 daily_report.txt 파일에 저장해줘. 화면에 띄우지 말고 파일로 바로. 파이프와 리다이렉션을 함께 써서 명령어 하나로 처리해봐."',
       fs: { 'today.log': F(['2026-08-15 10:00 INFO boot', '2026-08-15 10:05 ERROR db timeout', '2026-08-14 09:00 ERROR old error', '2026-08-15 11:20 ERROR payment failed', '2026-08-15 12:00 INFO ok', '2026-08-15 13:40 ERROR disk full'].join('\n')) },
       hints: ['grep "2026-08-15" today.log | grep ERROR | wc -l > daily_report.txt', '파이프로 필터링한 결과를 >로 파일에 바로 저장할 수 있어요. cat daily_report.txt 로 잘 저장됐는지 확인해보세요.'],
@@ -395,7 +395,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'curl-basic', title: '36화. API 서버 살아있는지 확인', difficulty: 'medium',
+      id: 'curl-basic', title: '36화. API 서버 살아있는지 확인', difficulty: 2,
       desc: '팀장: "방금 배포한 주문 API 서버(포트 8080)가 잘 떠 있는지 curl로 호출해서 확인해봐."',
       fs: {},
       processes: [{ pid: 2001, name: 'node server.js', port: 8080, cpu: 2.1, mem: 3.4, httpStatus: 200, response: '{"status":"healthy","service":"order-api"}' }],
@@ -405,7 +405,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'curl' && !s.error && s.output.some((l) => l.includes('healthy')),
     },
     {
-      id: 'curl-head', title: '37화. 상태 코드만 빠르게 확인', difficulty: 'medium',
+      id: 'curl-head', title: '37화. 상태 코드만 빠르게 확인', difficulty: 2,
       desc: '팀장: "이번엔 응답 본문 말고, HTTP 상태 코드만 빠르게 확인하고 싶어. -I 옵션 써봐."',
       fs: {},
       processes: [{ pid: 2001, name: 'node server.js', port: 8080, cpu: 2.1, mem: 3.4, httpStatus: 200, response: '{"status":"healthy"}' }],
@@ -415,7 +415,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'curl' && s.args.includes('-I') && s.output.some((l) => l.includes('HTTP/1.1')),
     },
     {
-      id: 'curl-refused', title: '38화. 연결이 안 될 때', difficulty: 'medium',
+      id: 'curl-refused', title: '38화. 연결이 안 될 때', difficulty: 3,
       desc: '팀장: "결제 서버가 8081 포트에서 떠 있어야 하는데, curl 날려보니까 뭐라고 나오는지 확인해봐. (이 서버는 지금 안 떠 있어)"',
       fs: {},
       processes: [],
@@ -425,7 +425,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'curl' && !!s.error && s.error.includes('Connection refused'),
     },
     {
-      id: 'netstat-ports', title: '39화. 지금 열려있는 포트 목록', difficulty: 'medium',
+      id: 'netstat-ports', title: '39화. 지금 열려있는 포트 목록', difficulty: 3,
       desc: '팀장: "이 서버에 지금 어떤 서비스들이 떠서 포트를 쓰고 있는지 목록으로 보여줘."',
       fs: {},
       processes: [{ pid: 1001, name: 'nginx', port: 80, cpu: 0.5, mem: 1.2 }, { pid: 2001, name: 'node app.js', port: 3000, cpu: 3.1, mem: 5.0 }, { pid: 3001, name: 'mysqld', port: 3306, cpu: 1.8, mem: 12.4 }],
@@ -435,7 +435,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => (s.cmdName === 'netstat' || s.cmdName === 'ss') && s.output.some((l) => l.includes('3306')),
     },
     {
-      id: 'lsof-port', title: '40화. 이 포트 누가 쓰는거야', difficulty: 'hard',
+      id: 'lsof-port', title: '40화. 이 포트 누가 쓰는거야', difficulty: 3,
       desc: '팀장: "3000번 포트를 어떤 프로세스가 물고 있는지 정확히 찾아줘. netstat 말고 lsof로 해봐."',
       fs: {},
       processes: [{ pid: 2001, name: 'node app.js', port: 3000, cpu: 2.0, mem: 4.0 }],
@@ -445,7 +445,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'lsof' && !s.error && s.output.some((l) => l.includes('3000')),
     },
     {
-      id: 'kill-port-combo', title: '41화. 최종 미션: 좀비 프로세스 처치', difficulty: 'hard',
+      id: 'kill-port-combo', title: '41화. 최종 미션: 좀비 프로세스 처치', difficulty: 4,
       desc: '팀장: "재배포하려는데 8080 포트가 이미 사용 중이라고 뜨네. 옛날 프로세스가 안 죽고 남아있는 것 같아. 누가 점유하고 있는지 찾아서 죽여버려."',
       fs: {},
       processes: [{ pid: 5555, name: 'old-server.js', port: 8080, cpu: 0.1, mem: 2.0 }],
@@ -455,7 +455,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => !(s.ctx.processes || []).some((p) => p.port === 8080),
     },
     {
-      id: 'ps-aux', title: '42화. 지금 뭐가 돌고 있는지 확인', difficulty: 'easy',
+      id: 'ps-aux', title: '42화. 지금 뭐가 돌고 있는지 확인', difficulty: 2,
       desc: '팀장: "서버가 좀 느린 것 같은데, 지금 어떤 프로세스들이 떠서 자원을 쓰고 있는지 확인해봐."',
       fs: {},
       processes: [{ pid: 1001, name: 'nginx', port: 80, cpu: 0.5, mem: 1.2 }, { pid: 2001, name: 'node app.js', port: 3000, cpu: 45.2, mem: 30.1 }, { pid: 3001, name: 'batch-export.sh', cpu: 88.9, mem: 12.0 }],
@@ -465,7 +465,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'ps' && s.args.includes('aux') && !s.error,
     },
     {
-      id: 'kill-normal', title: '43화. 프로세스 정상 종료', difficulty: 'medium',
+      id: 'kill-normal', title: '43화. 프로세스 정상 종료', difficulty: 2,
       desc: '팀장: "batch-export.sh(pid 3001)가 CPU를 너무 많이 먹고 있어. 종료해줘."',
       fs: {},
       processes: [{ pid: 3001, name: 'batch-export.sh', cpu: 88.9, mem: 12.0 }],
@@ -475,7 +475,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => !(s.ctx.processes || []).some((p) => p.pid === 3001),
     },
     {
-      id: 'kill-9', title: '44화. 안 죽는 프로세스 강제 종료', difficulty: 'hard',
+      id: 'kill-9', title: '44화. 안 죽는 프로세스 강제 종료', difficulty: 3,
       desc: '팀장: "hung-worker(pid 4099)는 일반 kill로는 응답이 없어. 강제로 종료시켜야 해."',
       fs: {},
       processes: [{ pid: 4099, name: 'hung-worker', cpu: 99.0, mem: 40.0, stubborn: true }],
@@ -485,7 +485,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => !(s.ctx.processes || []).some((p) => p.pid === 4099),
     },
     {
-      id: 'bg-amp', title: '45화. 오래 걸리는 작업 백그라운드로', difficulty: 'medium',
+      id: 'bg-amp', title: '45화. 오래 걸리는 작업 백그라운드로', difficulty: 3,
       desc: '팀장: "이 정리 작업(sleep 100)은 오래 걸려. 터미널이 막히지 않게 백그라운드로 돌려봐."',
       fs: {},
       hints: ['sleep 100 &', '명령어 끝에 & 를 붙이면 백그라운드에서 실행되고, 터미널은 바로 다음 명령을 입력받을 수 있어요.'],
@@ -494,7 +494,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const t = s.raw.trim(); return t.endsWith('&') && !t.endsWith('&&') && t.includes('sleep'); },
     },
     {
-      id: 'nohup-jobs', title: '46화. 로그아웃해도 안 죽게, 확인까지', difficulty: 'hard',
+      id: 'nohup-jobs', title: '46화. 로그아웃해도 안 죽게, 확인까지', difficulty: 4,
       desc: '팀장: "SSH 세션이 끊겨도 계속 돌아야 하는 작업이야. nohup까지 같이 써서 백그라운드로 돌리고, jobs로 잘 떴는지 확인해봐."',
       fs: {},
       hints: ['nohup sleep 200 &', '그다음 jobs 를 입력해서 백그라운드 작업 목록을 확인해보세요.'],
@@ -506,7 +506,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'sed-basic', title: '47화. 문자열 치환 미리보기', difficulty: 'medium',
+      id: 'sed-basic', title: '47화. 문자열 치환 미리보기', difficulty: 3,
       desc: '팀장: "nginx.conf에 있는 옛날 도메인을 새 도메인으로 바꾼 결과를 화면에 미리 보여줘 (아직 파일을 진짜로 고치는 건 아니야)."',
       fs: { 'nginx.conf': F('server_name old-domain.com;\nlisten 80;') },
       hints: ["sed 's/old-domain.com/new-domain.com/' nginx.conf", 'sed는 s/찾을문자열/바꿀문자열/ 형태로 텍스트를 치환합니다. 화면에 출력만 할 뿐 파일은 그대로예요.'],
@@ -515,7 +515,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'sed' && !s.error && s.output.some((l) => l.includes('new-domain.com')) && !s.output.some((l) => l.includes('old-domain.com')),
     },
     {
-      id: 'awk-column', title: '48화. 로그에서 특정 값만 뽑기', difficulty: 'medium',
+      id: 'awk-column', title: '48화. 로그에서 특정 값만 뽑기', difficulty: 3,
       desc: '팀장: "access2.log에서 접속 IP(맨 앞 값)만 쭉 뽑아줘."',
       fs: { 'access2.log': F(['10.0.0.1 GET /api 200', '10.0.0.2 GET /home 200', '10.0.0.3 GET /login 404'].join('\n')) },
       hints: ["awk '{print $1}' access2.log", 'awk는 한 줄을 공백 기준으로 나눠서 $1, $2, $3... 번째 값을 뽑을 수 있어요. 로그에서 특정 컬럼만 추출할 때 정말 많이 씁니다.'],
@@ -529,7 +529,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'awk-delim', title: '49화. 구분자가 다른 로그 다루기', difficulty: 'medium',
+      id: 'awk-delim', title: '49화. 구분자가 다른 로그 다루기', difficulty: 3,
       desc: '팀장: "metrics.csv는 콤마(,)로 값이 구분돼 있어. 세 번째 값(응답시간)만 뽑아줘."',
       fs: { 'metrics.csv': F(['GET,/api,120ms', 'POST,/login,340ms', 'GET,/home,80ms'].join('\n')) },
       hints: ["awk -F, '{print $3}' metrics.csv", '-F 옵션으로 구분자를 지정할 수 있어요. 기본은 공백이지만 콤마(,)나 콜론(:)으로 구분된 로그도 흔합니다.'],
@@ -543,7 +543,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'xargs-cleanup', title: '50화. 찾은 파일 한번에 정리', difficulty: 'hard',
+      id: 'xargs-cleanup', title: '50화. 찾은 파일 한번에 정리', difficulty: 4,
       desc: '팀장: "project3 폴더 밑에 .tmp 파일들이 여기저기 흩어져 있는데, 어디 있는지 다 찾아서 한 번에 삭제까지 해줘."',
       fs: { project3: D({ a: D({ 'cache1.tmp': F('x') }), b: D({ 'cache2.tmp': F('y'), 'keep.txt': F('z') }) }) },
       hints: ['find project3 -name "*.tmp" | xargs rm', 'xargs는 앞 명령어의 출력(파일 경로 목록)을 받아서, 그 각각에 대해 rm 같은 명령어를 실행해줍니다.'],
@@ -561,7 +561,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'grep-awk-combo', title: '51화. 파이프 조합: 필터링 후 값 추출', difficulty: 'hard',
+      id: 'grep-awk-combo', title: '51화. 파이프 조합: 필터링 후 값 추출', difficulty: 4,
       desc: '팀장: "access2.log에서 404 에러만 골라서, 그 요청을 보낸 IP만 뽑아줘. grep이랑 awk를 파이프로 이어서 한 번에 처리해봐."',
       fs: { 'access2.log': F(['10.0.0.1 GET /api 200', '10.0.0.2 GET /home 200', '10.0.0.3 GET /login 404', '10.0.0.4 GET /old 404'].join('\n')) },
       hints: ["grep 404 access2.log | awk '{print $1}'", '먼저 grep으로 원하는 줄만 걸러내고, 그 결과를 awk에 파이프로 넘겨서 값을 추출하는 조합이에요. 실무 로그 분석에서 정말 자주 쓰는 패턴입니다.'],
@@ -575,7 +575,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'systemctl-status', title: '52화. 서비스 상태 확인', difficulty: 'medium',
+      id: 'systemctl-status', title: '52화. 서비스 상태 확인', difficulty: 2,
       desc: '팀장: "배포한 API 서버가 systemd 서비스로 잘 등록됐는지, api-server 상태를 확인해봐."',
       fs: {},
       services: [{ name: 'api-server', status: 'active' }],
@@ -585,7 +585,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'systemctl' && s.args.includes('status') && s.args.includes('api-server') && !s.error,
     },
     {
-      id: 'systemctl-restart', title: '53화. 죽은 서비스 재기동', difficulty: 'medium',
+      id: 'systemctl-restart', title: '53화. 죽은 서비스 재기동', difficulty: 3,
       desc: '팀장: "nginx가 설정 오류로 죽어있어(failed). 재시작해서 다시 살려줘."',
       fs: {},
       services: [{ name: 'nginx', status: 'failed' }],
@@ -598,7 +598,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'journalctl', title: '54화. 서비스 로그로 원인 찾기', difficulty: 'hard',
+      id: 'journalctl', title: '54화. 서비스 로그로 원인 찾기', difficulty: 3,
       desc: '팀장: "payment-worker가 자꾸 죽는대. 최근 로그를 좀 봐줘."',
       fs: {},
       services: [{ name: 'payment-worker', status: 'failed', logs: ['Aug 15 10:00:01 payment-worker[1234]: Starting worker', 'Aug 15 10:00:05 payment-worker[1234]: FATAL: DB connection refused', 'Aug 15 10:00:05 payment-worker[1234]: Worker exited with code 1'] }],
@@ -608,7 +608,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'journalctl' && s.args.includes('-u') && s.args.includes('payment-worker') && s.output.length > 0 && !s.error,
     },
     {
-      id: 'df-h', title: '55화. 디스크 용량 확인', difficulty: 'medium',
+      id: 'df-h', title: '55화. 디스크 용량 확인', difficulty: 2,
       desc: '팀장: "배포 서버 디스크가 꽉 찼다는 알림이 왔어. 용량 좀 확인해줘."',
       fs: {},
       diskOutput: ['Filesystem      Size  Used Avail Use% Mounted on', '/dev/sda1        50G   48G  1.2G  98% /', 'tmpfs           2.0G     0  2.0G   0% /dev/shm', '/dev/sdb1       200G  120G   70G  64% /data'],
@@ -618,7 +618,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'df' && s.args.includes('-h') && !s.error,
     },
     {
-      id: 'du-sh', title: '56화. 용량 많이 먹는 폴더 찾기', difficulty: 'medium',
+      id: 'du-sh', title: '56화. 용량 많이 먹는 폴더 찾기', difficulty: 3,
       desc: '팀장: "/var/log 밑에 뭐가 이렇게 용량을 많이 먹는지 폴더별로 확인해봐."',
       fs: {},
       duOutput: ['2.1G\t/var/log/app', '8.4G\t/var/log/nginx', '512M\t/var/log/mysql', '11G\ttotal'],
@@ -628,7 +628,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'du' && (s.args.includes('-sh') || s.args.includes('-h')) && !s.error,
     },
     {
-      id: 'free-m', title: '57화. 최종 미션: 메모리 부족 진단', difficulty: 'hard',
+      id: 'free-m', title: '57화. 최종 미션: 메모리 부족 진단', difficulty: 4,
       desc: '팀장: "서버가 갑자기 느려졌다는 신고가 들어왔어. 메모리 부족인지 확인하고, 메모리를 많이 먹는 프로세스가 있다면 찾아서 대응까지 해봐."',
       fs: {},
       processes: [{ pid: 9001, name: 'nginx', cpu: 0.5, mem: 1.0 }, { pid: 9002, name: 'memory-leak-app', cpu: 12.0, mem: 82.5 }, { pid: 9003, name: 'mysqld', cpu: 2.0, mem: 8.0 }],
@@ -643,7 +643,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'docker-ps', title: '58화. 떠 있는 컨테이너 확인', difficulty: 'medium',
+      id: 'docker-ps', title: '58화. 떠 있는 컨테이너 확인', difficulty: 2,
       desc: '팀장: "이 서버에 도커로 띄운 컨테이너가 뭐가 있는지 확인해봐."',
       fs: {},
       containers: [{ id: 'a1b2c3d4e5f6', image: 'myapp:latest', name: 'api-server', status: 'running', ports: '0.0.0.0:8080->8080/tcp' }, { id: 'b2c3d4e5f6a1', image: 'redis:7', name: 'cache', status: 'running', ports: '0.0.0.0:6379->6379/tcp' }],
@@ -653,7 +653,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'docker' && s.args[0] === 'ps' && !s.args.includes('-a') && !s.error,
     },
     {
-      id: 'docker-ps-a', title: '59화. 멈춘 컨테이너까지 확인', difficulty: 'medium',
+      id: 'docker-ps-a', title: '59화. 멈춘 컨테이너까지 확인', difficulty: 2,
       desc: '팀장: "방금 뭔가 죽은 컨테이너가 있다는데, 멈춘 것까지 전부 다 보여줘."',
       fs: {},
       containers: [{ id: 'a1b2c3d4e5f6', image: 'myapp:latest', name: 'api-server', status: 'running', ports: '0.0.0.0:8080->8080/tcp' }, { id: 'c3d4e5f6a1b2', image: 'myapp:old', name: 'old-worker', status: 'exited', ports: '' }],
@@ -663,7 +663,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'docker' && s.args[0] === 'ps' && s.args.includes('-a') && s.output.some((l) => l.includes('old-worker')),
     },
     {
-      id: 'docker-logs', title: '60화. 컨테이너 로그로 원인 찾기', difficulty: 'medium',
+      id: 'docker-logs', title: '60화. 컨테이너 로그로 원인 찾기', difficulty: 3,
       desc: '팀장: "api-server 컨테이너가 계속 재시작된대. 로그 좀 봐줘."',
       fs: {},
       containers: [{ id: 'a1b2c3d4e5f6', image: 'myapp:latest', name: 'api-server', status: 'exited', ports: '', logs: ['Starting application...', 'Connecting to database...', 'FATAL: out of memory', 'Container exited with code 137'] }],
@@ -673,7 +673,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => s.cmdName === 'docker' && s.args[0] === 'logs' && s.args.includes('api-server') && s.output.some((l) => l.includes('FATAL')),
     },
     {
-      id: 'docker-restart-combo', title: '61화. 컨테이너 재시작', difficulty: 'medium',
+      id: 'docker-restart-combo', title: '61화. 컨테이너 재시작', difficulty: 3,
       desc: '팀장: "환경변수를 바꿨으니까 api-server 컨테이너를 껐다가 다시 켜줘. stop 하고 start, 한 줄로 이어서 해봐."',
       fs: {},
       containers: [{ id: 'a1b2c3d4e5f6', image: 'myapp:latest', name: 'api-server', status: 'running', ports: '0.0.0.0:8080->8080/tcp' }],
@@ -687,7 +687,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       },
     },
     {
-      id: 'docker-cleanup', title: '62화. 최종 미션: 안 쓰는 컨테이너 정리', difficulty: 'hard',
+      id: 'docker-cleanup', title: '62화. 최종 미션: 안 쓰는 컨테이너 정리', difficulty: 4,
       desc: '팀장: "old-worker는 이미 멈춰있고 이제 필요없어. 삭제해줘. (실행 중인 컨테이너는 먼저 멈춰야 지울 수 있어요)"',
       fs: {},
       containers: [{ id: 'c3d4e5f6a1b2', image: 'myapp:old', name: 'old-worker', status: 'exited', ports: '' }, { id: 'd4e5f6a1b2c3', image: 'myapp:latest', name: 'api-server', status: 'running', ports: '0.0.0.0:8080->8080/tcp' }],
@@ -697,7 +697,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => !(s.ctx.containers || []).some((c) => c.name === 'old-worker'),
     },
     {
-      id: 'vi-insert-save', title: '63화. vi 첫걸음: 입력하고 저장하기', difficulty: 'medium',
+      id: 'vi-insert-save', title: '63화. vi 첫걸음: 입력하고 저장하기', difficulty: 2,
       desc: '팀장: "긴급하게 서버 설정 파일 하나만 고쳐야 하는데 vi밖에 없어. empty.txt 파일을 vi로 열어서 Hello Vim 이라고 입력하고 저장하고 나와봐."',
       fs: {},
       hints: ['vi empty.txt 로 파일을 엽니다.', "i 를 누르면 입력 모드(INSERT)로 들어갑니다. 그 상태에서 'Hello Vim'을 타이핑하세요.", '다 쓰고 나면 Esc로 정상 모드로 나온 뒤, :wq 를 입력하고 Enter를 눌러 저장 후 종료합니다.'],
@@ -706,7 +706,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'empty.txt'); return !!n && n.content.includes('Hello Vim'); },
     },
     {
-      id: 'vi-quit-nosave', title: '64화. 실수로 고쳤을 때 되돌리기', difficulty: 'medium',
+      id: 'vi-quit-nosave', title: '64화. 실수로 고쳤을 때 되돌리기', difficulty: 2,
       desc: '팀장: "readonly.conf 파일 내용을 실수로라도 절대 건드리면 안 돼. vi로 열어서 아무거나 한번 입력해본 다음, 저장하지 말고 강제 종료해봐 (연습용이니 괜찮아요)."',
       fs: { 'readonly.conf': F('IMPORTANT=do-not-change') },
       hints: ['vi readonly.conf', 'i로 입력 모드에 들어가서 아무 글자나 입력해보세요.', "Esc를 누른 뒤 :q! 를 입력하면 저장하지 않고 강제로 나갑니다. :q만 누르면 '변경사항이 있다'는 에러가 나면서 안 나가질 거예요 — 그게 바로 :q!가 필요한 이유입니다."],
@@ -715,7 +715,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'readonly.conf'); return !!n && n.content === 'IMPORTANT=do-not-change' && s.viSaved === false; },
     },
     {
-      id: 'vi-delete-line', title: '65화. 필요없는 줄 삭제하기 (dd)', difficulty: 'hard',
+      id: 'vi-delete-line', title: '65화. 필요없는 줄 삭제하기 (dd)', difficulty: 3,
       desc: '팀장: "app.env 파일에 옛날 설정 한 줄이 그대로 남아있어. DEBUG=true 줄을 vi로 열어서 지우고 저장해줘."',
       fs: { 'app.env': F('PORT=8080\nDEBUG=true\nENV=production') },
       hints: ['vi app.env 로 열고, j 또는 아래 화살표로 DEBUG=true 줄까지 커서를 이동하세요.', '그 줄에서 d를 두 번 연속 누르면(dd) 한 줄이 통째로 삭제됩니다.', '삭제 후 :wq로 저장하고 나오세요.'],
@@ -724,7 +724,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'app.env'); return !!n && !n.content.includes('DEBUG=true') && n.content.includes('PORT=8080') && n.content.includes('ENV=production'); },
     },
     {
-      id: 'vi-append-line', title: '66화. 설정 한 줄 추가하기 (o)', difficulty: 'hard',
+      id: 'vi-append-line', title: '66화. 설정 한 줄 추가하기 (o)', difficulty: 3,
       desc: '팀장: "app.env 마지막에 TIMEOUT=30 한 줄을 추가해줘. o 명령어를 써서 새 줄을 열어봐."',
       fs: { 'app.env': F('PORT=8080\nENV=production') },
       hints: ['vi app.env 로 열고 마지막 줄로 이동한 뒤(G 또는 화살표), o 를 누르면 아래에 새 줄이 열리면서 바로 입력 모드가 됩니다.', 'TIMEOUT=30 을 입력하고 Esc, 그다음 :wq로 저장하세요.'],
@@ -733,7 +733,7 @@ window.LINUX_MISSIONS_FACTORY = function (H) {
       check: (s) => { const n = getNodeFromHome(s.ctx, 'app.env'); return !!n && n.content.includes('TIMEOUT=30') && n.content.includes('PORT=8080') && n.content.includes('ENV=production'); },
     },
     {
-      id: 'vi-final', title: '67화. 최종 미션: 설정 파일 직접 고치기', difficulty: 'hard',
+      id: 'vi-final', title: '67화. 최종 미션: 설정 파일 직접 고치기', difficulty: 4,
       desc: '팀장: "server.conf에 오타가 있어. PROT=8080 을 PORT=8080 으로 고치고, 마지막에 MAX_CONN=100 줄도 추가해서 저장해줘. vi로 직접 다 해봐."',
       fs: { 'server.conf': F('PROT=8080\nHOST=0.0.0.0') },
       hints: ['vi server.conf 로 열고, 오타가 있는 줄에서 dd로 그 줄을 지운 다음, O(또는 그 자리에서 o)로 새 줄을 열어 PORT=8080 을 다시 입력하는 방법이 있어요.', '마지막 줄에서는 o로 새 줄을 열어 MAX_CONN=100 을 추가하세요.', '다 고쳤으면 Esc, :wq 로 저장하고 나오는 것 잊지 마세요.'],
