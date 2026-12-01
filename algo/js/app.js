@@ -100,6 +100,26 @@
   // 문제 | 코드 너비, 에디터 | 결과 높이를 끌어서 바꿔요 (js/resize.js)
   if (window.AlgoResize) window.AlgoResize.setup(() => editor.refresh());
 
+  // 에디터 글자 크기: A− / A+ 로 1px 씩, 가운데 숫자를 누르면 기본(14px). 이 브라우저에 기억해요
+  (function setupFontSize() {
+    const KEY = 'devQuest:algoFontSize', DEF = 14, MIN = 10, MAX = 26;
+    let size = DEF;
+    try { const v = Number(localStorage.getItem(KEY)); if (v >= MIN && v <= MAX) size = v; } catch (e) { /* 기본 크기로 */ }
+    const apply = (v, persist) => {
+      size = Math.max(MIN, Math.min(MAX, v));
+      $('editorWrap').style.setProperty('--editor-font', size + 'px');
+      $('fontSizeLabel').textContent = size;
+      $('fontDownBtn').disabled = size <= MIN;
+      $('fontUpBtn').disabled = size >= MAX;
+      if (persist) try { if (size === DEF) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(size)); } catch (e) { /* 이번 화면에서만 */ }
+      editor.refresh();
+    };
+    $('fontDownBtn').addEventListener('click', () => apply(size - 1, true));
+    $('fontUpBtn').addEventListener('click', () => apply(size + 1, true));
+    $('fontResetBtn').addEventListener('click', () => apply(DEF, true));
+    apply(size, false);
+  })();
+
   /* ============================================================
    * Java 실행 (CheerpJ: 브라우저 안의 JVM 에서 진짜 javac 와 java 를 돌려요)
    * javac 를 매번 새로 띄우면 준비에만 4초 정도 걸려서, 상주 컴파일러(AlgoHost)를 라이브러리 모드로 올려 두고

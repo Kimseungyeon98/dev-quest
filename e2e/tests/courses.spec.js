@@ -102,6 +102,27 @@ test('Algorithm: 손잡이를 끌어 문제 너비와 에디터 높이를 바꾸
   expect(await size()).toEqual(before);
 });
 
+test('Algorithm: 에디터 글자 크기를 버튼으로 바꾸고, 다시 와도 기억해요', async ({ page }) => {
+  await page.goto('/algo/');
+  await expect(page.locator('#sidebar .dq-item').first()).toBeVisible({ timeout: 30_000 }); // 앱이 시작된 뒤
+  const font = () => page.evaluate(() => { const el = document.querySelector('#editorWrap .CodeMirror') || document.getElementById('editor'); return parseFloat(getComputedStyle(el).fontSize); });
+  expect(await font()).toBe(14);
+  await page.click('#fontUpBtn');
+  await page.click('#fontUpBtn');
+  await expect(page.locator('#fontSizeLabel')).toHaveText('16');
+  expect(await font()).toBe(16);
+  await page.reload();
+  await expect(page.locator('#sidebar .dq-item').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#fontSizeLabel')).toHaveText('16');
+  expect(await font()).toBe(16);
+  await page.click('#fontDownBtn');
+  await page.click('#fontDownBtn');
+  await page.click('#fontDownBtn');
+  expect(await font()).toBe(13);
+  await page.click('#fontResetBtn');
+  expect(await font()).toBe(14);
+});
+
 for (const course of ['algo', 'sql', 'git', 'linux']) {
   test(`${course}: 퀘스트 목록을 접었다 펴고, 다시 와도 기억해요`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
