@@ -116,15 +116,14 @@ button { font: inherit; }
 .java-status.busy { color: var(--yellow); }
 .java-status.ready { color: var(--green); }
 .java-status.error { color: var(--red); }
-.code-toolbar .ghost-btn { flex: none; white-space: nowrap; padding: 4px 10px; font-size: 12px; }
-.code-toolbar .dq-font-ctl { margin-left: auto; }
+.code-toolbar .ghost-btn { margin-left: auto; flex: none; white-space: nowrap; padding: 4px 10px; font-size: 12px; }
 
 #editorWrap { flex: 1 1 55%; min-height: 160px; position: relative; background: var(--surface); }
 #editorWrap > textarea {
   width: 100%; height: 100%; resize: none; border: 0; outline: none; padding: 12px; background: var(--surface); color: var(--text);
-  font-family: var(--font-mono); font-size: var(--editor-font, 14px); line-height: 1.55; tab-size: 4;
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.55; tab-size: 4;
 }
-#editorWrap .CodeMirror { position: absolute; inset: 0; height: auto; font-family: var(--font-mono); font-size: var(--editor-font, 14px); line-height: 1.55; }
+#editorWrap .CodeMirror { position: absolute; inset: 0; height: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; }
 
 .run-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--panel-border); border-bottom: 1px solid var(--panel-border); flex: none; }
 .run-tip { font-size: 11.5px; color: var(--muted); margin-right: auto; }

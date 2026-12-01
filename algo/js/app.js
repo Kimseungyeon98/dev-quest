@@ -100,8 +100,6 @@
   // 문제 | 코드 너비, 에디터 | 결과 높이를 끌어서 바꿔요 (js/resize.js)
   if (window.AlgoResize) window.AlgoResize.setup(() => editor.refresh());
 
-  window.addEventListener('dq:font', () => editor.refresh()); // 글자 크기 (shared/dq.js)
-
   /* ============================================================
    * Java 실행 (CheerpJ: 브라우저 안의 JVM 에서 진짜 javac 와 java 를 돌려요)
    * javac 를 매번 새로 띄우면 준비에만 4초 정도 걸려서, 상주 컴파일러(AlgoHost)를 라이브러리 모드로 올려 두고

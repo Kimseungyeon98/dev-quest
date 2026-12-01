@@ -102,30 +102,6 @@ test('Algorithm: 손잡이를 끌어 문제 너비와 에디터 높이를 바꾸
   expect(await size()).toEqual(before);
 });
 
-for (const [course, editorSel] of [['algo', '#editorWrap .CodeMirror, #editor'], ['sql', '#sqlEditor']]) {
-  test(`${course}: 에디터 글자 크기를 버튼으로 바꾸고, 다시 와도 기억해요`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(`/${course}/`);
-    await expect(page.locator('#sidebar .dq-item').first()).toBeVisible({ timeout: 30_000 }); // 앱이 시작된 뒤
-    const ctl = page.locator('.dq-font-ctl');
-    await expect(ctl).toBeVisible({ timeout: 30_000 });
-    const font = () => page.evaluate((sel) => { const el = document.querySelector(sel.split(', ')[0]) || document.querySelector(sel.split(', ')[1] || sel); return parseFloat(getComputedStyle(el).fontSize); }, editorSel);
-    expect(await font()).toBe(14);
-    await ctl.locator('[data-font="up"]').click();
-    await ctl.locator('[data-font="up"]').click();
-    await expect(ctl.locator('[data-font-label]')).toHaveText('16');
-    expect(await font()).toBe(16);
-    await page.reload();
-    await expect(page.locator('#sidebar .dq-item').first()).toBeVisible({ timeout: 30_000 });
-    await expect(ctl.locator('[data-font-label]')).toHaveText('16');
-    expect(await font()).toBe(16);
-    for (let i = 0; i < 3; i++) await ctl.locator('[data-font="down"]').click();
-    expect(await font()).toBe(13);
-    await ctl.locator('[data-font="reset"]').click();
-    expect(await font()).toBe(14);
-  });
-}
-
 for (const course of ['algo', 'sql', 'git', 'linux']) {
   test(`${course}: 퀘스트 목록을 접었다 펴고, 다시 와도 기억해요`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
