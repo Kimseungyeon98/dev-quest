@@ -1,7 +1,6 @@
 /**
  * 에디터 크기 조절: 문제 | 코드 사이 세로 손잡이(너비), 에디터 | 결과 사이 가로 손잡이(높이).
  * 끌거나 키보드 화살표로 바꾸고, 두 번 누르면 원래대로. 크기는 이 브라우저에 기억해요.
- * 문제 목록(사이드바)도 접었다 펼 수 있어요.
  * 좁은 화면(1100px 이하)에서는 위아래로 쌓이니 높이 손잡이만 쓰고, 목록은 원래의 펼침 상자로 접어요.
  */
 (function (root) {
@@ -123,22 +122,10 @@
     drag(colHandle, () => problem.offsetWidth, applyWidth, 'x');
     drag(rowHandle, () => editorWrap.offsetHeight, applyHeight, 'y');
 
-    /* ---------- 문제 목록 접기·펴기 (넓은 화면: 왼쪽에 얇은 줄만 남겨요) ---------- */
-    const toggle = document.getElementById('sidebarToggle');
-    function setCollapsed(on, persist) {
-      document.body.classList.toggle('sidebar-collapsed', on);
-      if (toggle) {
-        toggle.setAttribute('aria-expanded', String(!on));
-        toggle.title = on ? '문제 목록 펴기' : '문제 목록 접기';
-      }
-      if (persist) { layout.sidebarCollapsed = on || undefined; save(layout); }
-      applyWidth(layout.problemWidth ?? null, false); // 남은 폭에 맞춰 다시 제한
-    }
-    if (toggle) toggle.addEventListener('click', () => setCollapsed(!document.body.classList.contains('sidebar-collapsed'), true));
-    // 접히는 애니메이션이 끝난 뒤 폭을 다시 재요 (에디터도 다시 그려요)
+    /* ---------- 퀘스트 목록을 접고 펴면 (shared/dq.js) 남은 폭에 맞춰 다시 제한 ---------- */
+    root.addEventListener('dq:sidebar', () => applyWidth(layout.problemWidth ?? null, false));
     const sidebar = document.getElementById('sidebar');
     if (sidebar) sidebar.addEventListener('transitionend', (e) => { if (e.target === sidebar && e.propertyName === 'width') applyWidth(layout.problemWidth ?? null, false); });
-    setCollapsed(!!layout.sidebarCollapsed, false);
 
     /* ---------- 저장해 둔 크기 되살리기 · 창 크기가 바뀌면 다시 맞추기 ---------- */
     const restore = () => {

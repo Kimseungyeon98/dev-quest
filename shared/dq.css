@@ -243,3 +243,16 @@ button [data-icon], summary [data-icon], .dq-label [data-icon] { margin-right: 6
 .dq-theme-seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .dq-theme-seg button { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 8px; cursor: pointer; color: var(--dq-text); background: none; border: 1px solid var(--dq-line-2); }
 .dq-theme-seg button[aria-pressed="true"] { color: var(--dq-accent-ink); background: var(--dq-blue); border-color: var(--dq-blue); }
+
+/* ---------- 퀘스트 목록(사이드바) 접기·펴기 — dq.js setupSidebarToggle ---------- */
+.dq-sidebar-toggle {
+  flex: none; display: flex; align-items: center; gap: 6px; width: 100%; margin: 0 0 6px; padding: 5px 8px; border-radius: 8px;
+  background: transparent; border: 1px solid transparent; color: var(--dq-muted); font: inherit; font-size: 12px; line-height: 1.3; cursor: pointer; text-align: left;
+}
+.dq-sidebar-toggle[hidden] { display: none; }
+.dq-sidebar-toggle:hover, .dq-sidebar-toggle:focus-visible { color: var(--dq-strong); border-color: var(--dq-line); background: var(--dq-raise); outline: none; }
+.dq-sidebar-toggle [data-icon] { flex: none; display: inline-flex; }
+body.dq-sidebar-collapsed #sidebar { width: 44px !important; min-width: 44px; padding: 10px 6px !important; overflow: hidden !important; }
+body.dq-sidebar-collapsed #sidebar > :not(.dq-sidebar-toggle) { display: none !important; }
+body.dq-sidebar-collapsed .dq-sidebar-toggle { flex: 1; flex-direction: column; justify-content: flex-start; height: 100%; margin: 0; padding: 8px 0; gap: 10px; }
+body.dq-sidebar-collapsed .dq-sidebar-toggle-label { writing-mode: vertical-rl; letter-spacing: .1em; }

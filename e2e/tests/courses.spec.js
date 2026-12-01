@@ -102,26 +102,42 @@ test('Algorithm: 손잡이를 끌어 문제 너비와 에디터 높이를 바꾸
   expect(await size()).toEqual(before);
 });
 
-test('Algorithm: 문제 목록을 접었다 펴고, 다시 와도 기억해요', async ({ page }) => {
+for (const course of ['algo', 'sql', 'git', 'linux']) {
+  test(`${course}: 퀘스트 목록을 접었다 펴고, 다시 와도 기억해요`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/${course}/`);
+    if (course === 'git') { // 처음 방문하면 도움말 창이 떠요 — 뜨면 닫아요
+      await page.locator('#modal').waitFor({ state: 'visible', timeout: 3000 }).then(() => page.click('#modalX')).catch(() => {});
+      await expect(page.locator('#modal')).toBeHidden();
+    }
+    await expect(page.locator('#sidebar .dq-item').first()).toBeVisible({ timeout: 30_000 });
+    const sidebarW = () => page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
+
+    await page.click('#sidebarToggle');
+    await expect.poll(sidebarW).toBeLessThan(50);
+    await expect(page.locator('#sidebar .dq-item').first()).toBeHidden();
+    await expect(page.locator('#sidebarToggle')).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(async () => (await page.evaluate(() => document.querySelector('#main, .layout').getBoundingClientRect().width)) - (await sidebarW())).toBeGreaterThan(1440 - 60);
+
+    await page.reload();
+    await expect.poll(sidebarW).toBeLessThan(50);
+
+    await page.click('#sidebarToggle');
+    await expect.poll(sidebarW).toBeGreaterThan(250);
+    await expect(page.locator('#sidebar .dq-item').first()).toBeVisible();
+  });
+}
+
+test('좁은 화면에서는 접기 버튼 대신 과목의 원래 목록을 써요', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/algo/');
-  await expect(page.locator('.dq-item').first()).toBeVisible({ timeout: 30_000 });
-  const sidebarW = () => page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
-  const codeW = () => page.evaluate(() => document.getElementById('problemPane').offsetWidth + document.getElementById('codePane').offsetWidth);
-  const codeBefore = await codeW();
-
+  await page.goto('/sql/');
+  await expect(page.locator('#sidebar .dq-item').first()).toBeVisible({ timeout: 30_000 });
   await page.click('#sidebarToggle');
-  await expect.poll(sidebarW).toBeLessThan(50);
-  await expect(page.locator('#questList')).toBeHidden();
-  await expect(page.locator('#sidebarToggle')).toHaveAttribute('aria-expanded', 'false');
-  await expect.poll(codeW).toBeGreaterThan(codeBefore + 200);
-
-  await page.reload();
-  await expect.poll(sidebarW).toBeLessThan(50);
-
-  await page.click('#sidebarToggle');
-  await expect.poll(sidebarW).toBeGreaterThan(250);
-  await expect(page.locator('.dq-item').first()).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.locator('#sidebarToggle')).toBeHidden();
+  await expect(page.locator('body')).not.toHaveClass(/dq-sidebar-collapsed/);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator('body')).toHaveClass(/dq-sidebar-collapsed/);
 });
 
 test('과목 상단 바와 사이드바에는 이모지 대신 선 아이콘', async ({ page }) => {

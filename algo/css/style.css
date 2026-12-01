@@ -63,7 +63,7 @@ button { font: inherit; }
 #main { flex: 1; display: flex; min-height: 0; }
 
 #sidebar {
-  width: 270px; flex: none; background: var(--panel); border-right: 1px solid var(--panel-border);
+  width: 270px; flex: none; transition: width .18s ease, padding .18s ease; background: var(--panel); border-right: 1px solid var(--panel-border);
   padding: 10px 8px; overflow-y: auto;
 }
 #questListDetails > summary {
@@ -198,19 +198,6 @@ pre.code { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--
   background: var(--panel); border: 1px solid var(--accent); color: var(--strong); font-weight: 700; box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
 }
 
-/* ---------- 문제 목록 접기·펴기 (js/resize.js) ---------- */
-.sidebar-toggle {
-  display: flex; align-items: center; gap: 6px; width: 100%; margin: 0 0 6px; padding: 5px 8px; border-radius: 8px;
-  background: transparent; border: 1px solid transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; text-align: left;
-}
-.sidebar-toggle:hover, .sidebar-toggle:focus-visible { color: var(--strong); border-color: var(--panel-border); background: var(--track); outline: none; }
-.sidebar-toggle [data-icon] { flex: none; display: inline-flex; }
-#sidebar { transition: width .18s ease, padding .18s ease; }
-body.sidebar-collapsed #sidebar { width: 44px; padding: 10px 6px; overflow: hidden; }
-body.sidebar-collapsed #questListDetails { display: none; }
-body.sidebar-collapsed .sidebar-toggle { flex-direction: column; justify-content: flex-start; height: 100%; padding: 8px 0; gap: 10px; }
-body.sidebar-collapsed .sidebar-toggle-label { writing-mode: vertical-rl; letter-spacing: .1em; }
-
 /* ---------- 크기 조절 손잡이 (js/resize.js) ---------- */
 .split-handle { flex: none; position: relative; z-index: 2; background: var(--panel-border); touch-action: none; }
 .split-handle::after { content: ''; position: absolute; border-radius: 2px; background: var(--muted); opacity: .45; transition: opacity .15s, background .15s; }
@@ -232,9 +219,6 @@ body.resizing-row, body.resizing-row * { cursor: row-resize !important; user-sel
   #codePane { flex: none; }
   #editorWrap { flex: none; height: 380px; }
   .split-col { display: none; }
-  .sidebar-toggle { display: none; }
-  body.sidebar-collapsed #sidebar { width: 100%; padding: 10px 8px; overflow: visible; }
-  body.sidebar-collapsed #questListDetails { display: block; }
   .split-row { height: 12px; }
   .split-row::after { top: 5px; }
   #resultPane { flex: none; min-height: 120px; overflow: visible; }

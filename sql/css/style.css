@@ -89,6 +89,7 @@ html, body {
 #sidebar {
   width: 300px;
   flex-shrink: 0;
+  transition: width .18s ease, padding .18s ease;
   background: var(--panel);
   border-right: 1px solid var(--panel-border);
   display: flex;

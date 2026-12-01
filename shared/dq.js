@@ -901,10 +901,40 @@
     };
   })();
 
+  /* ---------- 퀘스트 목록(사이드바) 접기·펴기 ----------
+   * <button id="sidebarToggle" data-dq-sidebar="과목" data-narrow="(max-width: …)"> 가 있으면 자동으로 동작해요.
+   * 넓은 화면에서는 #sidebar 를 얇은 줄로 접고, 좁은 화면(data-narrow)에서는 과목의 원래 모바일 목록을 그대로 써요.
+   * 상태는 이 브라우저에 과목별로 기억하고, 바뀔 때마다 window 에 'dq:sidebar' 이벤트를 보내요. */
+  function setupSidebarToggle() {
+    const btn = document.getElementById('sidebarToggle');
+    if (!btn || !btn.dataset.dqSidebar) return;
+    const key = 'devQuest:sidebar:' + btn.dataset.dqSidebar;
+    const mq = btn.dataset.narrow && window.matchMedia ? window.matchMedia(btn.dataset.narrow) : null;
+    let collapsed = false;
+    try { collapsed = localStorage.getItem(key) === 'collapsed'; } catch (e) { /* 저장소를 못 써도 펼친 채로 */ }
+    const apply = () => {
+      const narrow = !!(mq && mq.matches);
+      const on = collapsed && !narrow;
+      btn.hidden = narrow;
+      document.body.classList.toggle('dq-sidebar-collapsed', on);
+      btn.setAttribute('aria-expanded', String(!on));
+      btn.title = on ? '퀘스트 목록 펴기' : '퀘스트 목록 접기';
+      window.dispatchEvent(new CustomEvent('dq:sidebar', { detail: { collapsed: on } }));
+    };
+    btn.addEventListener('click', () => {
+      collapsed = !document.body.classList.contains('dq-sidebar-collapsed');
+      try { if (collapsed) localStorage.setItem(key, 'collapsed'); else localStorage.removeItem(key); } catch (e) { /* 이번 화면에서만 */ }
+      apply();
+    });
+    if (mq) (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
+    apply();
+  }
+
   window.DevQuest = { DIFFICULTY, DIFF_KEYS, diffKey, diffMeta, levelInfo, needFor, TIERS, tierFor, stats, mountBar, esc, itemHtml, catHtml, api, mountAccount, logout, sync, afterSync, merge, notice, getMe, openNicknameDialog, openAccountDialog, showRecoveryCode, openModal,
     icon, decorateIcons, armNext, disarmNext, nextButton, review, themeButton };
   // 정적 HTML 의 <span data-icon="…"> 채우기 (스크립트는 body 끝에서 불러서 요소가 이미 있어요)
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => decorateIcons()); else decorateIcons();
+    const ready = () => { decorateIcons(); setupSidebarToggle(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
   }
 })();
