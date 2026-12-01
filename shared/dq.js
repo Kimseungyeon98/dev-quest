@@ -930,11 +930,44 @@
     apply();
   }
 
+  /* ---------- 에디터 글자 크기 (A− / 크기 / A+) ----------
+   * <div class="dq-font-ctl" data-dq-font="과목" data-target="요소 id" data-default="14"> 안의
+   * [data-font="down|reset|up"] 버튼과 [data-font-label] 로 동작해요. 대상 요소에 --editor-font 를 넣고,
+   * 과목별로 이 브라우저에 기억하며, 바뀔 때마다 window 에 'dq:font' 이벤트를 보내요. */
+  function setupFontControls() {
+    document.querySelectorAll('.dq-font-ctl[data-dq-font]').forEach((box) => {
+      const target = document.getElementById(box.dataset.target);
+      if (!target) return;
+      const course = box.dataset.dqFont, key = 'devQuest:fontSize:' + course;
+      const DEF = Number(box.dataset.default) || 14, MIN = 10, MAX = 26;
+      const btn = (k) => box.querySelector(`[data-font="${k}"]`);
+      const label = box.querySelector('[data-font-label]');
+      let size = DEF;
+      try {
+        const v = Number(localStorage.getItem(key));
+        if (v >= MIN && v <= MAX) size = v;
+      } catch (e) { /* 기본 크기로 */ }
+      const apply = (v, persist) => {
+        size = Math.max(MIN, Math.min(MAX, v));
+        target.style.setProperty('--editor-font', size + 'px');
+        if (label) label.textContent = size;
+        btn('down').disabled = size <= MIN;
+        btn('up').disabled = size >= MAX;
+        if (persist) try { if (size === DEF) localStorage.removeItem(key); else localStorage.setItem(key, String(size)); } catch (e) { /* 이번 화면에서만 */ }
+        window.dispatchEvent(new CustomEvent('dq:font', { detail: { course, size } }));
+      };
+      btn('down').addEventListener('click', () => apply(size - 1, true));
+      btn('up').addEventListener('click', () => apply(size + 1, true));
+      btn('reset').addEventListener('click', () => apply(DEF, true));
+      apply(size, false);
+    });
+  }
+
   window.DevQuest = { DIFFICULTY, DIFF_KEYS, diffKey, diffMeta, levelInfo, needFor, TIERS, tierFor, stats, mountBar, esc, itemHtml, catHtml, api, mountAccount, logout, sync, afterSync, merge, notice, getMe, openNicknameDialog, openAccountDialog, showRecoveryCode, openModal,
     icon, decorateIcons, armNext, disarmNext, nextButton, review, themeButton };
   // 정적 HTML 의 <span data-icon="…"> 채우기 (스크립트는 body 끝에서 불러서 요소가 이미 있어요)
   if (typeof document !== 'undefined') {
-    const ready = () => { decorateIcons(); setupSidebarToggle(); };
+    const ready = () => { decorateIcons(); setupSidebarToggle(); setupFontControls(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
   }
 })();

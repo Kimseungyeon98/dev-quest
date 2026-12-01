@@ -117,14 +117,7 @@ button { font: inherit; }
 .java-status.ready { color: var(--green); }
 .java-status.error { color: var(--red); }
 .code-toolbar .ghost-btn { flex: none; white-space: nowrap; padding: 4px 10px; font-size: 12px; }
-.font-size-ctl { margin-left: auto; display: inline-flex; flex: none; border: 1px solid var(--panel-border); border-radius: 8px; overflow: hidden; }
-.font-size-ctl button {
-  background: transparent; border: 0; color: var(--text); font: inherit; font-size: 12px; padding: 4px 8px; cursor: pointer; line-height: 1.2;
-}
-.font-size-ctl button + button { border-left: 1px solid var(--panel-border); }
-.font-size-ctl button:hover:not(:disabled), .font-size-ctl button:focus-visible { background: var(--track); color: var(--strong); outline: none; }
-.font-size-ctl button:disabled { opacity: .4; cursor: default; }
-#fontResetBtn { min-width: 44px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.code-toolbar .dq-font-ctl { margin-left: auto; }
 
 #editorWrap { flex: 1 1 55%; min-height: 160px; position: relative; background: var(--surface); }
 #editorWrap > textarea {
@@ -233,7 +226,6 @@ body.resizing-row, body.resizing-row * { cursor: row-resize !important; user-sel
 }
 @media (max-width: 560px) {
   .run-tip { display: none; }
-  .font-size-ctl button { padding: 4px 6px; }
   .run-bar { justify-content: flex-end; }
   .bar-btn { padding: 4px 7px; font-size: 11px; }
   #problemPane { font-size: 14px; }

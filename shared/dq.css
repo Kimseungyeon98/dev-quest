@@ -256,3 +256,14 @@ body.dq-sidebar-collapsed #sidebar { width: 44px !important; min-width: 44px; pa
 body.dq-sidebar-collapsed #sidebar > :not(.dq-sidebar-toggle) { display: none !important; }
 body.dq-sidebar-collapsed .dq-sidebar-toggle { flex: 1; flex-direction: column; justify-content: flex-start; height: 100%; margin: 0; padding: 8px 0; gap: 10px; }
 body.dq-sidebar-collapsed .dq-sidebar-toggle-label { writing-mode: vertical-rl; letter-spacing: .1em; }
+
+/* ---------- 에디터 글자 크기 (A− / 크기 / A+) — dq.js setupFontControls ---------- */
+.dq-font-ctl { display: inline-flex; flex: none; border: 1px solid var(--dq-line); border-radius: 8px; overflow: hidden; }
+.dq-font-ctl button {
+  background: transparent; border: 0; color: var(--dq-text); font: inherit; font-size: 12px; padding: 4px 8px; cursor: pointer; line-height: 1.2;
+}
+.dq-font-ctl button + button { border-left: 1px solid var(--dq-line); }
+.dq-font-ctl button:hover:not(:disabled), .dq-font-ctl button:focus-visible { background: var(--dq-raise); color: var(--dq-strong); outline: none; }
+.dq-font-ctl button:disabled { opacity: .4; cursor: default; }
+.dq-font-ctl [data-font="reset"] { min-width: 44px; color: var(--dq-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .dq-font-ctl button { padding: 4px 6px; } }

@@ -48,10 +48,10 @@
       <div class="code-toolbar">
         <span class="file-tab">Solution.java</span>
         <span id="javaStatus" class="java-status" title="브라우저 안에서 동작하는 Java 17 (CheerpJ)">Java 준비 전</span>
-        <div class="font-size-ctl" role="group" aria-label="에디터 글자 크기">
-          <button id="fontDownBtn" type="button" title="글자 작게" aria-label="글자 작게">A−</button>
-          <button id="fontResetBtn" type="button" title="기본 크기로 (14px)" aria-label="글자 크기 기본으로"><span id="fontSizeLabel">14</span>px</button>
-          <button id="fontUpBtn" type="button" title="글자 크게" aria-label="글자 크게">A+</button>
+        <div class="dq-font-ctl" role="group" aria-label="에디터 글자 크기" data-dq-font="algo" data-target="editorWrap" data-default="14">
+          <button type="button" data-font="down" title="글자 작게" aria-label="글자 작게">A−</button>
+          <button type="button" data-font="reset" title="기본 크기로 (14px)" aria-label="글자 크기 기본으로"><span data-font-label>14</span>px</button>
+          <button type="button" data-font="up" title="글자 크게" aria-label="글자 크게">A+</button>
         </div>
         <button id="resetBtn" class="ghost-btn" title="시작 코드로 되돌리기"><span data-icon="reset"></span>초기화</button>
       </div>
