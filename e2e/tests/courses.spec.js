@@ -67,6 +67,41 @@ test('Algorithm: 제출 정답 뒤 Tab 으로 다음 문제 (가짜 Java 실행�
   await expect(page.locator('#problemTitle')).not.toHaveText(first);
 });
 
+test('Algorithm: 손잡이를 끌어 문제 너비와 에디터 높이를 바꾸고, 다시 와도 기억해요', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/algo/');
+  await expect(page.locator('.split-row')).toBeVisible({ timeout: 30_000 });
+  const size = () => page.evaluate(() => ({ w: document.getElementById('problemPane').offsetWidth, h: document.getElementById('editorWrap').offsetHeight }));
+  const before = await size();
+
+  const dragBy = async (sel, dx, dy) => {
+    const b = await page.locator(sel).boundingBox();
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
+    await page.mouse.move(x + dx, y + dy, { steps: 4 });
+    await page.mouse.up();
+  };
+  await dragBy('.split-col', -150, 0);
+  await dragBy('.split-row', 0, 120);
+  const after = await size();
+  expect(Math.abs(after.w - (before.w - 150))).toBeLessThan(4);
+  expect(Math.abs(after.h - (before.h + 120))).toBeLessThan(4);
+
+  await page.reload();
+  await expect(page.locator('.split-row')).toBeVisible({ timeout: 30_000 });
+  expect(await size()).toEqual(after);
+
+  // 키보드로도 바꾸고, 두 번 누르면 원래대로
+  await page.locator('.split-row').focus();
+  await page.keyboard.press('ArrowUp');
+  expect((await size()).h).toBe(after.h - 24);
+  await page.locator('.split-col').dblclick();
+  await page.locator('.split-row').dblclick();
+  expect(await size()).toEqual(before);
+});
+
 test('과목 상단 바와 사이드바에는 이모지 대신 선 아이콘', async ({ page }) => {
   for (const course of ['linux', 'sql', 'git', 'algo']) {
     await page.goto(`/${course}/`);

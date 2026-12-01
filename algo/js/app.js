@@ -97,6 +97,8 @@
       refresh: () => {},
     };
   })();
+  // 문제 | 코드 너비, 에디터 | 결과 높이를 끌어서 바꿔요 (js/resize.js)
+  if (window.AlgoResize) window.AlgoResize.setup(() => editor.refresh());
 
   /* ============================================================
    * Java 실행 (CheerpJ: 브라우저 안의 JVM 에서 진짜 javac 와 java 를 돌려요)
