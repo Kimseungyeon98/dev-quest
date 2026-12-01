@@ -102,6 +102,28 @@ test('Algorithm: 손잡이를 끌어 문제 너비와 에디터 높이를 바꾸
   expect(await size()).toEqual(before);
 });
 
+test('Algorithm: 문제 목록을 접었다 펴고, 다시 와도 기억해요', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/algo/');
+  await expect(page.locator('.dq-item').first()).toBeVisible({ timeout: 30_000 });
+  const sidebarW = () => page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
+  const codeW = () => page.evaluate(() => document.getElementById('problemPane').offsetWidth + document.getElementById('codePane').offsetWidth);
+  const codeBefore = await codeW();
+
+  await page.click('#sidebarToggle');
+  await expect.poll(sidebarW).toBeLessThan(50);
+  await expect(page.locator('#questList')).toBeHidden();
+  await expect(page.locator('#sidebarToggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect.poll(codeW).toBeGreaterThan(codeBefore + 200);
+
+  await page.reload();
+  await expect.poll(sidebarW).toBeLessThan(50);
+
+  await page.click('#sidebarToggle');
+  await expect.poll(sidebarW).toBeGreaterThan(250);
+  await expect(page.locator('.dq-item').first()).toBeVisible();
+});
+
 test('과목 상단 바와 사이드바에는 이모지 대신 선 아이콘', async ({ page }) => {
   for (const course of ['linux', 'sql', 'git', 'algo']) {
     await page.goto(`/${course}/`);
