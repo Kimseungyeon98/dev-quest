@@ -60,6 +60,8 @@
     hintText: document.getElementById('hintText'),
     conceptBtn: document.getElementById('conceptBtn'),
     conceptText: document.getElementById('conceptText'),
+    answerBtn: document.getElementById('answerBtn'),
+    answerText: document.getElementById('answerText'),
     resetMissionBtn: document.getElementById('resetMissionBtn'),
     terminalOutput: document.getElementById('terminalOutput'),
     terminalInput: document.getElementById('terminalInput'),
@@ -202,6 +204,9 @@
     el.conceptText.textContent = '';
     el.conceptText.classList.add('hidden');
     el.conceptBtn.classList.toggle('hidden', !mission.concept);
+    el.answerText.innerHTML = '';
+    el.answerText.classList.add('hidden');
+    el.answerBtn.classList.toggle('hidden', !answerOf(mission));
   }
 
   function clearTerminalDOM() {
@@ -633,6 +638,35 @@
     window.DevQuest.review.hint('linux', mission.id);
     el.hintText.classList.remove('hidden');
     game.hintIndex = (game.hintIndex + 1) % mission.hints.length;
+  });
+
+  /* 정답 보기 (js/mission-answers.js): 한 번 더 시도해 보라고 권한 뒤 명령을 보여 줘요. 본 기록은 오답 노트에 남아요 */
+  function answerOf(mission) {
+    const a = (window.LINUX_ANSWERS || {})[mission.id];
+    return Array.isArray(a) && a.length ? a : null;
+  }
+  el.answerBtn.addEventListener('click', () => {
+    if (!el.answerText.classList.contains('hidden')) { el.answerText.classList.add('hidden'); return; }
+    el.answerText.innerHTML = '<p>정답을 볼까요? 힌트를 보고 한 번 더 시도해 보면 훨씬 오래 기억에 남아요.</p>'
+      + '<div class="answer-actions"><button type="button" data-answer="show">정답 보기</button></div>';
+    el.answerText.classList.remove('hidden');
+  });
+  el.answerText.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-answer]');
+    if (!btn) return;
+    const mission = MISSIONS[game.currentIndex];
+    const ans = answerOf(mission);
+    if (!ans) return;
+    const esc = window.DevQuest.esc;
+    if (btn.dataset.answer === 'show') {
+      window.DevQuest.review.answer('linux', mission.id);
+      const lines = ans.map((l) => (l.startsWith('#') ? `<span class="answer-note">${esc(l)}</span>` : `<span class="answer-cmd">$ ${esc(l)}</span>`)).join('\n');
+      el.answerText.innerHTML = `<div class="answer-label">${window.DevQuest.icon('key')} 정답 (차례대로 입력)</div><pre class="answer-code">${lines}</pre>`
+        + '<div class="answer-actions"><button type="button" data-answer="paste">첫 명령을 입력 칸에 넣기</button></div>';
+    } else if (btn.dataset.answer === 'paste') {
+      el.terminalInput.value = ans.find((l) => !l.startsWith('#')) || '';
+      el.terminalInput.focus();
+    }
   });
 
   el.conceptBtn.addEventListener('click', () => {

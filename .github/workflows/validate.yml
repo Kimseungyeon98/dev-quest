@@ -32,6 +32,9 @@ jobs:
       - name: Git Quest 시나리오 검증
         run: node git/tools/validate-scenarios.js
 
+      - name: Linux Quest 정답 검증
+        run: node linux/tools/validate-answers.js
+
       - name: Algorithm Quest 문제 검증
         run: node algo/tools/validate-problems.js
 

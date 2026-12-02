@@ -186,6 +186,11 @@ html, body {
 #hintBtn:hover { background: rgba(251, 191, 36, 0.12); }
 #conceptBtn { border: 1px solid var(--blue); color: var(--blue); }
 #conceptBtn:hover { background: rgba(96, 165, 250, 0.12); }
+#answerBtn {
+  background: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--green); color: var(--green);
+}
+#answerBtn:hover { background: rgba(86, 211, 100, 0.12); }
 #schemaToggleBtn { border: 1px solid var(--accent); color: var(--accent); }
 #schemaToggleBtn:hover { background: var(--accent-dim); }
 
@@ -197,6 +202,21 @@ html, body {
   padding: 8px 12px;
   border-radius: 4px;
 }
+#answerText {
+  flex-basis: 100%; margin-top: 2px; font-size: 13px; line-height: 1.6; padding: 8px 12px; border-radius: 4px;
+  color: var(--text); background: rgba(86, 211, 100, 0.08); border-left: 3px solid var(--green);
+}
+#answerText p { margin: 0 0 6px; }
+#answerText .answer-label { color: var(--green); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+#answerText .answer-code {
+  margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--surface); border: 1px solid var(--panel-border);
+  font-family: var(--font-mono); font-size: 13px; white-space: pre-wrap; word-break: break-word; color: var(--text);
+}
+#answerText .answer-actions { margin-top: 8px; display: flex; gap: 8px; }
+#answerText .answer-actions button {
+  background: none; border: 1px solid var(--green); color: var(--green); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+}
+#answerText .answer-actions button:hover { background: rgba(86, 211, 100, 0.12); }
 #hintText { color: var(--yellow); background: rgba(251, 191, 36, 0.08); border-left: 3px solid var(--yellow); }
 #conceptText { color: var(--blue); background: rgba(96, 165, 250, 0.08); border-left: 3px solid var(--blue); }
 

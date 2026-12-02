@@ -131,8 +131,8 @@ cd backend && ./gradlew bootRun                 # http://localhost:8080/
 
 | 과목 | 틀린 시도로 세는 것 | 힌트 | 정답 보기 |
 |---|---|---|---|
-| Linux | 오류가 난 명령 (미션을 열 때마다 한 번) | 힌트 | — |
-| SQL | 결과가 틀린 쿼리 · SQL 오류 · 틀린 단답 (인덱스 만들기처럼 결과가 없는 실행은 빼요) | 힌트 | — |
+| Linux | 오류가 난 명령 (미션을 열 때마다 한 번) | 힌트 | 정답 보기 |
+| SQL | 결과가 틀린 쿼리 · SQL 오류 · 틀린 단답 (인덱스 만들기처럼 결과가 없는 실행은 빼요) | 힌트 | 정답 보기 |
 | Git | — | 힌트 | 정답 예시 · 자동 풀이 |
 | Algorithm | "제출 후 채점하기"의 오답 · 컴파일 오류 (예제 실행은 연습이라 빼요) | 힌트 | 모범 답안 |
 
@@ -264,7 +264,7 @@ cd e2e && npm ci && npx playwright install chromium && npx playwright test
 
 ## 자동 검증 (CI)
 
-푸시와 PR 마다 GitHub Actions([`.github/workflows/validate.yml`](../.github/workflows/validate.yml))가 JS 문법 검사, 퀘스트 카탈로그가 최신인지, Git Quest 시나리오 검증(`node git/tools/validate-scenarios.js`), Algorithm Quest 문제 검증(JDK 17), 백엔드 테스트(JDK 21 + Testcontainers), 배포 이미지 빌드·실행 확인(Docker), 브라우저 테스트(Playwright)를 돌려요.
+푸시와 PR 마다 GitHub Actions([`.github/workflows/validate.yml`](../.github/workflows/validate.yml))가 JS 문법 검사, 퀘스트 카탈로그가 최신인지, Git Quest 시나리오 검증(`node git/tools/validate-scenarios.js`), Linux Quest 정답 검증(`node linux/tools/validate-answers.js`), Algorithm Quest 문제 검증(JDK 17), 백엔드 테스트(JDK 21 + Testcontainers), 배포 이미지 빌드·실행 확인(Docker), 브라우저 테스트(Playwright)를 돌려요.
 
 ## 점수와 티어
 
@@ -284,6 +284,17 @@ cd e2e && npm ci && npx playwright install chromium && npx playwright test
 | Git | `git/js/engine/` — `repo.js`(저장소 모델) · `git-core.js`(add·commit 등) · `git-log.js` · `git-refs.js`(branch·tag, 참조 도우미) · `git-checkout.js`(checkout·switch·restore·reset·clean) · `git-plumbing.js`(rev-parse·cat-file 등 배관 명령) · `git-merge.js`(merge, 3-way 병합 도우미) · `git-pick.js`(cherry-pick·revert) · `git-rebase.js` · `git-stash.js` · `git-bisect.js` · `git-remote.js` · `shell.js` |
 
 엔진 파일은 화면과 상관없는 순수 코드라 Node 에서도 돌아요 (`git/tools/validate-scenarios.js` 가 모든 Git 시나리오의 정답을 엔진으로 실행해 확인해요).
+
+**정답 보기**: 네 과목 모두 힌트와 정답 보기가 있어요. 정답을 누르면 먼저 한 번 더 시도해 보라고 권한 뒤 보여 주고, 본 기록은 오답 노트에 "정답 봄"으로 남아요.
+
+| 과목 | 정답 데이터 | 검증 |
+|---|---|---|
+| Algorithm | `algo/js/problems.js` 의 `solution` | `node algo/tools/validate-problems.js` |
+| SQL | `sql/js/data.js` 의 `solutionSql` (인덱스 문제는 `answerSql`, 단답형은 `acceptedAnswers[0]`) | 채점이 `solutionSql` 결과와 비교 · e2e `answers.spec.js` |
+| Git | `git/js/scenarios-*.js` 의 `solution.cmds` | `node git/tools/validate-scenarios.js` |
+| Linux | `linux/js/mission-answers.js` (차례대로 입력할 명령, `#` 줄은 설명) | `node linux/tools/validate-answers.js` (vi 미션은 e2e `answers.spec.js`) |
+
+새 Linux 미션을 추가하면 `mission-answers.js` 에도 정답을 넣어 주세요. 없으면 검증이 실패해요.
 
 ## 새 과목 추가하기
 

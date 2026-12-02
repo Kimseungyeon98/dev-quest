@@ -147,6 +147,8 @@
     expectedColumns: document.getElementById('expectedColumns'),
     hintBtn: document.getElementById('hintBtn'),
     conceptBtn: document.getElementById('conceptBtn'),
+    answerBtn: document.getElementById('answerBtn'),
+    answerText: document.getElementById('answerText'),
     schemaToggleBtn: document.getElementById('schemaToggleBtn'),
     hintText: document.getElementById('hintText'),
     conceptText: document.getElementById('conceptText'),
@@ -244,6 +246,9 @@
     el.conceptText.textContent = '';
     el.conceptText.classList.add('hidden');
     el.conceptBtn.classList.toggle('hidden', !problem.concept);
+    el.answerText.innerHTML = '';
+    el.answerText.classList.add('hidden');
+    el.answerBtn.classList.toggle('hidden', !answerOf(problem));
     state.hintIndex = 0;
     el.schemaPanel.classList.add('hidden');
   }
@@ -656,6 +661,39 @@
     if (!p.concept) return;
     el.conceptText.innerHTML = window.DevQuest.icon('cap') + ' ' + window.DevQuest.esc(p.concept);
     el.conceptText.classList.toggle('hidden');
+  });
+
+  /* 정답 보기: 한 번 더 시도해 보라고 권한 뒤, 정답 쿼리(단답형은 정답)를 보여 줘요. 본 기록은 오답 노트에 남아요 */
+  function answerOf(p) {
+    if (p.type === 'short-answer') return p.acceptedAnswers && p.acceptedAnswers.length ? { text: p.acceptedAnswers[0] } : null;
+    const sql = p.solutionSql || p.answerSql;
+    return sql ? { sql } : null;
+  }
+  el.answerBtn.addEventListener('click', () => {
+    if (!el.answerText.classList.contains('hidden')) { el.answerText.classList.add('hidden'); return; }
+    el.answerText.innerHTML = '<p>정답을 볼까요? 힌트를 보고 한 번 더 시도해 보면 훨씬 오래 기억에 남아요.</p>'
+      + '<div class="answer-actions"><button type="button" data-answer="show">정답 보기</button></div>';
+    el.answerText.classList.remove('hidden');
+  });
+  el.answerText.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-answer]');
+    if (!btn) return;
+    const p = PROBLEMS_BY_ID[state.currentProblemId];
+    const ans = answerOf(p);
+    if (!ans) return;
+    const esc = window.DevQuest.esc;
+    if (btn.dataset.answer === 'show') {
+      window.DevQuest.review.answer('sql', p.id);
+      el.answerText.innerHTML = ans.sql
+        ? `<div class="answer-label">${window.DevQuest.icon('key')} 정답 쿼리</div><pre class="answer-code">${esc(ans.sql)}</pre>`
+          + '<div class="answer-actions"><button type="button" data-answer="paste">에디터에 넣기</button></div>'
+        : `<div class="answer-label">${window.DevQuest.icon('key')} 정답</div><pre class="answer-code">${esc(ans.text)}</pre>`;
+    } else if (btn.dataset.answer === 'paste') {
+      const cur = el.sqlEditor.value.trim();
+      if (cur && cur !== (p.starterSql || '').trim() && !window.confirm('지금 작성한 쿼리를 정답 쿼리로 바꿀까요?')) return;
+      el.sqlEditor.value = ans.sql;
+      el.sqlEditor.focus();
+    }
   });
 
   el.schemaToggleBtn.addEventListener('click', () => {

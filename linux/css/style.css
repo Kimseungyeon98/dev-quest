@@ -296,6 +296,41 @@ html, body {
   border-radius: 4px;
 }
 
+#answerBtn {
+  background: none;
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+#answerBtn:hover { background: rgba(86, 211, 100, 0.12); }
+
+#answerText {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+  background: rgba(86, 211, 100, 0.08);
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+#answerText p { margin: 0 0 6px; }
+#answerText .answer-label { color: var(--green); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+#answerText .answer-code {
+  margin: 0; padding: 10px 12px; border-radius: 6px; background: #0d1117; color: #e6edf3;
+  font-family: var(--font-mono); font-size: 13px; white-space: pre-wrap; word-break: break-word;
+}
+#answerText .answer-note { color: #8b949e; font-style: italic; }
+#answerText .answer-actions { margin-top: 8px; display: flex; gap: 8px; }
+#answerText .answer-actions button {
+  background: none; border: 1px solid var(--green); color: var(--green); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+}
+#answerText .answer-actions button:hover { background: rgba(86, 211, 100, 0.12); }
+
 #terminalWindow {
   flex: 1;
   display: flex;
@@ -626,8 +661,8 @@ html, body {
   #missionDesc { font-size: 13px; }
 
   #hintArea { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
-  #hintBtn, #conceptBtn { margin-left: 0; padding: 7px 12px; font-size: 12.5px; }
-  #hintText, #conceptText { flex-basis: 100%; }
+  #hintBtn, #conceptBtn, #answerBtn { margin-left: 0; padding: 7px 12px; font-size: 12.5px; }
+  #hintText, #conceptText, #answerText { flex-basis: 100%; }
 
   #terminalWindow { flex: 1; min-height: 0; }
 

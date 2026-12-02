@@ -915,7 +915,7 @@
       requirePlanIncludes: ['SEARCH'],
       requirePlanExcludes: ['SCAN orders'],
       starterSql: '-- orders.customer_id에 인덱스를 만드세요 (CREATE INDEX)\n',
-      _testSql: 'CREATE INDEX idx_orders_customer ON orders(customer_id);',
+      answerSql: 'CREATE INDEX idx_orders_customer ON orders(customer_id);',
     },
     {
       id: 'perf-composite-index', category: 'perf', difficulty: 4, schemaId: 'perf_shop', type: 'query',
@@ -929,7 +929,7 @@
       requirePlanIncludes: ['SEARCH'],
       requirePlanExcludes: ['SCAN orders', 'TEMP B-TREE'],
       starterSql: '-- customer_id와 order_date를 함께 묶은 복합 인덱스를 만드세요 (CREATE INDEX)\n',
-      _testSql: 'CREATE INDEX idx_orders_cust_date ON orders(customer_id, order_date);',
+      answerSql: 'CREATE INDEX idx_orders_cust_date ON orders(customer_id, order_date);',
     },
     {
       id: 'perf-indexed-by', category: 'perf', difficulty: 4, schemaId: 'perf_shop', type: 'query',
