@@ -29,7 +29,8 @@
 .dqbar .dq-tag { font-size: 12px; color: var(--muted, var(--dq-muted)); overflow: hidden; text-overflow: ellipsis; }
 .dqbar .dq-actions { margin-left: auto; }
 .dqbar .dq-level { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; font-size: 12px; }
-.dqbar .dq-actions + .dq-level { margin-left: 4px; }
+/* 버튼 칸(dq-actions)이 있을 때만 그 칸이 오른쪽으로 밀어요. 비어 있으면(display:none) 레벨이 스스로 오른쪽으로 */
+.dqbar .dq-actions:not(:empty) + .dq-level { margin-left: 4px; }
 .dqbar .dq-tier { font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .dqbar .dq-tdot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
 .dqbar .dq-lv {

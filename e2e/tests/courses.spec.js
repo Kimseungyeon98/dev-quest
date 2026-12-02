@@ -140,6 +140,21 @@ test('좁은 화면에서는 접기 버튼 대신 과목의 원래 목록을 써
   await expect(page.locator('body')).toHaveClass(/dq-sidebar-collapsed/);
 });
 
+test('네 과목 모두 상단 바의 레벨·계정 정보가 오른쪽 끝에 붙어요', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const course of ['algo', 'sql', 'git', 'linux']) {
+    await page.goto(`/${course}/`);
+    await expect(page.locator('.dqbar .dq-account')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('.dqbar .dq-lv')).not.toBeEmpty();
+    const gap = await page.evaluate(() => {
+      const bar = document.querySelector('.dqbar').getBoundingClientRect();
+      const acc = document.querySelector('.dqbar .dq-account').getBoundingClientRect();
+      return bar.right - acc.right;
+    });
+    expect(gap, course).toBeLessThan(40); // 오른쪽 여백(패딩)만 남아요
+  }
+});
+
 test('과목 상단 바와 사이드바에는 이모지 대신 선 아이콘', async ({ page }) => {
   for (const course of ['linux', 'sql', 'git', 'algo']) {
     await page.goto(`/${course}/`);
