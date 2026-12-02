@@ -9,7 +9,7 @@
 
 [**바로 시작하기 →**](https://dev-quest-production.up.railway.app)
 
-<img src="docs/images/hub.png" alt="Dev Quest 홈 화면" width="860">
+<img src="docs/images/hub.webp" alt="Dev Quest 홈 화면 — 이어서 할 퀘스트, 내 상태, 과목별 진행률, 오답 노트, 랭킹" width="860">
 
 </div>
 
@@ -43,51 +43,32 @@
 
 브라우저 안에서 **진짜 Java 17** 로 컴파일하고 채점해요. "코드 실행"은 입출력 예만, "제출 후 채점하기"는 숨겨진 정확성 테스트와 큰 입력의 효율성 테스트까지 확인해요.
 
-<img src="docs/images/algo.png" alt="Algorithm Quest — Java 코드를 제출해 채점한 화면" width="860">
+<img src="docs/images/algo.webp" alt="Algorithm Quest — 달팽이 좌석 배치 문제를 Java 로 풀어 채점한 화면" width="860">
 
 ### 🗄️ SQL Quest
 
-쇼핑몰·커뮤니티·인사·예약·구독 결제 같은 실무형 데이터에 직접 쿼리를 실행하고, 결과 표로 정답을 바로 확인해요.
+쇼핑몰·커뮤니티·인사·예약·구독 결제 같은 실무형 데이터에 직접 쿼리를 실행하고, 결과 표로 정답을 바로 확인해요. 테이블 구조는 [스키마 보기]로 언제든 펼쳐 봐요.
 
-<img src="docs/images/sql.png" alt="SQL Quest — 윈도우 함수 쿼리를 실행한 화면" width="860">
+<img src="docs/images/sql.webp" alt="SQL Quest — 스키마를 보며 VIP 고객 조회 쿼리를 실행한 화면" width="860">
 
 ### ⎇ Git Quest
 
 시나리오마다 저장소가 준비돼 있어요. 명령을 입력하면 커밋 그래프·작업 공간·원격 저장소가 실시간으로 바뀌어서, Git 이 실제로 무슨 일을 하는지 눈으로 볼 수 있어요.
 
-<img src="docs/images/git.png" alt="Git Quest — merge 충돌 시나리오와 커밋 그래프" width="860">
+<img src="docs/images/git.webp" alt="Git Quest — commit --amend 로 메시지를 고치고 커밋 그래프를 확인한 화면 (다크 모드)" width="860">
 
 ### 🐧 Linux Quest
 
 가상 서버 터미널에서 `ls`, `grep`, 파이프부터 프로세스 관리·Docker·vi 편집기까지 차근차근 익혀요.
 
-<img src="docs/images/linux.png" alt="Linux Quest — 가상 터미널에서 로그를 검색한 화면" width="860">
+<img src="docs/images/linux.png" alt="Linux Quest — ls -l 로 파일 권한을 확인하고 미션에 성공한 화면 (다크 모드)" width="860">
 
 <br>
 
 ## 꾸준히 이어 가도록
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**오답 노트**<br>
-틀렸거나 힌트·정답을 본 퀘스트가 모여요. 다시 풀어 맞히면 노트에서 졸업해요.
-
-<img src="docs/images/hub-review.png" alt="오답 노트">
-
-</td>
-<td width="50%" valign="top">
-
-**랭킹**<br>
-누적 · 이번 주 랭킹으로 다른 학습자와 겨뤄요. 이번 주 랭킹은 매주 월요일에 새로 시작해요.
-
-<img src="docs/images/hub-ranking.png" alt="랭킹">
-
-</td>
-</tr>
-</table>
-
+- **오답 노트** — 틀렸거나 힌트·정답을 본 퀘스트가 홈에 모여요. [다시 풀기]로 열어 다시 맞히면 노트에서 졸업해요.
+- **랭킹** — 누적 · 이번 주 랭킹으로 다른 학습자와 겨뤄요. 이번 주 랭킹은 매주 월요일에 새로 시작해요.
 - **레벨 · 티어** — 난이도에 따라 50~300 XP. 전체 XP 중 얻은 비율로 새싹부터 브론즈 · 실버 · 골드 · 플래티넘 · 다이아 · 마스터까지 올라가요.
 - **연속 학습일** — 매일 한 문제씩 이어 간 날 수와 이번 주 기록을 보여 줘요.
 - **이어하기** — 홈에서 마지막으로 하던 퀘스트를 바로 열어요.
