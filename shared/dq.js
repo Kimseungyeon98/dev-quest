@@ -859,7 +859,7 @@
   /* cat: { id, icon, label, desc?, done, total }, bodyHtml: itemHtml 들을 이어 붙인 문자열 */
   function catHtml(cat, bodyHtml, open) {
     return `<details class="dq-cat" data-cat="${esc(cat.id)}"${open ? ' open' : ''}><summary><span class="dq-cat-no" aria-hidden="true"></span><span>${esc(cat.label)}</span><span class="dq-cat-count">${cat.done}/${cat.total}</span></summary>`
-      + (cat.desc ? `<div class="dq-cat-desc">${esc(cat.desc)}</div>` : '') + bodyHtml + '</details>';
+      + bodyHtml + '</details>';
   }
 
   /* ---------- 오답 노트 ----------

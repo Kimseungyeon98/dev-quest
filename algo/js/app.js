@@ -499,7 +499,7 @@ public class AlgoHost {
     editor.set(state.codes[id] || AJ.starterCode(p));
     const box = $('resultBody');
     box.className = 'result-placeholder';
-    box.textContent = '"코드 실행"은 입출력 예만, "제출 후 채점하기"는 숨겨진 정확성·효율성 테스트까지 채점해요.';
+    box.textContent = '';
     renderSidebar();
     saveProgress();
   }

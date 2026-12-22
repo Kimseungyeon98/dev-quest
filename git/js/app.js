@@ -432,7 +432,7 @@
     termClear(); cmdHistory = []; histPos = 0;
     renderStory(); renderSidebar(); renderTop();
     renderPrompt(); renderChips(); refreshVis();
-    sysLine(sc.id === 'sandbox' ? '# 자유 연습장이에요. 아무 명령이나 실험해 보세요. (도움말: help)' : `# 시나리오 준비 완료 — "${sc.title}"  (도움말: help, 화면 지우기: clear)`);
+    sysLine(sc.id === 'sandbox' ? '# 자유 연습장' : `# ${sc.title}`);
     updateGoals();
     solved = sc.goals.length > 0 && goalOk.every(Boolean) ? false : false;
     try { history.replaceState(null, '', '#' + sc.id); } catch (e) { /* 무시 */ }

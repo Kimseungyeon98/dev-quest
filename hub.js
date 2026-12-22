@@ -57,7 +57,6 @@
     if (pick.mode === 'done') {
       const total = courses.reduce((n, c) => n + items[c.id].length, 0);
       el.innerHTML = `<p class="eyebrow">모든 퀘스트 완료</p><h2 class="hero-title">${total}개 퀘스트를 모두 끝냈어요</h2>
-        <p class="hero-meta">어느 과목이든 들어가서 복습할 수 있어요.</p>
         <div class="hero-actions"><a class="btn btn-ghost" href="#courses">과목 고르기</a></div>`;
       return;
     }
@@ -115,13 +114,6 @@
     }).join('');
   }
 
-  function renderRules() {
-    document.getElementById('rules').innerHTML = `
-      <h2 id="rulesTitle">점수는 이렇게 쌓여요</h2>
-      <p>퀘스트를 깨면 난이도만큼 XP를 얻어요.</p>
-      <div>${DQ.DIFF_KEYS.map((k) => `<div class="xp-row"><span>${DQ.DIFFICULTY[k].label}</span><span class="mono">${DQ.DIFFICULTY[k].xp} XP</span></div>`).join('')}</div>
-      <p class="tiers">티어는 전체 XP 중 얻은 비율이에요. ${DQ.TIERS.slice(1).map((t) => `${esc(t.name)} ${Math.round(t.min * 100)}%`).join(' · ')}</p>`;
-  }
 
   function render() {
     const known = courses.every((c) => items[c.id]);
@@ -155,16 +147,11 @@
       const cls = [`lv${level(d.done)}`, d.date === a.today ? 'today' : '', d.date > a.today ? 'future' : ''].filter(Boolean).join(' ');
       return `<li class="${cls}" title="${esc(label)}"><span class="cell" role="img" aria-label="${esc(label)}"></span><span aria-hidden="true">${name}</span></li>`;
     }).join('');
-    let tip;
-    if (a.activeToday) tip = '오늘도 해냈어요. 내일도 이어 가요!';
-    else if (a.streak > 0) tip = `오늘 하나 깨면 <b>${a.streak + 1}일 연속</b>!`;
-    else tip = '오늘 퀘스트를 하나 깨면 연속 학습이 시작돼요.';
     el.innerHTML = `
       <div class="act-head">
         <span class="flame${a.activeToday ? ' on' : ''}">${DQ.icon('flame', 18)}</span>
         <div><b>${a.streak}일</b> 연속 학습${a.bestStreak > a.streak ? `<small>최고 ${a.bestStreak}일</small>` : ''}</div>
       </div>
-      <p class="act-tip">${tip}</p>
       <ol class="week" aria-label="이번 주 기록 (월~일)">${cells}</ol>
       <p class="week-sum">이번 주 <b>+${a.week.xp.toLocaleString()} XP</b> · ${a.week.done}개 완료</p>`;
     el.hidden = false;
@@ -207,12 +194,11 @@
     let body;
     if (!items.length) {
       body = r.data.cleared
-        ? '<p class="review-empty">오답 노트를 모두 졸업했어요. 멋져요!</p>'
-        : '<p class="review-empty">아직 비어 있어요. 틀렸거나 힌트·정답을 본 퀘스트가 여기 모여요. 나중에 다시 풀어서 확실히 내 것으로 만들어요.</p>';
+        ? '<p class="review-empty">모두 졸업했어요.</p>'
+        : '<p class="review-empty">아직 비어 있어요.</p>';
     } else {
       const shown = reviewAll ? items : items.slice(0, REVIEW_SHOW);
-      body = '<p class="review-sub">틀렸거나 힌트·정답을 본 퀘스트예요. [다시 풀기]로 열어 다시 맞히면 노트에서 졸업해요.</p>'
-        + `<ol class="review-list">${shown.map(reviewItemHtml).join('')}</ol>`
+      body = `<ol class="review-list">${shown.map(reviewItemHtml).join('')}</ol>`
         + (items.length > REVIEW_SHOW ? `<button type="button" class="linkbtn" id="reviewMore">${reviewAll ? '접기' : `모두 보기 (${items.length}개)`}</button>` : '');
     }
     el.innerHTML = head + body;
@@ -269,8 +255,8 @@
     if (b) setPeriod(b.dataset.period);
   });
   const EMPTY = {
-    all: '아직 랭킹에 오른 사람이 없어요. 첫 퀘스트를 깨면 1등이에요!',
-    week: '이번 주에 퀘스트를 깬 사람이 아직 없어요. 지금 깨면 이번 주 1등이에요!'
+    all: '아직 랭킹에 오른 사람이 없어요.',
+    week: '이번 주에 퀘스트를 깬 사람이 아직 없어요.'
   };
   /* 랭킹 확인 중(review)·숨김(hidden)이면 본인에게 이유를 알려 줘요 */
   const EXCLUDED = {
@@ -303,7 +289,7 @@
         + (data.me && !meListed ? row(data.me) : '') + '</ol>';
     }
     const nudge = me.ok && me.data && me.data.defaultNickname
-      ? `<p class="nudge">랭킹에는 닉네임이 보여요. 지금은 기본 닉네임 <b>${esc(me.data.nickname)}</b> 이에요. <button type="button" class="linkbtn" id="nickBtn">닉네임 정하기</button></p>` : '';
+      ? `<p class="nudge"><button type="button" class="linkbtn" id="nickBtn">닉네임 정하기</button></p>` : '';
     const sub = period === 'week' ? `이번 주 ${data.players.toLocaleString()}명` : `전체 ${data.players.toLocaleString()}명`;
     el.innerHTML = `<div class="sec-head" style="margin:0"><h2 id="rankMiniTitle">랭킹 <small>· ${sub}</small></h2>
         <div class="seg" data-seg role="group" aria-label="랭킹 기간"></div>
@@ -381,9 +367,7 @@
   function renderRanking(data) {
     const body = document.getElementById('rankingBody');
     const week = data.period === 'week';
-    document.getElementById('rankingNote').textContent = week
-      ? `이번 주 ${weekLabel(data)} 새로 끝낸 퀘스트의 XP 예요 (한국 시간). XP 가 같으면 먼저 도달한 사람이 위예요`
-      : 'XP 가 같으면 먼저 도달한 사람이 위예요';
+    document.getElementById('rankingNote').textContent = week ? `${weekLabel(data)}` : '';
     if (!data.entries.length) { body.innerHTML = `<p class="empty">${EMPTY[week ? 'week' : 'all']}</p>` + excludedHtml(data); return; }
     const cols = week ? 4 : 6;
     let rows = data.entries.map((e) => rowHtml(e, data)).join('');
@@ -393,13 +377,12 @@
       : '<th>순위</th><th>닉네임</th><th>티어</th><th class="num lv">레벨</th><th class="num">XP</th><th class="num done">완료</th>';
     const mine = EXCLUDED[data.myStatus] ? '내 기록은 지금 랭킹에서 빠져 있어요'
       : data.me ? `내 순위 <b>${data.me.rank}위</b>`
-      : (week ? '이번 주엔 아직 내 순위가 없어요 — 퀘스트를 깨면 올라가요' : '아직 내 순위가 없어요 — 퀘스트를 깨면 올라가요');
+      : '아직 내 순위가 없어요';
     body.innerHTML = `<div class="rk-list"><table class="rk-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`
       + `<p class="rk-foot">${week ? '이번 주 ' : ''}${data.players.toLocaleString()}명 참여 · ${mine}</p>` + excludedHtml(data);
   }
 
   /* ---------- 시작 ---------- */
-  renderRules();
   render(); // 처음엔 이 브라우저의 기록과 캐시로 먼저 그려요
   DQ.sync.ready().then((mode) => {
     serverMode = mode === 'server';

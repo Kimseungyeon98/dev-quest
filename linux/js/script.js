@@ -235,7 +235,6 @@
     game.historyPointer = 0;
     clearTerminalDOM();
     appendLine(`=== ${mission.title} ===`, 'system-line');
-    appendLine('명령어를 입력하고 Enter를 눌러 미션을 해결하세요. (도움이 필요하면 "help" 입력)', 'system-line');
     renderMissionBrief(mission);
     updatePromptLabel();
     renderSidebar();

@@ -112,7 +112,7 @@ test('내 상태에 연속 학습일과 이번 주 기록', async ({ page }) => 
   await signup(page, uniqueName('hb'));
   await expect(page.locator('#activity')).toBeVisible();
   await expect(page.locator('#activity .act-head')).toContainText('0일');
-  await expect(page.locator('#activity .act-tip')).toContainText('연속 학습이 시작돼요');
+  await expect(page.locator('#activity .act-tip')).toHaveCount(0); // 안내 문구 없이 숫자만
   await expect(page.locator('#activity .week li')).toHaveCount(7);
 
   await api(page, '/api/progress/sql', { method: 'PUT', body: { data: { solved: questIds('sql').slice(0, 2) }, version: 0 } });
@@ -121,4 +121,15 @@ test('내 상태에 연속 학습일과 이번 주 기록', async ({ page }) => 
   await expect(page.locator('#activity .flame.on')).toHaveCount(1);
   await expect(page.locator('#activity .week li.today')).toHaveClass(/lv2/);
   await expect(page.locator('#activity .week-sum')).toContainText('2개 완료');
+});
+
+test('설명용 문구 없이 필요한 것만 보여 줘요', async ({ page, context, baseURL }) => {
+  await page.goto('/login/');
+  await expect(page.locator('body')).not.toContainText('진행도가 이어져요');
+  await signup(page, uniqueName('hb'));
+  await expect(page.locator('#courseGrid .tile')).toHaveCount(4);
+  await expect(page.locator('#rules')).toHaveCount(0); // 점수 규칙 표 없음
+  await expect(page.locator('main footer')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('어느 기기에서 접속하든');
+  await expect(page.locator('#rankMini')).toBeVisible();
 });
